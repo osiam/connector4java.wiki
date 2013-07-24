@@ -11,6 +11,6 @@
 * [More about OSIAM Connectors](https://github.com/osiam/server/wiki/osiam_connectors)
 
 ## API documentation
-* [connector4java API documentation](https://github.com/osiam/connector4java/wiki/api_documentation)
+* [connector4java API documentation](https://github.com/osiam/connector4java/wiki/Api-documentation)
 
 ## Example Projects
