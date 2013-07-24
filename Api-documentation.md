@@ -1,6 +1,6 @@
 ## Login and geeting a access token
 
-* [Login](https://github.com/osiam/connector4java/wiki/login)
+* [Login](https://github.com/osiam/connector4java/wiki/Login-and-getting-a-access-token)
 
 ## User
 
