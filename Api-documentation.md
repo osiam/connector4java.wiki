@@ -4,8 +4,8 @@
 
 ## User
 
-* [Working with Users](https://github.com/osiam/connector4java/wiki/working_with_user)
+* [Working with Users](https://github.com/osiam/connector4java/wiki/Working-with-user)
 
 ## Group
 
-* [Working with Groups](https://github.com/osiam/connector4java/wiki/working_with_groups)
+* [Working with Groups](https://github.com/osiam/connector4java/wiki/Working_with_groups)
