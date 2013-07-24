@@ -14,7 +14,8 @@ OSIAM has four different grants
 
 **Grant: authorization_code**
 
-This is the basic level. If you have this access Level you can redirect the User to the OSIAM server. After the user has entered his user name and password OSIAM will ask him if it is allowed to give your application the grants you requested. If the user say "yeah sure" OSIAM will give you a access token (like if you would use the facebook login).
+This is the basic level. If you have this access Level you can redirect the User to the OSIAM server. After the user has entered his user name and password OSIAM will ask him if it is allowed to give your application the grants you requested. If the user say "yeah sure" OSIAM will give you a authentication code. With the help of this authentication code and a secret it is possible to get a access token (like if you would use the facebook login).
+Like this the User can be sure that no phishing has been done the the homepage where the User will be redirected is the on he wants to go.
 
 **Grant: refresh-token**
 
