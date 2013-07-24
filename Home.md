@@ -1,7 +1,7 @@
 # Welcome to the connector4java wiki!
 
 ## Cross categories
-* [Overview](https://github.com/osiam/connector4java/wiki/connector4java_overview)
+* [connector4java Overview](https://github.com/osiam/connector4java/wiki/Connector4java-overview)
 
 ## related Projects
 * [OSIAM](https://github.com/osiam/server)
