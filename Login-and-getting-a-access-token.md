@@ -18,15 +18,15 @@ accessToken.isExpired(); // false if the AccessToken is still be valid an can be
 Like already explained in the [overview](https://github.com/osiam/connector4java/wiki/Connector4java-overview) OSIAM has 4 different grants.
 These also result into different ways how to retrieve a AccessToken Object in the Java connector
 
-**authorization_code**
+**Grant: authorization_code**
 
 `TODO`
 
-**refresh-token**
+**Grant: refresh-token**
 
 `TODO`
 
-**password**
+**Grant: password**
 
 To retrieve a org.osiam.client.oauth. **AccessToken** Object first your have to create a org.osiam.client.oauth. **AuthService** Object.
 
@@ -43,5 +43,5 @@ Now it is possible to retrieve a valid **AccessToken**
 AccessToken accessToken = authService.retrieveAccessToken();
 ```
 
-**client_credentials**
+**Grant: client_credentials**
 `TODO`
