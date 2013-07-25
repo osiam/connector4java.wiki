@@ -10,7 +10,7 @@ You also need a valid [AccessToken](https://github.com/osiam/connector4java/wiki
 If you have these both parameters you need to create a org.osiam.client **OsiamUserService** Object.
 
 ```sh
-OsiamUserService service = new OsiamUserService.Builder(endpointAddress).build();
+OsiamUserService service = new OsiamUserService.Builder("<OSIAM_SERVER_ADDRESS>").build();
 ```
 
 with this it is possible to get a User
@@ -24,11 +24,16 @@ User user = service.getUserByUUID(<USER_UUID>, validAccessToken);
 After a User instance was retrieved you can access his parameters.
 
 ```h
-User user = ...;
+//start getting a User
+OsiamUserService service = new OsiamUserService.Builder("<OSIAM_SERVER_ADDRESS>").build();
+User user = service.getUserByUUID(<USER_UUID>, validAccessToken);
+//end gettig a User
+
+//example code
 String userName = user.getUserName();
 String userId = user.getId();
 List<Address> adresses = user.getAddresses();
 List<MultiValuedAttribute> emails = user.getEmails();
 String password = user.getPassword(); // will always be null
-...
+//...
 ```
