@@ -1,8 +1,38 @@
-To be able to get or to manipulate Users or Groups you need to retrieve a access token from Osiam.
+##Login
+
+The OSIAM connector4java  provides you 3 different types of login. Which login you can or have to use depend on your need and on your rights at the OSIAM client.
+
+OSIAM knows 3 different login grants which can be used by the connector.
+
+(code example will be shown below)
+
+**Grant: authorization_code**
+
+This is the basic level. If you have this access Level you can redirect the User to the OSIAM server. After the user has entered his user name and password OSIAM will ask him if it is allowed to give your application the grants you requested. If the user say "yeah sure" OSIAM will give you a authentication code. With the help of this authentication code and a secret it is possible for your application to get a access token (like if you would use "login over facebook").
+Like this the User can be sure that no phishing has been done and so the homepage where the User will be redirected is the on he wants to go.
+
+**Grant: password**
+
+If you have the grant **password** you are able to login "directly" into OSIAM. You can use this if you want to have your own login page. After the User provided you his login name and password you login into OSIAM without the need to redirect the User to OSIAM. 
+
+(This also can be used if you want to test your application since no user action is needed.)
+
+**Grant: client_credentials**
+
+The grant **client_credentials** is similar to the grant **password**. The different is, that with **password** you login as a specific user. With **client_credentials** you login as your application. So no User data is needed.
+
+(This also can be used if you want to test your application since no user action is needed.)
 
 ## AccessToken
 
-The connector4java API provides you a AccessToken Object with the following attributes:
+After you logged in OSIAM will provide you a AccessToken. With the help of this AccessToken it is possible for you to prove your identity in later calls.
+
+Grant: authorization_code
+
+After the user is redirected to the OSIAM server and authorized your application to use his user data, OSIAM will not provide you directly a AccessToken. To avoid pishing OSIAM will provide you a authentication 
+The AccessToken is time limited. After the time expired the token will not be valid anymore.
+In this case you have to get a new one.
+
 
 ```sh
 AccessToken accessToken = getSomehow;
