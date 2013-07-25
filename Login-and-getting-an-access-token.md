@@ -1,6 +1,6 @@
 ##Login
 
-General information about the different Login grants can be found [here](https://github.com/osiam/server/wiki/api_documentation#oauth2)
+General information about the different Login grants can be found [here](https://github.com/osiam/server/wiki/api_documentation#oauth2) in the OSIAM wiki.
 
 ##Retrieving an AccessToken
 
