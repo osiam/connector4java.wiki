@@ -24,10 +24,10 @@ User user = service.getUserByUUID(<USER_UUID>, validAccessToken);
 After a User instance was retrieved you can access his parameters.
 
 ```h
-//start getting a User
+//start getting an User
 OsiamUserService service = new OsiamUserService.Builder("<OSIAM_SERVER_ADDRESS>").build();
 User user = service.getUserByUUID(<USER_UUID>, validAccessToken);
-//end gettig a User
+//end getting an User
 
 //example code
 String userName = user.getUserName();
