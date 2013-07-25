@@ -1,4 +1,4 @@
-The Connector4java is a Connector for [OSIAM](https://github.com/osiam/server) to provide a easy to use Java API which can be used for any User logins and or to administrate your Users and or Groups and their interactions.
+The Connector4java is a Connector for [OSIAM](https://github.com/osiam/server/wiki) to provide a easy to use Java API which can be used for any User logins and or to administrate your Users and or Groups and their interactions.
 
 If you want to get any information from OSIAM needs to know if you allowed to access the Resources at the actual point of time. For this purpose OSIAM provides a time limited access token.
 
