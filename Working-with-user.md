@@ -21,7 +21,7 @@ User user = service.getUserByUUID(<USER_UUID>, validAccessToken);
 (please watch the possible runtimeException which are explained in the Javadoc)
 
 ## User
-After a User has been get you can access his parameters.
+After a User instance was retrieved you can access his parameters.
 
 ```h
 User user = ...;
