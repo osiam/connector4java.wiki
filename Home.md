@@ -14,5 +14,3 @@ This is the central place for the OSIAM connector4java documentation. For detail
 * [OSIAM Connector for Python](https://github.com/osiam/connector4python/blob/master/README.md)
 * [Facebook Login for OSIAM](https://github.com/osiam/server/wiki/facebook_connect)
 * [More about OSIAM Connectors](https://github.com/osiam/server/wiki/osiam_connectors)
-
-## Example Projects
