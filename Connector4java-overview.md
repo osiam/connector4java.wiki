@@ -8,7 +8,7 @@ More information about the login, retrieving a access token and the possible gra
 
 ## What can be done with the connector?
 
-### [Login](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token)
+### [Login](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#login)
 
 - Login by providing the Users user name and password, if you want to have your own login page
 
