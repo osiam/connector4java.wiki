@@ -1,4 +1,4 @@
-To do any actions with Users you always need a access token. How you can retrieve a access token can be seen [here](https://github.com/osiam/connector4java/wiki/Login-and-getting-a-access-token).
+To perform any actions with Users you always need a access token. How you can retrieve a access token can be seen [here](https://github.com/osiam/connector4java/wiki/Login-and-getting-a-access-token).
 
 The User which will be used by OSIAM and the java connector is a org.osiam.resources.scim. **User**.
 For more detailed information about this, please click [here](https://github.com/osiam/scim-schema/wiki)
