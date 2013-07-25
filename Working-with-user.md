@@ -20,5 +20,15 @@ User user = service.getUserByUUID(<USER_UUID>, validAccessToken);
 ```
 (please watch the possible runtimeException which are explained in the Javadoc)
 
-## Password of a User
-Since the password is a critical part of the User data it is possible to set this, with the needed rights, but not to retrieve this. The password will always be null in the SCIM User.
+## User
+After a User has been get you can access his parameters.
+
+```h
+User user = ...;
+String userName = user.getUserName();
+String userId = user.getId();
+List<Address> adresses = user.getAddresses();
+List<MultiValuedAttribute> emails = user.getEmails();
+String password = user.getPassword(); // will always be null
+...
+```
