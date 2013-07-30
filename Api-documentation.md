@@ -2,3 +2,5 @@
 
 ### [User](https://github.com/osiam/connector4java/wiki/Working-with-user)
 
+- [Retrieve a single User](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-a-single-user)
+
