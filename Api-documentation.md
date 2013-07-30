@@ -4,3 +4,7 @@
 
 - [Retrieve a single User](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-a-single-user)
 
+
+### [Group](https://github.com/osiam/connector4java/wiki/Working-with-groups)
+
+- [Retrieve a single Group](https://github.com/osiam/connector4java/wiki/Working-with-groups#retrieve-a-single-group)
