@@ -22,3 +22,4 @@ More information about the login, retrieving a access token and the possible gra
 
 - [retrieve a single User](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-a-single-user)
 
+### [Group](https://github.com/osiam/connector4java/wiki/Working-with-groups)
