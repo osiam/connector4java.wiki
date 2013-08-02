@@ -20,6 +20,34 @@ Group group = service.getGroupByUUID(<GROUP_UUID>, validAccessToken);
 ```
 (please watch the possible runtimeException which are explained in the Javadoc)
 
+## Retrieve all Groups
+
+If you want to retrieve all Groups (max 100 at the moment) you can call the following
+
+```h
+//start getting an AccessToken
+AuthService authService = new AuthService.Builder("<YOUR_OSIAM_ADDRESS>").
+     withClientId("<CLIENT_ID>").
+     withClientSecret("<CLIENT_SECRET>").
+     withGrantType(GrantType.PASSWORD).
+     withUsername("<LOGIN_NAME>").
+     withPassword("<PASSWORD>").build();
+AccessToken accessToken = authService.retrieveAccessToken();
+//end getting an AccessToken
+
+//start getting a GroupService
+OsiamGroupService service = new OsiamGroupService.Builder("<OSIAM_SERVER_ADDRESS>").build();
+//end getting a GroupService
+
+//example code
+QueryResult queryResult = service.getAllGroups(accessToken);
+int numberOfGroups = queryResult.getTotalResults();
+for (Group actGroup : queryResult.Resources()) {
+	//...
+}
+//...
+```
+
 ## Group
 After a Group instance was retrieved you can access his parameters.
 
