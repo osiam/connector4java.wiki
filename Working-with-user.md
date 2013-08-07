@@ -3,22 +3,11 @@ To perform any actions with Users you always need a access token. How you can re
 The User which will be used by OSIAM and the java connector is a org.osiam.resources.scim. **User**.
 For more detailed information about this, please click [here](https://github.com/osiam/scim-schema/wiki)
 
-## Retrieve a single User
-   
-To retrieve a single User you need his id which is a UUID like 94bbe688-4b1e-4e4e-80e7-e5ba5c4d6db4.
-You also need a valid [AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#accesstoken).
-If you have these both parameters you need to create a org.osiam.client **OsiamUserService** Object.
-
-```sh
-OsiamUserService service = new OsiamUserService.Builder("<OSIAM_SERVER_ADDRESS>").build();
-```
-
-with this it is possible to get a User
-
-```sh
-User user = service.getUserByUUID(<USER_UUID>, validAccessToken);
-```
-(please watch the possible runtimeException which are explained in the Javadoc)
+Chapters:
+- [User Object](https://github.com/osiam/connector4java/wiki/_preview#user)
+- [Retrieve a single User](https://github.com/osiam/connector4java/wiki/_preview#retrieve-a-single-user)
+- [Retrieve all User](https://github.com/osiam/connector4java/wiki/_preview#retrieve-all-user)
+- [Search for Users](https://github.com/osiam/connector4java/wiki/_preview#search-for-user)
 
 ## User
 After a User instance was retrieved you can access his parameters.
@@ -37,3 +26,86 @@ List<MultiValuedAttribute> emails = user.getEmails();
 String password = user.getPassword(); // will always be null
 //...
 ```
+
+## Retrieve a single User
+   
+To retrieve a single User you need his id which is a UUID like 94bbe688-4b1e-4e4e-80e7-e5ba5c4d6db4.
+You also need a valid [AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#accesstoken).
+If you have these both parameters you need to create a org.osiam.client **OsiamUserService** Object.
+
+```sh
+OsiamUserService service = new OsiamUserService.Builder("<OSIAM_SERVER_ADDRESS>").build();
+```
+
+with this it is possible to get a User
+
+```sh
+User user = service.getUserByUUID(<USER_UUID>, validAccessToken);
+```
+(please watch the possible runtimeException which are explained in the Javadoc)
+
+## Retrieve all User
+
+If you want to retrieve all User (max 100 at the moment) you can call the following
+
+```h
+//start getting an AccessToken
+AuthService authService = new AuthService.Builder("<YOUR_OSIAM_ADDRESS>").
+     withClientId("<CLIENT_ID>").
+     withClientSecret("<CLIENT_SECRET>").
+     withGrantType(GrantType.PASSWORD).
+     withUsername("<LOGIN_NAME>").
+     withPassword("<PASSWORD>").build();
+AccessToken accessToken = authService.retrieveAccessToken();
+//end getting an AccessToken
+
+//start getting a UserService
+OsiamUserService service = new OsiamUserService.Builder("<OSIAM_SERVER_ADDRESS>").build();
+//end getting a UserService
+
+//example code
+QueryResult queryResult = service.getAllUsers(accessToken);
+int numberOfUsers = queryResult.getTotalResults();
+for (User actUser : queryResult.Resources()) {
+	//...
+}
+//...
+```
+
+## Search for User
+If you want to search for existing User you can do this either with the provided builder or by providing a search "where" string.
+In both cases you will get in return a QueryResult described in the section [Retrieve all Users](https://github.com/osiam/connector4java/wiki/_preview#retrieve-all-user)
+
+## Search for User by search string
+
+by using the method 
+
+```h
+QueryResult result = service.searchUsersByQueryString(whereString, accessToken);
+```
+
+you can search for Users by providing a string with all where and grouping Criteria.
+
+(For a detailed example please have a look at [Retrieve all Users](https://github.com/osiam/connector4java/wiki/_preview#retrieve-all-user) and replace the first line under //example code with this example)
+
+The following filter options are supported:
+* eq = equals
+* co = contains
+* sw = starts with
+* pr = present
+* gt = greater than
+* ge = greater equals
+* lt = less than
+* le = less equals
+
+Some of the supported fields for searching a group are:
+* id
+* userName
+* meta.created
+* meta.lastModified
+* meta.location
+* meta.version
+* meta.resourceType
+* emails.value
+
+(For a detailed list of all supported fields please have a look the scim schema of a group.)
