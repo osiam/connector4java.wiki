@@ -7,5 +7,7 @@
 
 ### [Group](https://github.com/osiam/connector4java/wiki/Working-with-groups)
 
+- [Group Object](https://github.com/osiam/connector4java/wiki/_preview#group)
 - [Retrieve a single Group](https://github.com/osiam/connector4java/wiki/Working-with-groups#retrieve-a-single-group)
 - [Retrieve all Groups](https://github.com/osiam/connector4java/wiki/Working-with-groups#retrieve-all-groups)
+- [Search for groups by search string](https://github.com/osiam/connector4java/wiki/_preview#search-for-groups-by-search-string)
