@@ -4,10 +4,10 @@ The User which will be used by OSIAM and the java connector is a org.osiam.resou
 For more detailed information about this, please click [here](https://github.com/osiam/scim-schema/wiki)
 
 Chapters:
-- [User Object](https://github.com/osiam/connector4java/wiki/_preview#user)
-- [Retrieve a single User](https://github.com/osiam/connector4java/wiki/_preview#retrieve-a-single-user)
-- [Retrieve all User](https://github.com/osiam/connector4java/wiki/_preview#retrieve-all-user)
-- [Search for Users](https://github.com/osiam/connector4java/wiki/_preview#search-for-user)
+- [User Object](https://github.com/osiam/connector4java/wiki/Working-with-user#user)
+- [Retrieve a single User](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-a-single-user)
+- [Retrieve all User](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-all-user)
+- [Search for Users](https://github.com/osiam/connector4java/wiki/Working-with-user#search-for-user)
 
 ## User
 After a User instance was retrieved you can access his parameters.
