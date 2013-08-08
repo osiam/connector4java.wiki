@@ -8,7 +8,8 @@ Chapters:
 - [Retrieve a single Group](https://github.com/osiam/connector4java/wiki/Working-with-groups#retrieve-a-single-group)
 - [Retrieve all Groups](https://github.com/osiam/connector4java/wiki/Working-with-groups#retrieve-all-groups)
 - [Search for groups](https://github.com/osiam/connector4java/wiki/Working-with-groups#search-for-groups)
-
+ - [by search string](https://github.com/osiam/connector4java/wiki/Working-with-groups#search-for-groups-by-search-string)
+ - [by QueryBuilder](https://github.com/osiam/connector4java/wiki/Working-with-groups#search-for-groups-by-querybuilder)
 
 ## Group
 After a Group instance was retrieved you can access his parameters.
