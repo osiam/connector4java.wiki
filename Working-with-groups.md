@@ -105,4 +105,45 @@ Some of the supported fields for searching a group are:
 
 (For a detailed list of all supported fields please have a look the scim schema of a group.)
 
+## Search for Groups by QueryBuilder
 
+With the QueryBuilder you have a easy way to build a Query
+
+```h
+QueryBuilder queryBuilder = new QueryBuilder(Group.class);
+queryBuilder.query("displayName").equalTo("<GROUP_NAME>")
+      .and("meta.created").greaterEquals("2011-10-10 00:00:00")
+      .or("meta.created").lessThan("2013-10-10 00:00:00");
+```
+
+with 
+
+```h
+String whereStatement = queryBuilder.build();
+```
+
+you can get and control the where statement you have been building.
+
+A complete example how you can search for a Groups is the following
+```h
+//start getting an AccessToken
+AuthService authService = new AuthService.Builder("<YOUR_OSIAM_ADDRESS>").
+     withClientId("<CLIENT_ID>").
+     withClientSecret("<CLIENT_SECRET>").
+     withGrantType(GrantType.PASSWORD).
+     withUsername("<LOGIN_NAME>").
+     withPassword("<PASSWORD>").build();
+AccessToken accessToken = authService.retrieveAccessToken();
+//end getting an AccessToken
+
+//start getting a GroupService
+OsiamGroupService service = new OsiamGroupService.Builder("<OSIAM_SERVER_ADDRESS>").build();
+//end getting a GroupService
+
+//example code
+QueryBuilder queryBuilder = new QueryBuilder(Group.class);
+queryBuilder.query("displayName").equalTo("<GROUP_NAME>")
+      .and("meta.created").greaterEquals("2011-10-10 00:00:00")
+      .or("meta.created").lessThan("2013-10-10 00:00:00");
+QueryResult<Group> result = service.searchGroups(queryBuilder, accessToken);
+```
