@@ -61,7 +61,7 @@ OsiamGroupService service = new OsiamGroupService.Builder("<OSIAM_SERVER_ADDRESS
 //end getting a GroupService
 
 //example code
-QueryResult queryResult = service.getAllGroups(accessToken);
+QueryResult<Group> queryResult = service.getAllGroups(accessToken);
 int numberOfGroups = queryResult.getTotalResults();
 for (Group actGroup : queryResult.Resources()) {
 	//...
@@ -77,7 +77,7 @@ In both cases you will get in return a QueryResult described in the section [Ret
 by using the method 
 
 ```h
-QueryResult result = service.searchGroupsByQueryString(whereString, accessToken);
+QueryResult<Group> result = service.searchGroupsByQueryString(whereString, accessToken);
 ```
 
 you can search for groups by providing a string with all where and grouping Criteria.
