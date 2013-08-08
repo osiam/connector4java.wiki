@@ -81,7 +81,7 @@ In both cases you will get in return a QueryResult described in the section [Ret
 by using the method 
 
 ```h
-QueryResult<User> result = service.searchUsersByQueryString(whereString, accessToken);
+QueryResult<User> result = service.searchUsers(whereString, accessToken);
 ```
 
 you can search for Users by providing a string with all where and grouping Criteria.
@@ -109,3 +109,46 @@ Some of the supported fields for searching a group are:
 * emails.value
 
 (For a detailed list of all supported fields please have a look the scim schema of a group.)
+
+## Search for User by QueryBuilder
+
+With the QueryBuilder you have a easy way to build a Query
+
+```h
+QueryBuilder queryBuilder = new QueryBuilder(User.class);
+queryBuilder.query("userName").equalTo("Marissa")
+      .and("meta.created").greaterEquals("2011-10-10 00:00:00")
+      .or("meta.created").lessThan("2013-10-10 00:00:00");
+```
+
+with 
+
+```h
+String whereStatement = queryBuilder.build();
+```
+
+you can get and control the where statement you have been building.
+
+A complete example how you can search for a User is the following
+```h
+//start getting an AccessToken
+AuthService authService = new AuthService.Builder("<YOUR_OSIAM_ADDRESS>").
+     withClientId("<CLIENT_ID>").
+     withClientSecret("<CLIENT_SECRET>").
+     withGrantType(GrantType.PASSWORD).
+     withUsername("<LOGIN_NAME>").
+     withPassword("<PASSWORD>").build();
+AccessToken accessToken = authService.retrieveAccessToken();
+//end getting an AccessToken
+
+//start getting a UserService
+OsiamUserService service = new OsiamUserService.Builder("<OSIAM_SERVER_ADDRESS>").build();
+//end getting a UserService
+
+//example code
+QueryBuilder queryBuilder = new QueryBuilder(User.class);
+queryBuilder.query("userName").equalTo("Marissa")
+      .and("meta.created").greaterEquals("2011-10-10 00:00:00")
+      .or("meta.created").lessThan("2013-10-10 00:00:00");
+QueryResult<User> result = service.searchUsers(queryBuilder, accessToken);
+```
