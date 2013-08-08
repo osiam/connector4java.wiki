@@ -8,6 +8,8 @@ Chapters:
 - [Retrieve a single User](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-a-single-user)
 - [Retrieve all User](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-all-user)
 - [Search for Users](https://github.com/osiam/connector4java/wiki/Working-with-user#search-for-user)
+ - [search string](https://github.com/osiam/connector4java/wiki/Working-with-user#search-for-user-by-search-string)
+ - [by QueryBuilder](https://github.com/osiam/connector4java/wiki/Working-with-user#search-for-user-by-querybuilder)
 
 ## User
 After a User instance was retrieved you can access his parameters.
