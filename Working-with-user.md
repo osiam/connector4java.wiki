@@ -64,7 +64,7 @@ OsiamUserService service = new OsiamUserService.Builder("<OSIAM_SERVER_ADDRESS>"
 //end getting a UserService
 
 //example code
-QueryResult queryResult = service.getAllUsers(accessToken);
+QueryResult<User> queryResult = service.getAllUsers(accessToken);
 int numberOfUsers = queryResult.getTotalResults();
 for (User actUser : queryResult.Resources()) {
 	//...
@@ -81,7 +81,7 @@ In both cases you will get in return a QueryResult described in the section [Ret
 by using the method 
 
 ```h
-QueryResult result = service.searchUsersByQueryString(whereString, accessToken);
+QueryResult<User> result = service.searchUsersByQueryString(whereString, accessToken);
 ```
 
 you can search for Users by providing a string with all where and grouping Criteria.
