@@ -145,6 +145,7 @@ OsiamGroupService service = new OsiamGroupService.Builder("<OSIAM_SERVER_ADDRESS
 QueryBuilder queryBuilder = new QueryBuilder(Group.class);
 queryBuilder.query("displayName").equalTo("<GROUP_NAME>")
       .and("meta.created").greaterEquals("2011-10-10 00:00:00")
-      .or("meta.created").lessThan("2013-10-10 00:00:00");
+      .or("meta.created").lessThan("2013-10-10 00:00:00")
+      .sortOrderDescending();
 QueryResult<Group> result = service.searchGroups(queryBuilder, accessToken);
 ```
