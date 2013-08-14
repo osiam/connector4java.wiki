@@ -8,10 +8,10 @@ The OSIAM connector4java gives you a easy way to retriev a org.osiam.client.oaut
  
 **[Grant: password](https://github.com/osiam/server/wiki/api_documentation#resource-owner-password-credentials-grant)**
 
-To retrieve an AccessToken Object first your have to create an AuthService Object.
+To retrieve an AccessToken Object first your have to create an org.osiam.client.oauth. **AuthService** Object.
 
 ```sh
-org.osiam.client.oauth.AuthService authService = new AuthService.Builder("<YOUR_OSIAM_ADDRESS>").
+AuthService authService = new AuthService.Builder("<YOUR_OSIAM_ADDRESS>").
      withClientId("<CLIENT_ID>").
      withClientSecret("<CLIENT_SECRET>").
      withGrantType(GrantType.PASSWORD).
