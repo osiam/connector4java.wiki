@@ -4,6 +4,7 @@ The User which will be used by OSIAM and the java connector is a org.osiam.resou
 For more detailed information about this, please click [here](https://github.com/osiam/scim-schema/wiki)
 
 Chapters:
+- [OsiamUserService](https://github.com/osiam/connector4java/wiki/Working-with-user#osiamuserservice)
 - [User Object](https://github.com/osiam/connector4java/wiki/Working-with-user#user)
 - [Retrieve a single User](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-a-single-user)
 - [Retrieve all User](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-all-user)
