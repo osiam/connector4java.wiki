@@ -23,13 +23,11 @@ OsiamGroupService service = new OsiamGroupService.Builder("<OSIAM_SERVER_ADDRESS
 ## Group
 After a Group instance was retrieved you can access his parameters.
 
-```h
-//start getting a Group
-OsiamGroupService service = new OsiamGroupService.Builder("<OSIAM_SERVER_ADDRESS>").build();
-Group group = service.getGroupByUUID(<GROUP_UUID>, validAccessToken);
-//end getting a Group
+> AccessTocken accessTocken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
 
-//example code
+> OsiamGroupService service = new [OsiamGroupService](https://github.com/osiam/connector4java/wiki/Working-with-groups#osiamgroupservice)
+
+```h
 String displayName = group.getDisplayName();
 //...
 ```
@@ -37,40 +35,25 @@ String displayName = group.getDisplayName();
 ## Retrieve a single Group
    
 To retrieve a single Group you need his id which is a UUID like 94bbe688-4b1e-4e4e-80e7-e5ba5c4d6db4.
-You also need a valid [AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#accesstoken).
-If you have these both parameters you need to create a org.osiam.client **OsiamGroupService** Object.
+
+> AccessTocken accessTocken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
+
+> OsiamGroupService service = new [OsiamGroupService](https://github.com/osiam/connector4java/wiki/Working-with-groups#osiamgroupservice)
 
 ```sh
-OsiamGroupService service = new OsiamGroupService.Builder("<OSIAM_SERVER_ADDRESS>").build();
-```
-
-with this it is possible to get a Group
-
-```sh
-Group group = service.getGroupByUUID(<GROUP_UUID>, validAccessToken);
+Group group = service.getGroupByUUID(<GROUP_UUID>, accessToken);
 ```
 (please watch the possible runtimeException which are explained in the Javadoc)
 
 ## Retrieve all Groups
 
-If you want to retrieve all Groups (max 100 at the moment) you can call the following
+If you want to retrieve all Groups you can call the following
+
+> AccessTocken accessTocken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
+
+> OsiamGroupService service = new [OsiamGroupService](https://github.com/osiam/connector4java/wiki/Working-with-groups#osiamgroupservice)
 
 ```h
-//start getting an AccessToken
-AuthService authService = new AuthService.Builder("<YOUR_OSIAM_ADDRESS>").
-     withClientId("<CLIENT_ID>").
-     withClientSecret("<CLIENT_SECRET>").
-     withGrantType(GrantType.PASSWORD).
-     withUsername("<LOGIN_NAME>").
-     withPassword("<PASSWORD>").build();
-AccessToken accessToken = authService.retrieveAccessToken();
-//end getting an AccessToken
-
-//start getting a GroupService
-OsiamGroupService service = new OsiamGroupService.Builder("<OSIAM_SERVER_ADDRESS>").build();
-//end getting a GroupService
-
-//example code
 QueryResult<Group> queryResult = service.getAllGroups(accessToken);
 int numberOfGroups = queryResult.getTotalResults();
 for (Group actGroup : queryResult.Resources()) {
@@ -87,7 +70,7 @@ In both cases you will get in return a QueryResult described in the section [Ret
 by using the method 
 
 ```h
-QueryResult<Group> result = service.searchGroupsByQueryString(whereString, accessToken);
+QueryResult<Group> result = service.searchGroups(whereString, accessToken);
 ```
 
 you can search for groups by providing a string with all where and grouping Criteria.
@@ -129,32 +112,39 @@ queryBuilder.query("displayName").equalTo("<GROUP_NAME>")
 with 
 
 ```h
-String whereStatement = queryBuilder.build();
+String whereStatement = queryBuilder.build().toString();
 ```
 
 you can get and control the where statement you have been building.
 
 A complete example how you can search for a Groups is the following
+
+
+> AccessTocken accessTocken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
+
+> OsiamGroupService service = new [OsiamGroupService](https://github.com/osiam/connector4java/wiki/Working-with-groups#osiamgroupservice)
+
 ```h
-//start getting an AccessToken
-AuthService authService = new AuthService.Builder("<YOUR_OSIAM_ADDRESS>").
-     withClientId("<CLIENT_ID>").
-     withClientSecret("<CLIENT_SECRET>").
-     withGrantType(GrantType.PASSWORD).
-     withUsername("<LOGIN_NAME>").
-     withPassword("<PASSWORD>").build();
-AccessToken accessToken = authService.retrieveAccessToken();
-//end getting an AccessToken
-
-//start getting a GroupService
-OsiamGroupService service = new OsiamGroupService.Builder("<OSIAM_SERVER_ADDRESS>").build();
-//end getting a GroupService
-
-//example code
 QueryBuilder queryBuilder = new QueryBuilder(Group.class);
 queryBuilder.query("displayName").equalTo("<GROUP_NAME>")
       .and("meta.created").greaterEquals("2011-10-10 00:00:00")
       .or("meta.created").lessThan("2013-10-10 00:00:00")
+      .sortBy("displayName")
       .sortOrderDescending();
-QueryResult<Group> result = service.searchGroups(queryBuilder, accessToken);
+QueryResult<Group> result = service.searchGroups(queryBuilder.build(), accessToken);
 ```
+
+#### braces
+If for more complex Querys you need to do this with braches you can do this with using a seperat QueryBuild for the inner query.
+
+```h
+QueryBuilder innerQuery = new QueryBuilder(Group.class);
+innerQuery.filter("displayName").equalTo("group01").or("displayName").equalTo("group02");
+
+QueryBuilder mainQuery = new QueryBuilder(Group.class);
+mainQuery.filter("meta.created").greaterThan("2011-10-10 00:00:00").and(innerQuery);
+```
+
+The result of this example will be 
+
+**filter=meta.created gt "2011-10-10 00:00:00" and (displayName eq "group01" or displayName eq "group02")**
