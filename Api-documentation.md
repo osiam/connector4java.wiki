@@ -2,10 +2,14 @@
 
 ### [User](https://github.com/osiam/connector4java/wiki/Working-with-user)
 
+- [OsiamUserService](https://github.com/osiam/connector4java/wiki/Working-with-user#osiamuserservice)
 - [User Object](https://github.com/osiam/connector4java/wiki/Working-with-user#user)
 - [Retrieve a single User](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-a-single-user)
 - [Retrieve all User](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-all-user)
 - [Search for Users](https://github.com/osiam/connector4java/wiki/Working-with-user#search-for-user)
+ - [search string](https://github.com/osiam/connector4java/wiki/Working-with-user#search-for-user-by-search-string)
+ - [by QueryBuilder](https://github.com/osiam/connector4java/wiki/Working-with-user#search-for-user-by-querybuilder)
+      - [braces](https://github.com/osiam/connector4java/wiki/Working-with-user#braces)
 
 ### [Group](https://github.com/osiam/connector4java/wiki/Working-with-groups)
 
