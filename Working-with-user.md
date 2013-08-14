@@ -11,8 +11,20 @@ Chapters:
  - [search string](https://github.com/osiam/connector4java/wiki/Working-with-user#search-for-user-by-search-string)
  - [by QueryBuilder](https://github.com/osiam/connector4java/wiki/Working-with-user#search-for-user-by-querybuilder)
 
+## OsiamUserService
+To get or to search for User you need to create a OsiamUserService Object.
+
+> AccessTocken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
+
+```h
+User user = service.getUserByUUID(<USER_UUID>, accessToken);
+```
+
 ## User
 After a User instance was retrieved you can access his parameters.
+
+
+> AccessTocken accessTocken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
 
 ```h
 //start getting an User
