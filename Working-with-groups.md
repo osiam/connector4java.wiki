@@ -10,7 +10,7 @@ Chapters:
 - [Retrieve all Groups](https://github.com/osiam/connector4java/wiki/Working-with-groups#retrieve-all-groups)
 - [Search for groups](https://github.com/osiam/connector4java/wiki/Working-with-groups#search-for-groups)
  - [by search string](https://github.com/osiam/connector4java/wiki/Working-with-groups#search-for-groups-by-search-string)
- - [by QueryBuilder](https://github.com/osiam/connector4java/wiki/Working-with-groups#search-for-groups-by-querybuilder)
+ - [by Query.Builder](https://github.com/osiam/connector4java/wiki/Working-with-groups#search-for-groups-by-query)
       - [braces](https://github.com/osiam/connector4java/wiki/Working-with-groups#braces)
 
 ## OsiamGroupService
@@ -100,12 +100,12 @@ Some of the supported fields for searching a group are:
 
 (For a detailed list of all supported fields please have a look the scim schema of a group.)
 
-## Search for Groups by QueryBuilder
+## Search for Groups by Query
 
-With the QueryBuilder you have a easy way to build a Query
+With the Query class you have a easy way to build a Query
 
 ```h
-QueryBuilder queryBuilder = new QueryBuilder(Group.class);
+Query.Builder queryBuilder = new Query.Builder(Group.class);
 queryBuilder.query("displayName").equalTo("<GROUP_NAME>")
       .and("meta.created").greaterEquals("2011-10-10 00:00:00")
       .or("meta.created").lessThan("2013-10-10 00:00:00");
@@ -127,7 +127,7 @@ A complete example how you can search for a Groups is the following
 > OsiamGroupService service = new [OsiamGroupService](https://github.com/osiam/connector4java/wiki/Working-with-groups#osiamgroupservice)
 
 ```h
-QueryBuilder queryBuilder = new QueryBuilder(Group.class);
+Query.Builder queryBuilder = new Query.Builder(Group.class);
 queryBuilder.query("displayName").equalTo("<GROUP_NAME>")
       .and("meta.created").greaterEquals("2011-10-10 00:00:00")
       .or("meta.created").lessThan("2013-10-10 00:00:00")
@@ -137,13 +137,13 @@ QueryResult<Group> result = service.searchGroups(queryBuilder.build(), accessTok
 ```
 
 #### braces
-If for more complex Querys you need to do this with braches you can do this with using a seperat QueryBuild for the inner query.
+If for more complex Querys you need to do this with braches you can do this with using a seperat Query for the inner query.
 
 ```h
-QueryBuilder innerQuery = new QueryBuilder(Group.class);
+Query.Builder innerQuery = new Query.Builder(Group.class);
 innerQuery.filter("displayName").equalTo("group01").or("displayName").equalTo("group02");
 
-QueryBuilder mainQuery = new QueryBuilder(Group.class);
+Query.Builder mainQuery = new Query.Builder(Group.class);
 mainQuery.filter("meta.created").greaterThan("2011-10-10 00:00:00").and(innerQuery);
 ```
 
