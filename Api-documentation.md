@@ -8,7 +8,7 @@
 - [Retrieve all User](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-all-user)
 - [Search for Users](https://github.com/osiam/connector4java/wiki/Working-with-user#search-for-user)
  - [search string](https://github.com/osiam/connector4java/wiki/Working-with-user#search-for-user-by-search-string)
- - [by QueryBuilder](https://github.com/osiam/connector4java/wiki/Working-with-user#search-for-user-by-query)
+ - [by Query](https://github.com/osiam/connector4java/wiki/Working-with-user#search-for-user-by-query)
       - [braces](https://github.com/osiam/connector4java/wiki/Working-with-user#braces)
 
 ### [Group](https://github.com/osiam/connector4java/wiki/Working-with-groups)
@@ -19,7 +19,7 @@
 - [Retrieve all Groups](https://github.com/osiam/connector4java/wiki/Working-with-groups#retrieve-all-groups)
 - [Search for groups](https://github.com/osiam/connector4java/wiki/Working-with-groups#search-for-groups)
  - [by search string](https://github.com/osiam/connector4java/wiki/Working-with-groups#search-for-groups-by-search-string)
- - [by QueryBuilder](https://github.com/osiam/connector4java/wiki/Working-with-groups#search-for-groups-by-query)
+ - [by Query](https://github.com/osiam/connector4java/wiki/Working-with-groups#search-for-groups-by-query)
       - [braces](https://github.com/osiam/connector4java/wiki/Working-with-groups#braces)
 
 ### [Query](https://github.com/osiam/connector4java/wiki/query)
