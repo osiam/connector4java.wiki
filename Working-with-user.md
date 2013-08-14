@@ -81,6 +81,10 @@ In both cases you will get in return a QueryResult described in the section [Ret
 
 by using the method 
 
+> AccessTocken accessTocken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
+
+> OsiamUserService service = new [OsiamUserService](https://github.com/osiam/connector4java/wiki/Working-with-user#osiamuserservice)
+
 ```h
 QueryResult<User> result = service.searchUsers(whereString, accessToken);
 ```
