@@ -149,7 +149,7 @@ queryBuilder.query("userName").equalTo("Marissa")
       .or("meta.created").lessThan("2013-10-10 00:00:00")
       .sortBy("userName")
       .sortOrderAscending();
-QueryResult<User> result = service.searchUsers(queryBuilder, accessToken);
+QueryResult<User> result = service.searchUsers(queryBuilder.build(), accessToken);
 ```
 
 #### braces
