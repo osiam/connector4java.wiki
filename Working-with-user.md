@@ -11,6 +11,8 @@ Chapters:
 - [Search for Users](https://github.com/osiam/connector4java/wiki/Working-with-user#search-for-user)
  - [search string](https://github.com/osiam/connector4java/wiki/Working-with-user#search-for-user-by-search-string)
  - [by QueryBuilder](https://github.com/osiam/connector4java/wiki/Working-with-user#search-for-user-by-querybuilder)
+      - [braces](https://github.com/osiam/connector4java/wiki/Working-with-user#braces)
+      - [sorting By](https://github.com/osiam/connector4java/wiki/Working-with-user#sorting-by)
 
 ## OsiamUserService
 To get or to search for User you need to create a OsiamUserService Object.
