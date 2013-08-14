@@ -11,6 +11,15 @@ Chapters:
  - [by search string](https://github.com/osiam/connector4java/wiki/Working-with-groups#search-for-groups-by-search-string)
  - [by QueryBuilder](https://github.com/osiam/connector4java/wiki/Working-with-groups#search-for-groups-by-querybuilder)
 
+## OsiamGroupService
+To get or to search for Groups you need to create a OsiamGroupService Object.
+
+> AccessTocken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
+
+```h
+OsiamGroupService service = new OsiamGroupService.Builder("<OSIAM_SERVER_ADDRESS>").build();
+```
+
 ## Group
 After a Group instance was retrieved you can access his parameters.
 
