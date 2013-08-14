@@ -17,7 +17,7 @@ To get or to search for User you need to create a OsiamUserService Object.
 > AccessTocken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
 
 ```h
-User user = service.getUserByUUID(<USER_UUID>, accessToken);
+OsiamUserService service = new OsiamUserService.Builder("<OSIAM_SERVER_ADDRESS>").build();
 ```
 
 ## User
@@ -26,9 +26,10 @@ After a User instance was retrieved you can access his parameters.
 
 > AccessTocken accessTocken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
 
+> OsiamUserService service = new [OsiamUserService](https://github.com/osiam/connector4java/wiki/Working-with-user#osiamuserservice)
+
 ```h
 //start getting an User
-OsiamUserService service = new OsiamUserService.Builder("<OSIAM_SERVER_ADDRESS>").build();
 User user = service.getUserByUUID(<USER_UUID>, validAccessToken);
 //end getting an User
 
@@ -44,40 +45,26 @@ String password = user.getPassword(); // will always be null
 ## Retrieve a single User
    
 To retrieve a single User you need his id which is a UUID like 94bbe688-4b1e-4e4e-80e7-e5ba5c4d6db4.
-You also need a valid [AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#accesstoken).
-If you have these both parameters you need to create a org.osiam.client **OsiamUserService** Object.
+
+
+> AccessTocken accessTocken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
+
+> OsiamUserService service = new [OsiamUserService](https://github.com/osiam/connector4java/wiki/Working-with-user#osiamuserservice)
 
 ```sh
-OsiamUserService service = new OsiamUserService.Builder("<OSIAM_SERVER_ADDRESS>").build();
-```
-
-with this it is possible to get a User
-
-```sh
-User user = service.getUserByUUID(<USER_UUID>, validAccessToken);
+User user = service.getUserByUUID(<USER_UUID>, accessToken);
 ```
 (please watch the possible runtimeException which are explained in the Javadoc)
 
 ## Retrieve all User
 
-If you want to retrieve all User (max 100 at the moment) you can call the following
+If you want to retrieve all User you can call the following
+
+> AccessTocken accessTocken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
+
+> OsiamUserService service = new [OsiamUserService](https://github.com/osiam/connector4java/wiki/Working-with-user#osiamuserservice)
 
 ```h
-//start getting an AccessToken
-AuthService authService = new AuthService.Builder("<YOUR_OSIAM_ADDRESS>").
-     withClientId("<CLIENT_ID>").
-     withClientSecret("<CLIENT_SECRET>").
-     withGrantType(GrantType.PASSWORD).
-     withUsername("<LOGIN_NAME>").
-     withPassword("<PASSWORD>").build();
-AccessToken accessToken = authService.retrieveAccessToken();
-//end getting an AccessToken
-
-//start getting a UserService
-OsiamUserService service = new OsiamUserService.Builder("<OSIAM_SERVER_ADDRESS>").build();
-//end getting a UserService
-
-//example code
 QueryResult<User> queryResult = service.getAllUsers(accessToken);
 int numberOfUsers = queryResult.getTotalResults();
 for (User actUser : queryResult.Resources()) {
