@@ -10,7 +10,7 @@ Chapters:
 - [Retrieve all User](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-all-user)
 - [Search for Users](https://github.com/osiam/connector4java/wiki/Working-with-user#search-for-user)
  - [search string](https://github.com/osiam/connector4java/wiki/Working-with-user#search-for-user-by-search-string)
- - [by QueryBuilder](https://github.com/osiam/connector4java/wiki/Working-with-user#search-for-user-by-querybuilder)
+ - [by Query](https://github.com/osiam/connector4java/wiki/Working-with-user#search-for-user-by-query)
       - [braces](https://github.com/osiam/connector4java/wiki/Working-with-user#braces)
 
 ## OsiamUserService
@@ -117,12 +117,12 @@ Some of the supported fields for searching a group are:
 
 (For a detailed list of all supported fields please have a look the scim schema of a group.)
 
-### Search for User by QueryBuilder
+### Search for User by Query
 
-With the QueryBuilder you have a easy way to build a Query
+With the Query you have a easy way to build a Query
 
 ```h
-QueryBuilder queryBuilder = new QueryBuilder(User.class);
+Query.Builder queryBuilder = new Query.Builder(User.class);
 queryBuilder.query("userName").equalTo("Marissa")
       .and("meta.created").greaterEquals("2011-10-10 00:00:00")
       .or("meta.created").lessThan("2013-10-10 00:00:00");
@@ -143,7 +143,7 @@ A complete example how you can search for a User is the following
 > OsiamUserService service = new [OsiamUserService](https://github.com/osiam/connector4java/wiki/Working-with-user#osiamuserservice)
 
 ```h
-QueryBuilder queryBuilder = new QueryBuilder(User.class);
+Query.Builder queryBuilder = new Query.Builder(User.class);
 queryBuilder.query("userName").equalTo("Marissa")
       .and("meta.created").greaterEquals("2011-10-10 00:00:00")
       .or("meta.created").lessThan("2013-10-10 00:00:00")
@@ -153,13 +153,13 @@ QueryResult<User> result = service.searchUsers(queryBuilder.build(), accessToken
 ```
 
 #### braces
-If for more complex Querys you need to do this with braches you can do this with using a seperat QueryBuild for the inner query.
+If for more complex Querys you need to do this with braches you can do this with using a seperat Query for the inner query.
 
 ```h
-QueryBuilder innerQuery = new QueryBuilder(User.class);
+Query.Builder innerQuery = new Query.Builder(User.class);
 innerQuery.filter("userName").equalTo("Marissa").or("userName").equalTo("Miller");
 
-QueryBuilder mainQuery = new QueryBuilder(User.class);
+Query.Builder mainQuery = new Query.Builder(User.class);
 mainQuery.filter("meta.created").greaterThan("2011-10-10 00:00:00").and(innerQuery);
 ```
 
