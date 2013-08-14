@@ -17,3 +17,6 @@
 - [Retrieve a single Group](https://github.com/osiam/connector4java/wiki/Working-with-groups#retrieve-a-single-group)
 - [Retrieve all Groups](https://github.com/osiam/connector4java/wiki/Working-with-groups#retrieve-all-groups)
 - [Search for groups](https://github.com/osiam/connector4java/wiki/Working-with-groups#search-for-groups)
+ - [by search string](https://github.com/osiam/connector4java/wiki/Working-with-groups#search-for-groups-by-search-string)
+ - [by QueryBuilder](https://github.com/osiam/connector4java/wiki/Working-with-groups#search-for-groups-by-querybuilder)
+      - [braces](https://github.com/osiam/connector4java/wiki/Working-with-groups#braces)
