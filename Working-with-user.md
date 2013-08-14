@@ -78,7 +78,7 @@ for (User actUser : queryResult.Resources()) {
 If you want to search for existing User you can do this either with the provided builder or by providing a search "where" string.
 In both cases you will get in return a QueryResult described in the section [Retrieve all Users](https://github.com/osiam/connector4java/wiki/_preview#retrieve-all-user)
 
-## Search for User by search string
+### Search for User by search string
 
 by using the method 
 
@@ -116,7 +116,7 @@ Some of the supported fields for searching a group are:
 
 (For a detailed list of all supported fields please have a look the scim schema of a group.)
 
-## Search for User by QueryBuilder
+### Search for User by QueryBuilder
 
 With the QueryBuilder you have a easy way to build a Query
 
@@ -130,32 +130,53 @@ queryBuilder.query("userName").equalTo("Marissa")
 with 
 
 ```h
-String whereStatement = queryBuilder.build();
+String whereStatement = queryBuilder.build().toString();
 ```
 
 you can get and control the where statement you have been building.
 
 A complete example how you can search for a User is the following
+
+> AccessTocken accessTocken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
+
+> OsiamUserService service = new [OsiamUserService](https://github.com/osiam/connector4java/wiki/Working-with-user#osiamuserservice)
+
 ```h
-//start getting an AccessToken
-AuthService authService = new AuthService.Builder("<YOUR_OSIAM_ADDRESS>").
-     withClientId("<CLIENT_ID>").
-     withClientSecret("<CLIENT_SECRET>").
-     withGrantType(GrantType.PASSWORD).
-     withUsername("<LOGIN_NAME>").
-     withPassword("<PASSWORD>").build();
-AccessToken accessToken = authService.retrieveAccessToken();
-//end getting an AccessToken
-
-//start getting a UserService
-OsiamUserService service = new OsiamUserService.Builder("<OSIAM_SERVER_ADDRESS>").build();
-//end getting a UserService
-
-//example code
 QueryBuilder queryBuilder = new QueryBuilder(User.class);
 queryBuilder.query("userName").equalTo("Marissa")
       .and("meta.created").greaterEquals("2011-10-10 00:00:00")
       .or("meta.created").lessThan("2013-10-10 00:00:00")
       .sortOrderAscending();
 QueryResult<User> result = service.searchUsers(queryBuilder, accessToken);
+```
+
+#### braces
+If for more complex Querys you need to do this with braches you can do this with using a seperat QueryBuild for the inner query.
+
+```h
+QueryBuilder innerQuery = new QueryBuilder(User.class);
+innerQuery.filter("userName").equalTo("Marissa").or("userName").equalTo("Miller");
+
+QueryBuilder mainQuery = new QueryBuilder(User.class);
+mainQuery.filter("meta.created").greaterThan("2011-10-10 00:00:00").and(innerQuery);
+```
+
+The result of this example will be 
+
+**filter=meta.created gt "2011-10-10 00:00:00" and (userName eq "Marissa" or userName eq "Miller")**
+
+#### sorting By
+If you want to add some sorting Columns you can do this 2 ways
+
+```h
+QueryBuilder mainQuery = new QueryBuilder(User.class);
+mainQuery.sortBy("meta.created", "userName");
+```
+
+or
+
+```h
+QueryBuilder mainQuery = new QueryBuilder(User.class);
+mainQuery.sortBy("meta.created")
+         .sortBy("userName");
 ```
