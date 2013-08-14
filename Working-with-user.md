@@ -119,7 +119,7 @@ Some of the supported fields for searching a group are:
 
 ### Search for User by Query
 
-With the Query you have a easy way to build a Query
+With the Query class you have a easy way to build a Query
 
 ```h
 Query.Builder queryBuilder = new Query.Builder(User.class);
