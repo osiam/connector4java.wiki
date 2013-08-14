@@ -10,6 +10,7 @@ Chapters:
 - [Search for groups](https://github.com/osiam/connector4java/wiki/Working-with-groups#search-for-groups)
  - [by search string](https://github.com/osiam/connector4java/wiki/Working-with-groups#search-for-groups-by-search-string)
  - [by QueryBuilder](https://github.com/osiam/connector4java/wiki/Working-with-groups#search-for-groups-by-querybuilder)
+      - [braces](https://github.com/osiam/connector4java/wiki/Working-with-groups#braces)
 
 ## OsiamGroupService
 To get or to search for Groups you need to create a OsiamGroupService Object.
