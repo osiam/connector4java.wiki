@@ -12,7 +12,6 @@ Chapters:
  - [search string](https://github.com/osiam/connector4java/wiki/Working-with-user#search-for-user-by-search-string)
  - [by QueryBuilder](https://github.com/osiam/connector4java/wiki/Working-with-user#search-for-user-by-querybuilder)
       - [braces](https://github.com/osiam/connector4java/wiki/Working-with-user#braces)
-      - [sorting By](https://github.com/osiam/connector4java/wiki/Working-with-user#sorting-by)
 
 ## OsiamUserService
 To get or to search for User you need to create a OsiamUserService Object.
@@ -148,6 +147,7 @@ QueryBuilder queryBuilder = new QueryBuilder(User.class);
 queryBuilder.query("userName").equalTo("Marissa")
       .and("meta.created").greaterEquals("2011-10-10 00:00:00")
       .or("meta.created").lessThan("2013-10-10 00:00:00")
+      .sortBy("userName")
       .sortOrderAscending();
 QueryResult<User> result = service.searchUsers(queryBuilder, accessToken);
 ```
@@ -166,19 +166,3 @@ mainQuery.filter("meta.created").greaterThan("2011-10-10 00:00:00").and(innerQue
 The result of this example will be 
 
 **filter=meta.created gt "2011-10-10 00:00:00" and (userName eq "Marissa" or userName eq "Miller")**
-
-#### sorting By
-If you want to add some sorting Columns you can do this 2 ways
-
-```h
-QueryBuilder mainQuery = new QueryBuilder(User.class);
-mainQuery.sortBy("meta.created", "userName");
-```
-
-or
-
-```h
-QueryBuilder mainQuery = new QueryBuilder(User.class);
-mainQuery.sortBy("meta.created")
-         .sortBy("userName");
-```
