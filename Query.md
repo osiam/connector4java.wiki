@@ -3,6 +3,11 @@ If you want to search for Users or Groups you can do this by a string or by a Qu
 The Query.Builder will help you to build the needed query to get any search result you need.
 The Query object also gives you the possibility to move to the next or the prevision page.
 
+
+Chapters:
+- [Creating a Query Object]
+
+## Creating a Query Object
 A Query Object can be created by
 
 ```h
@@ -41,7 +46,7 @@ To get a Query.Builder please call
 
 ```h
 Query.Builder queryBuilder = new Query.Builder(User.class);
-``` 
+```
 
 #### creating the filter (where) statement
 
