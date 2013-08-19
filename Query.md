@@ -25,7 +25,7 @@ or
 Query query = new Query.Builder(Group.class).....build();
 ```
 
-With query.toString() is it possible to get a complete query with all given Parameters to write it, for example, in logstatements.
+With query.toString() is it possible to get a complete query with all given Parameters to write it, for example, in log statements.
 
 If you have more Users or Groups than one page will hold (standard 100) you can get with
 
@@ -33,9 +33,9 @@ If you have more Users or Groups than one page will hold (standard 100) you can 
 Query newQuery = query.nextPage();
 ```
 
-a new query which will gives you the users of the next page.
+a new query which will gives you the results of the next page.
 
-In the same way you can get the last page with 
+In the same way you can get the previous page with 
 
 ```h
 Query newQuery = query.previousPage();
@@ -111,7 +111,7 @@ with
 queryBuilder.countPerPage(20);
 ```
 
-can define how many Users/Groups you want to get for the actual request.
+you can define how many Users/Groups you want to get for the actual request.
 
 #### start index
 with
@@ -120,4 +120,4 @@ with
 queryBuilder.startIndex(10);
 ```
 
-you can define at which position you want to start retrieving your results.
+you can define The 1-based index of the first search result.
