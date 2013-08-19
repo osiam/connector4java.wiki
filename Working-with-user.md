@@ -1,7 +1,7 @@
 To perform any actions with Users you always need a access token. How you can retrieve a access token can be seen [here](https://github.com/osiam/connector4java/wiki/Login-and-getting-a-access-token).
 
 The User which will be used by OSIAM and the java connector is a org.osiam.resources.scim. **User**.
-For more detailed information about this, please click [here](https://github.com/osiam/scim-schema/wiki)
+For more detailed information about it, please click [here](https://github.com/osiam/scim-schema/wiki)
 
 Chapters:
 - [OsiamUserService](https://github.com/osiam/connector4java/wiki/Working-with-user#osiamuserservice)
@@ -14,7 +14,7 @@ Chapters:
       - [braces](https://github.com/osiam/connector4java/wiki/Working-with-user#braces)
 
 ## OsiamUserService
-To get or to search for User you need to create a OsiamUserService Object.
+To get or to search a User you need to create a OsiamUserService Object.
 
 > AccessTocken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
 
@@ -46,7 +46,7 @@ String password = user.getPassword(); // will always be null
 
 ## Retrieve a single User
    
-To retrieve a single User you need his id which is a UUID like 94bbe688-4b1e-4e4e-80e7-e5ba5c4d6db4.
+To retrieve a single User you need his UUID which is like 94bbe688-4b1e-4e4e-80e7-e5ba5c4d6db4.
 
 
 > AccessTocken accessTocken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
@@ -77,7 +77,7 @@ for (User actUser : queryResult.Resources()) {
 
 ## Search for User
 If you want to search for existing User you can do this either with the provided builder or by providing a search "where" string.
-In both cases you will get in return a QueryResult described in the section [Retrieve all Users](https://github.com/osiam/connector4java/wiki/_preview#retrieve-all-user)
+In both cases you will get a QueryResult described in the section [Retrieve all Users](https://github.com/osiam/connector4java/wiki/_preview#retrieve-all-user)
 
 ### Search for User by search string
 
@@ -115,7 +115,7 @@ Some of the supported fields for searching a group are:
 * meta.resourceType
 * emails.value
 
-(For a detailed list of all supported fields please have a look the scim schema of a group.)
+(For a detailed list of all supported fields please have a look at the scim schema of a User.)
 
 ### Search for User by Query
 
@@ -153,7 +153,7 @@ QueryResult<User> result = service.searchUsers(queryBuilder.build(), accessToken
 ```
 
 #### braces
-If for more complex Querys you need to do this with braches you can do this with using a seperat Query for the inner query.
+For more complex Querys you need to do this with braches you can do this with using a seperat Query for the inner query.
 
 ```h
 Query.Builder innerQuery = new Query.Builder(User.class);
