@@ -14,7 +14,7 @@ Chapters:
       - [braces](https://github.com/osiam/connector4java/wiki/Working-with-groups#braces)
 
 ## OsiamGroupService
-To get or to search for Groups you need to create a OsiamGroupService Object.
+To get or search for groups you need to create an OsiamGroupService object.
 
 > AccessTocken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
 
@@ -45,7 +45,7 @@ To retrieve a single Group you need his id which is a UUID like 94bbe688-4b1e-4e
 ```sh
 Group group = service.getGroupByUUID(<GROUP_UUID>, accessToken);
 ```
-(please watch the possible runtimeException which are explained in the Javadoc)
+(beware of the possible runtimeException which are explained in the Javadoc)
 
 ## Retrieve all Groups
 
@@ -64,7 +64,7 @@ for (Group actGroup : queryResult.Resources()) {
 //...
 ```
 ## Search for groups
-If you want to search for existing groups you can do this either with the provided builder or by providing a search "where" string.
+If you want to search existing groups you can do this either with the provided builder or by providing a search "where" string.
 In both cases you will get in return a QueryResult described in the section [Retrieve all Groups](https://github.com/osiam/connector4java/wiki/_preview#retrieve-all-groups)
 
 ## Search for groups by search string
@@ -98,11 +98,11 @@ Some of the supported fields for searching a group are:
 * meta.version
 * meta.resourceType
 
-(For a detailed list of all supported fields please have a look the scim schema of a group.)
+(For a detailed list of all supported fields please have a look at the scim schema for groups.)
 
 ## Search for Groups by Query
 
-With the Query class you have a easy way to build a Query
+With the Query class you have an easy way to build a Query
 
 ```h
 Query.Builder queryBuilder = new Query.Builder(Group.class);
@@ -137,7 +137,7 @@ QueryResult<Group> result = service.searchGroups(queryBuilder.build(), accessTok
 ```
 
 #### braces
-If for more complex Querys you need to do this with braches you can do this with using a seperat Query for the inner query.
+For more complex Querys you have to do this with braches you can do this with using a seperat Query for the inner query.
 
 ```h
 Query.Builder innerQuery = new Query.Builder(Group.class);
