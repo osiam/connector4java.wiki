@@ -123,7 +123,7 @@ With the Query class you have a easy way to build a Query
 
 ```h
 Query.Builder queryBuilder = new Query.Builder(User.class);
-queryBuilder.query("userName").equalTo("Marissa")
+queryBuilder.filter("userName").equalTo("Marissa")
       .and("meta.created").greaterEquals("2011-10-10 00:00:00")
       .or("meta.created").lessThan("2013-10-10 00:00:00");
 ```
@@ -144,11 +144,11 @@ A complete example how you can search for a User is the following
 
 ```h
 Query.Builder queryBuilder = new Query.Builder(User.class);
-queryBuilder.query("userName").equalTo("Marissa")
+queryBuilder.filter("userName").equalTo("Marissa")
       .and("meta.created").greaterEquals("2011-10-10 00:00:00")
       .or("meta.created").lessThan("2013-10-10 00:00:00")
       .sortBy("userName")
-      .sortOrderAscending();
+      .sortOrder(SortOrder.ASCENDING);
 QueryResult<User> result = service.searchUsers(queryBuilder.build(), accessToken);
 ```
 
