@@ -1,4 +1,4 @@
-### [Login and geeting an access token](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token)
+### [Login and getting an access token](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token)
 
 ### [User](https://github.com/osiam/connector4java/wiki/Working-with-user)
 
