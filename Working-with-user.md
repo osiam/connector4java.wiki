@@ -59,6 +59,8 @@ User user = service.getUserByUUID(<USER_UUID>, accessToken);
 ```
 (please watch the possible runtimeException which are explained in the Javadoc)
 
+## Retrieve the currently logged in User by his access token
+
 ## Retrieve all User
 
 If you want to retrieve all User you can call the following
