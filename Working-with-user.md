@@ -76,7 +76,7 @@ for (User actUser : queryResult.Resources()) {
 ```
 
 ## Search for User
-If you want to search for existing User you can do this either with the provided builder or by providing a search "where" string.
+If you want to search for existing User you can do this either with the provided builder or by providing a URL encoded search "where" string.
 In both cases you will get a QueryResult described in the section [Retrieve all Users](https://github.com/osiam/connector4java/wiki/_preview#retrieve-all-user)
 
 ### Search for User by search string
@@ -92,6 +92,8 @@ QueryResult<User> result = service.searchUsers(whereString, accessToken);
 ```
 
 you can search for Users by providing a string with all where and grouping Criteria.
+
+**Note:** The query string should be URL encoded!
 
 (For a detailed example please have a look at [Retrieve all Users](https://github.com/osiam/connector4java/wiki/_preview#retrieve-all-user) and replace the first line under //example code with this example)
 
