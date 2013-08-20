@@ -1,12 +1,13 @@
-To perform any actions with Users you always need a access token. How you can retrieve a access token can be seen [here](https://github.com/osiam/connector4java/wiki/Login-and-getting-a-access-token).
+To perform any actions with Users you always need an access token. How you can retrieve an access token is explained [here](https://github.com/osiam/connector4java/wiki/Login-and-getting-a-access-token).
 
-The User which will be used by OSIAM and the java connector is a org.osiam.resources.scim. **User**.
-For more detailed information about it, please click [here](https://github.com/osiam/scim-schema/wiki)
+The User class that will be used by OSIAM and the java connector is org.osiam.resources.scim. **User**.
+Detailed information about this class can be found [here](https://github.com/osiam/scim-schema/wiki).
 
 Chapters:
 - [OsiamUserService](https://github.com/osiam/connector4java/wiki/Working-with-user#osiamuserservice)
 - [User Object](https://github.com/osiam/connector4java/wiki/Working-with-user#user)
 - [Retrieve a single User](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-a-single-user)
+- [Retrieve the currently logged in User by his access token](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-the-currently-logged-in-user-by-his-access-token)
 - [Retrieve all User](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-all-user)
 - [Search for Users](https://github.com/osiam/connector4java/wiki/Working-with-user#search-for-user)
  - [search string](https://github.com/osiam/connector4java/wiki/Working-with-user#search-for-user-by-search-string)
