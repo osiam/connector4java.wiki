@@ -61,8 +61,7 @@ User user = service.getUserByUUID(<USER_UUID>, accessToken);
 
 ## Retrieve the currently logged in User by his access token
 
-To retrieve a single User you need his UUID which is like 94bbe688-4b1e-4e4e-80e7-e5ba5c4d6db4.
-
+You can retrieve a logged in User by his access token, by using the getMe() method.
 
 > AccessTocken accessTocken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
 
