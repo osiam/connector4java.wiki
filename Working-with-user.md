@@ -138,19 +138,17 @@ Some of the supported fields for searching a group are:
 With the Query class you have a easy way to build a Query
 
 ```h
-Query.Builder queryBuilder = new Query.Builder(User.class);
-queryBuilder.filter("userName").equalTo("Marissa")
-      .and("meta.created").greaterEquals("2011-10-10 00:00:00")
-      .or("meta.created").lessThan("2013-10-10 00:00:00");
+Query query = new Query.Builder(User.class).filter(new Query.Filter(User.class).startsWith(User_.userName.equalTo("Marissa")))
+                .sortOrder(SortOrder.ASCENDING).build();
 ```
 
 with 
 
 ```h
-String whereStatement = queryBuilder.build().toString();
+String whereStatement = query.toString();
 ```
 
-you can get and control the where statement you have been building.
+you can get and control the statement you have been building.
 
 A complete example how you can search for a User is the following
 
@@ -159,24 +157,23 @@ A complete example how you can search for a User is the following
 > OsiamUserService service = new [OsiamUserService](https://github.com/osiam/connector4java/wiki/Working-with-user#osiamuserservice)
 
 ```h
-Query.Builder queryBuilder = new Query.Builder(User.class);
-queryBuilder.filter("userName").equalTo("Marissa")
-      .and("meta.created").greaterEquals("2011-10-10 00:00:00")
-      .or("meta.created").lessThan("2013-10-10 00:00:00")
-      .sortBy("userName")
-      .sortOrder(SortOrder.ASCENDING);
-QueryResult<User> result = service.searchUsers(queryBuilder.build(), accessToken);
+Query.Filter filter = new Query.Filter(User.class).startsWith(User_.meta.created.lessThan(new Date()))
+        .and(new Query.Filter(User.class)
+               .startsWith(User_.userName.equalTo("Marissa")));
+Query query = new Query.Builder(User.class).filter(filter)
+                 .sortOrder(SortOrder.ASCENDING).build();
+QueryResult<User> result = service.searchUsers(query, accessToken);
 ```
 
 #### braces
 For more complex Querys you need to do this with braches you can do this with using a seperat Query for the inner query.
 
 ```h
-Query.Builder innerQuery = new Query.Builder(User.class);
-innerQuery.filter("userName").equalTo("Marissa").or("userName").equalTo("Miller");
+Query.Filter innerFilter = new Query.Filter(User.class);
+innerFilter.startsWith(User_.userName.equalTo("Marissa")).or(User_.userName.equalTo("Miller"));
 
-Query.Builder mainQuery = new Query.Builder(User.class);
-mainQuery.filter("meta.created").greaterThan("2011-10-10 00:00:00").and(innerQuery);
+Query.Filter mainQuery = new Query.Filter(User.class);
+mainQuery.startsWith(User_.meta.created.greaterThan(new Date())).and(innerFilter);
 ```
 
 The result of this example will be 
