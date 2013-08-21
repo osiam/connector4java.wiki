@@ -75,9 +75,9 @@ by using the method
 QueryResult<Group> result = service.searchGroups(whereString, accessToken);
 ```
 
-**Note:** The query string should be URL encoded!
-
 you can search for groups by providing a string with all where and grouping Criteria.
+
+**Note:** The query string should be URL encoded!
 
 (For a detailed example please have a look at [Retrieve all Groups](https://github.com/osiam/connector4java/wiki/_preview#retrieve-all-groups) and replace the first line under //example code with this example)
 
