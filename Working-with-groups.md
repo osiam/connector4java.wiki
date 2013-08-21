@@ -107,16 +107,14 @@ Some of the supported fields for searching a group are:
 With the Query class you have an easy way to build a Query
 
 ```h
-Query.Builder queryBuilder = new Query.Builder(Group.class);
-queryBuilder.filter("displayName").equalTo("<GROUP_NAME>")
-      .and("meta.created").greaterEquals("2011-10-10 00:00:00")
-      .or("meta.created").lessThan("2013-10-10 00:00:00");
+Query query = new Query.Builder(Group.class).filter(new Query.Filter(Group.class).startsWith(Group_.displayName.equalTo("Group01")))
+                .sortOrder(SortOrder.ASCENDING).build();
 ```
 
 with 
 
 ```h
-String whereStatement = queryBuilder.build().toString();
+String whereStatement = query.toString();
 ```
 
 you can get and control the where statement you have been building.
@@ -129,24 +127,23 @@ A complete example how you can search for a Groups is the following
 > OsiamGroupService service = new [OsiamGroupService](https://github.com/osiam/connector4java/wiki/Working-with-groups#osiamgroupservice)
 
 ```h
-Query.Builder queryBuilder = new Query.Builder(Group.class);
-queryBuilder.filter("displayName").equalTo("<GROUP_NAME>")
-      .and("meta.created").greaterEquals("2011-10-10 00:00:00")
-      .or("meta.created").lessThan("2013-10-10 00:00:00")
-      .sortBy("displayName")
-      .sortOrder(SortOrder.ASCENDING);
-QueryResult<Group> result = service.searchGroups(queryBuilder.build(), accessToken);
+Query.Filter filter = new Query.Filter(Group.class).startsWith(Group_.meta.created.lessThan(new Date()))
+        .and(new Query.Filter(Group.class)
+               .startsWith(Group_.displayName.equalTo("Group01")));
+Query query = new Query.Builder(Group.class).filter(filter)
+        .sortOrder(SortOrder.ASCENDING).build();
+QueryResult<Group> result = service.searchGroups(query, accessToken);
 ```
 
 #### braces
 For more complex Querys you have to do this with braches you can do this with using a seperat Query for the inner query.
 
 ```h
-Query.Builder innerQuery = new Query.Builder(Group.class);
-innerQuery.filter("displayName").equalTo("group01").or("displayName").equalTo("group02");
+Query.Filter innerFilter = new Query.Filter(Group.class);
+innerFilter.startsWith(Group_.displayName.equalTo("group01")).or(Group_.displayName.equalTo("group02"));
 
-Query.Builder mainQuery = new Query.Builder(Group.class);
-mainQuery.filter("meta.created").greaterThan("2011-10-10 00:00:00").and(innerQuery);
+Query.Filter mainQuery = new Query.Filter(Group.class);
+mainQuery.startsWith(Group_.meta.created.greaterThan(new Date())).and(innerFilter);
 ```
 
 The result of this example will be 
