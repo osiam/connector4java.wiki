@@ -122,4 +122,4 @@ queryBuilder.startIndex(10);
 
 you can define the 1-based index of the first search result.
 
-**NOTE:** At the time of writing the osiam server uses a 0-based index for paging!
+**NOTE:** At the time of writing the osiam server uses a 0-based index for paging and so does the connector for java.
