@@ -5,14 +5,14 @@ For more detailed information about this, please click [here](https://github.com
 
 Chapters:
 - [Group Object](https://github.com/osiam/connector4java/wiki/_preview#group)
+- [Creating a Group](https://github.com/osiam/connector4java/wiki/Working-with-groups#creating-a-group)
+- [Deleting a Group](https://github.com/osiam/connector4java/wiki/Working-with-groups#deleting-a-group)
 - [Retrieve a single Group](https://github.com/osiam/connector4java/wiki/Working-with-groups#retrieve-a-single-group)
 - [Retrieve all Groups](https://github.com/osiam/connector4java/wiki/Working-with-groups#retrieve-all-groups)
 - [Search for groups](https://github.com/osiam/connector4java/wiki/Working-with-groups#search-for-groups)
  - [by search string](https://github.com/osiam/connector4java/wiki/Working-with-groups#search-for-groups-by-search-string)
  - [by Query](https://github.com/osiam/connector4java/wiki/Working-with-groups#search-for-groups-by-query)
       - [braces](https://github.com/osiam/connector4java/wiki/Working-with-groups#braces)
-- [Creating a Group](https://github.com/osiam/connector4java/wiki/Working-with-groups#creating-a-group)
-- [Deleting a Group](https://github.com/osiam/connector4java/wiki/Working-with-groups#deleting-a-group)
 
 ## Group
 The OSIAM Connector4Java is working with org.osiam.resources.scim **Group** Objects.
@@ -32,6 +32,34 @@ Some variables of a Group are
 String displayName = group.getDisplayName();
 Set<MultiValuedAttribute> members = group.getMembers();
 //...
+```
+
+## Creating a Group
+
+After you have a new Group you can save it with 
+
+> OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
+
+> AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
+
+> Group newGroup = [create a new Group](https://github.com/osiam/connector4java/wiki/Working-with-groups#group)
+
+```h
+newGroup = oConector.createGroup(newGroup, accessToken);
+```
+
+The returned Group Object now also holds the id of thew newly created Group.
+
+## Deleting a Group
+
+To delete a Group call
+
+> OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
+
+> AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
+
+```h
+oConector.deleteGroupByUUID(<GROUP_UUID>, accessToken);
 ```
 
 ## Retrieve a single Group
@@ -149,31 +177,3 @@ mainQuery.startsWith(Group_.meta.created.greaterThan(new Date())).and(innerFilte
 The result of this example will be 
 
 **filter=meta.created gt "2011-10-10 00:00:00" and (displayName eq "group01" or displayName eq "group02")**
-
-## Creating a Group
-
-After you have a new Group you can save it with 
-
-> OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
-
-> AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
-
-> Group newGroup = [create a new Group](https://github.com/osiam/connector4java/wiki/Working-with-groups#group)
-
-```h
-newGroup = oConector.createGroup(newGroup, accessToken);
-```
-
-The returned Group Object now also holds the id of thew newly created Group.
-
-## Deleting a Group
-
-To delete a Group call
-
-> OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
-
-> AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
-
-```h
-oConector.deleteGroupByUUID(<GROUP_UUID>, accessToken);
-```
