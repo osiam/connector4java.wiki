@@ -180,8 +180,8 @@ The result of this example will be
 A User can be created with the Builder of the User Object
 
 ```h
-User user = new User.Builder("<userName>")
-                    .setPassword("<password>")
+User user = new User.Builder(<userName>)
+                    .setPassword(<password>)
                     .build();
 ```
 
@@ -196,3 +196,15 @@ user = oConector.createUser(user, accessToken);
 ```
 
 The returned user Object now also holds the id of thew newly created User.
+
+## Deleting a User
+
+To delete a User call
+
+> OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
+
+> AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
+
+```h
+oConector.deleteUserByUUID(<USER_UUID>, accessToken);
+```
