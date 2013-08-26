@@ -6,10 +6,10 @@ The OsiamConnector can be created using his builder.
 
 ```sh
 OsiamConnector oConnector = new OsiamConnector.Builder("<YOUR_OSIAM_ADDRESS>").
-     clientId("<CLIENT_ID>").
-     clientSecret("<CLIENT_SECRET>").
-     grantType(GrantType.PASSWORD).
-     username("<LOGIN_NAME>").
-     password("<PASSWORD>")
+     .clientId("<CLIENT_ID>")
+     .clientSecret("<CLIENT_SECRET>")
+     .grantType(GrantType.PASSWORD)
+     .username("<LOGIN_NAME>")
+     .password("<PASSWORD>")
      .build();
 ```
