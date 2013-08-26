@@ -13,19 +13,22 @@ Chapters:
       - [braces](https://github.com/osiam/connector4java/wiki/Working-with-groups#braces)
 
 ## Group
-After a Group instance was retrieved you can access his parameters.
+The OSIAM Connector4Java is working with org.osiam.resources.scim **Group** Objects.
 
-> OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
-
-> AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
+A new Group can be created with his builder.
 
 ```h
-//start getting a Group
-Group group = oConnector.getGroupByUUID(<GROUP_UUID>, validAccessToken);
-//end getting an User
+Group group = new Group.Builder()
+                .setDisplayName(<DisplayName>)
+                //...
+                .build();
+```
 
-//example code
+Some variables of a Group are
+
+```h
 String displayName = group.getDisplayName();
+Set<MultiValuedAttribute> members = group.getMembers();
 //...
 ```
 
@@ -144,3 +147,31 @@ mainQuery.startsWith(Group_.meta.created.greaterThan(new Date())).and(innerFilte
 The result of this example will be 
 
 **filter=meta.created gt "2011-10-10 00:00:00" and (displayName eq "group01" or displayName eq "group02")**
+
+## Creating a Group
+
+After you have a new Group you can save it with 
+
+> OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
+
+> AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
+
+> Group newGroup = [create a new Group](https://github.com/osiam/connector4java/wiki/Working-with-groups#group)
+
+```h
+newGroup = oConector.createGroup(newGroup, accessToken);
+```
+
+The returned Group Object now also holds the id of thew newly created Group.
+
+## Deleting a Group
+
+To delete a Group call
+
+> OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
+
+> AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
+
+```h
+oConector.deleteGroupByUUID(<GROUP_UUID>, accessToken);
+```
