@@ -5,6 +5,8 @@ Detailed information about this class can be found [here](https://github.com/osi
 
 Chapters:
 - [User Object](https://github.com/osiam/connector4java/wiki/Working-with-user#user)
+- [Creating a User](https://github.com/osiam/connector4java/wiki/Working-with-user#creating-a-user)
+- [Deleting a User](https://github.com/osiam/connector4java/wiki/Working-with-user#deleting-a-user)
 - [Retrieve a single User](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-a-single-user)
 - [Retrieve the currently logged in User by his access token](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-the-currently-logged-in-user-by-his-access-token)
 - [Retrieve all User](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-all-user)
@@ -12,8 +14,6 @@ Chapters:
  - [search string](https://github.com/osiam/connector4java/wiki/Working-with-user#search-for-user-by-search-string)
  - [by Query](https://github.com/osiam/connector4java/wiki/Working-with-user#search-for-user-by-query)
       - [braces](https://github.com/osiam/connector4java/wiki/Working-with-user#braces)
-- [Creating a User](https://github.com/osiam/connector4java/wiki/Working-with-user#creating-a-user)
-- [Deleting a User](https://github.com/osiam/connector4java/wiki/Working-with-user#deleting-a-user)
 
 ## User
 
@@ -37,6 +37,34 @@ List<Address> adresses = user.getAddresses();
 List<MultiValuedAttribute> emails = user.getEmails();
 String password = user.getPassword(); // will always be null
 //...
+```
+
+## Creating a User
+
+After you have a new User you can save him with 
+
+> OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
+
+> AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
+
+> User newUser = [create a new User](https://github.com/osiam/connector4java/wiki/Working-with-user#user)
+
+```h
+newUser = oConector.createUser(newUser, accessToken);
+```
+
+The returned User Object now also holds the id of thew newly created User.
+
+## Deleting a User
+
+To delete a User call
+
+> OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
+
+> AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
+
+```h
+oConector.deleteUserByUUID(<USER_UUID>, accessToken);
 ```
 
 ## Retrieve a single User
@@ -178,32 +206,3 @@ mainQuery.startsWith(User_.meta.created.greaterThan(new Date())).and(innerFilter
 The result of this example will be 
 
 **filter=meta.created gt "2011-10-10 00:00:00" and (userName eq "Marissa" or userName eq "Miller")**
-
-
-## Creating a User
-
-After you have a new User you can save him with 
-
-> OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
-
-> AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
-
-> User newUser = [create a new User](https://github.com/osiam/connector4java/wiki/Working-with-user#user)
-
-```h
-newUser = oConector.createUser(newUser, accessToken);
-```
-
-The returned User Object now also holds the id of thew newly created User.
-
-## Deleting a User
-
-To delete a User call
-
-> OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
-
-> AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
-
-```h
-oConector.deleteUserByUUID(<USER_UUID>, accessToken);
-```
