@@ -8,10 +8,10 @@ The OSIAM connector4java gives you a easy way to retriev a org.osiam.client.oaut
  
 **[Grant: password](https://github.com/osiam/server/wiki/api_documentation#resource-owner-password-credentials-grant)**
 
-To retrieve an AccessToken Object first your have to create an org.osiam.client.oauth. **AuthService** Object.
+To retrieve an AccessToken Object first your have to create an org.osiam.client.connector. **OsiamConnector** Object.
 
 ```sh
-AuthService authService = new AuthService.Builder("<YOUR_OSIAM_ADDRESS>").
+OsiamConnector oConnector = new OsiamConnector.Builder("<YOUR_OSIAM_ADDRESS>").
      withClientId("<CLIENT_ID>").
      withClientSecret("<CLIENT_SECRET>").
      withGrantType(GrantType.PASSWORD).
@@ -21,7 +21,7 @@ AuthService authService = new AuthService.Builder("<YOUR_OSIAM_ADDRESS>").
 Now it is possible to retrieve a valid AccessToken
 
 ```sh
-AccessToken accessToken = authService.retrieveAccessToken();
+AccessToken accessToken = oConnector.retrieveAccessToken();
 ```
 ##AccessToken
 
@@ -29,13 +29,13 @@ After you retrieved a AccessToken you can have access to the following fields.
 
 ```sh
 //start getting an AccessToken
-AuthService authService = new AuthService.Builder("<YOUR_OSIAM_ADDRESS>").
+OsiamConnector oConnector = new OsiamConnector.Builder("<YOUR_OSIAM_ADDRESS>").
      withClientId("<CLIENT_ID>").
      withClientSecret("<CLIENT_SECRET>").
      withGrantType(GrantType.PASSWORD).
      withUsername("<LOGIN_NAME>").
      withPassword("<PASSWORD>").build();
-AccessToken accessToken = authService.retrieveAccessToken();
+AccessToken accessToken = oConnector.retrieveAccessToken();
 //end getting an AccessToken
 
 //example code
