@@ -11,6 +11,8 @@ Chapters:
  - [by search string](https://github.com/osiam/connector4java/wiki/Working-with-groups#search-for-groups-by-search-string)
  - [by Query](https://github.com/osiam/connector4java/wiki/Working-with-groups#search-for-groups-by-query)
       - [braces](https://github.com/osiam/connector4java/wiki/Working-with-groups#braces)
+- [Creating a Group](https://github.com/osiam/connector4java/wiki/Working-with-groups#creating-a-group)
+- [Deleting a Group](https://github.com/osiam/connector4java/wiki/Working-with-groups#deleting-a-group)
 
 ## Group
 The OSIAM Connector4Java is working with org.osiam.resources.scim **Group** Objects.
