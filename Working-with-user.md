@@ -16,20 +16,23 @@ Chapters:
 - [Deleting a User](https://github.com/osiam/connector4java/wiki/Working-with-user#deleting-a-user)
 
 ## User
-After a User instance was retrieved you can access his parameters.
 
-> OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
+The OSIAM Connector4Java is working with org.osiam.resources.scim **User** Objects.
 
-> AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
+A new User can be created with his builder.
 
 ```h
-//start getting an User
-User user = oConnector.getUserByUUID(<USER_UUID>, validAccessToken);
-//end getting an User
+User user = new User.Builder("<userName>")
+                       .setPassword("<password>")
+                       //...
+                       .build();
+```
 
-//example code
+Some variables of a User are
+
+```h
 String userName = user.getUserName();
-String userId = user.getId();
+String userId = user.getId(); //UUID
 List<Address> adresses = user.getAddresses();
 List<MultiValuedAttribute> emails = user.getEmails();
 String password = user.getPassword(); // will always be null
@@ -179,25 +182,19 @@ The result of this example will be
 
 ## Creating a User
 
-A User can be created with the Builder of the User Object
-
-```h
-User user = new User.Builder(<userName>)
-                    .setPassword(<password>)
-                    .build();
-```
-
 After you have a new User you can save him with 
 
 > OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
 
 > AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
 
+> User newUser = [create a new User](https://github.com/osiam/connector4java/wiki/_preview#user)
+
 ```h
-user = oConector.createUser(user, accessToken);
+newUser = oConector.createUser(newUser, accessToken);
 ```
 
-The returned user Object now also holds the id of thew newly created User.
+The returned User Object now also holds the id of thew newly created User.
 
 ## Deleting a User
 
