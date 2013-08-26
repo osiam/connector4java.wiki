@@ -20,17 +20,6 @@ AccessToken accessToken = oConnector.retrieveAccessToken();
 After you retrieved a AccessToken you can have access to the following fields.
 
 ```sh
-//start getting an AccessToken
-OsiamConnector oConnector = new OsiamConnector.Builder("<YOUR_OSIAM_ADDRESS>").
-     withClientId("<CLIENT_ID>").
-     withClientSecret("<CLIENT_SECRET>").
-     withGrantType(GrantType.PASSWORD).
-     withUsername("<LOGIN_NAME>").
-     withPassword("<PASSWORD>").build();
-AccessToken accessToken = oConnector.retrieveAccessToken();
-//end getting an AccessToken
-
-//example code
 accessToken.getToken(); //The string value of the token like 9eef2660-c87e-434f-a5b5-3e3b587b2793
 accessToken.getScope(); //The Scope what this access token can do like GET, PULL, PUT, DELETE, email
 accessToken.getExpiresIn(); //The seconds the AccessToken will be valid starting at the time this AccessToken Object was created
