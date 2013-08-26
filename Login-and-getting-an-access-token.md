@@ -6,18 +6,10 @@ General information about the different Login grants can be found [here](https:/
 
 The OSIAM connector4java gives you a easy way to retriev a org.osiam.client.oauth. **AccessToken** which will be needed if you want to access a protected resourcefor after the login.
  
-**[Grant: password](https://github.com/osiam/server/wiki/api_documentation#resource-owner-password-credentials-grant)**
-
 To retrieve an AccessToken Object first your have to create an org.osiam.client.connector. **OsiamConnector** Object.
 
-```sh
-OsiamConnector oConnector = new OsiamConnector.Builder("<YOUR_OSIAM_ADDRESS>").
-     withClientId("<CLIENT_ID>").
-     withClientSecret("<CLIENT_SECRET>").
-     withGrantType(GrantType.PASSWORD).
-     withUsername("<LOGIN_NAME>").
-     withPassword("<PASSWORD>").build();
-```
+> OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
+
 Now it is possible to retrieve a valid AccessToken
 
 ```sh
