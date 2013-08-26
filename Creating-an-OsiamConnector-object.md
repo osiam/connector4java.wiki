@@ -5,7 +5,7 @@ At the Moment the Grant **[password](https://github.com/osiam/server/wiki/api_do
 The OsiamConnector can be created using his builder. 
 
 ```sh
-OsiamConnector oConnector = new OsiamConnector.Builder("<YOUR_OSIAM_ADDRESS>").
+OsiamConnector oConnector = new OsiamConnector.Builder("<YOUR_OSIAM_ADDRESS>")
      .clientId("<CLIENT_ID>")
      .clientSecret("<CLIENT_SECRET>")
      .grantType(GrantType.PASSWORD)
