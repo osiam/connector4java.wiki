@@ -14,26 +14,16 @@ Chapters:
  - [by Query](https://github.com/osiam/connector4java/wiki/Working-with-user#search-for-user-by-query)
       - [braces](https://github.com/osiam/connector4java/wiki/Working-with-user#braces)
 
-## OsiamUserService
-To get or to search a User you need to create a OsiamUserService Object.
-
-> AccessTocken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
-
-```h
-OsiamUserService service = new OsiamUserService.Builder("<OSIAM_SERVER_ADDRESS>").build();
-```
-
 ## User
 After a User instance was retrieved you can access his parameters.
 
+> OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
 
 > AccessTocken accessTocken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
 
-> OsiamUserService service = new [OsiamUserService](https://github.com/osiam/connector4java/wiki/Working-with-user#osiamuserservice)
-
 ```h
 //start getting an User
-User user = service.getUserByUUID(<USER_UUID>, validAccessToken);
+User user = oConnector.getUserByUUID(<USER_UUID>, validAccessToken);
 //end getting an User
 
 //example code
@@ -49,13 +39,12 @@ String password = user.getPassword(); // will always be null
    
 To retrieve a single User you need his UUID which is like 94bbe688-4b1e-4e4e-80e7-e5ba5c4d6db4.
 
+> OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
 
 > AccessTocken accessTocken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
 
-> OsiamUserService service = new [OsiamUserService](https://github.com/osiam/connector4java/wiki/Working-with-user#osiamuserservice)
-
 ```sh
-User user = service.getUserByUUID(<USER_UUID>, accessToken);
+User user = oConnector.getUserByUUID(<USER_UUID>, accessToken);
 ```
 (please watch the possible runtimeException which are explained in the Javadoc)
 
@@ -63,12 +52,12 @@ User user = service.getUserByUUID(<USER_UUID>, accessToken);
 
 You can retrieve a logged in User by his access token, by using the getMe() method.
 
+> OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
+
 > AccessTocken accessTocken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
 
-> OsiamUserService service = new [OsiamUserService](https://github.com/osiam/connector4java/wiki/Working-with-user#osiamuserservice)
-
 ```sh
-User user = service.getMe(accessToken);
+User user = oConnector.getMe(accessToken);
 ```
 (please watch the possible runtimeException which are explained in the Javadoc)
 
@@ -76,12 +65,12 @@ User user = service.getMe(accessToken);
 
 If you want to retrieve all User you can call the following
 
+> OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
+
 > AccessTocken accessTocken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
 
-> OsiamUserService service = new [OsiamUserService](https://github.com/osiam/connector4java/wiki/Working-with-user#osiamuserservice)
-
 ```h
-QueryResult<User> queryResult = service.getAllUsers(accessToken);
+QueryResult<User> queryResult = oConnector.getAllUsers(accessToken);
 int numberOfUsers = queryResult.getTotalResults();
 for (User actUser : queryResult.Resources()) {
 	//...
@@ -97,12 +86,12 @@ In both cases you will get a QueryResult described in the section [Retrieve all 
 
 by using the method 
 
+> OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
+
 > AccessTocken accessTocken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
 
-> OsiamUserService service = new [OsiamUserService](https://github.com/osiam/connector4java/wiki/Working-with-user#osiamuserservice)
-
 ```h
-QueryResult<User> result = service.searchUsers(whereString, accessToken);
+QueryResult<User> result = oConnector.searchUsers(whereString, accessToken);
 ```
 
 you can search for Users by providing a string with all where and grouping Criteria.
@@ -131,7 +120,13 @@ Some of the supported fields for searching a group are:
 * meta.resourceType
 * emails.value
 
-(For a detailed list of all supported fields please have a look at the scim schema of a User.)
+For a detailed list of all supported fields please have a look at the scim schema of a User.
+
+You can also call for example
+
+> User_.meta.created.toString();
+
+
 
 ### Search for User by Query
 
@@ -152,9 +147,9 @@ you can get and control the statement you have been building.
 
 A complete example how you can search for a User is the following
 
-> AccessTocken accessTocken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
+> OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
 
-> OsiamUserService service = new [OsiamUserService](https://github.com/osiam/connector4java/wiki/Working-with-user#osiamuserservice)
+> AccessTocken accessTocken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
 
 ```h
 Query.Filter filter = new Query.Filter(User.class).startsWith(User_.meta.created.lessThan(new Date()))
@@ -162,7 +157,7 @@ Query.Filter filter = new Query.Filter(User.class).startsWith(User_.meta.created
                .startsWith(User_.userName.equalTo("Marissa")));
 Query query = new Query.Builder(User.class).filter(filter)
                  .sortOrder(SortOrder.ASCENDING).build();
-QueryResult<User> result = service.searchUsers(query, accessToken);
+QueryResult<User> result = oConnector.searchUsers(query, accessToken);
 ```
 
 #### braces
