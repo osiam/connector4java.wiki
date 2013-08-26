@@ -4,7 +4,6 @@ The Group which will be used by OSIAM and the java connector is a org.osiam.reso
 For more detailed information about this, please click [here](https://github.com/osiam/scim-schema/wiki)
 
 Chapters:
-- [OsiamGroupService](https://github.com/osiam/connector4java/wiki/_preview#osiamgroupservice)
 - [Group Object](https://github.com/osiam/connector4java/wiki/_preview#group)
 - [Retrieve a single Group](https://github.com/osiam/connector4java/wiki/Working-with-groups#retrieve-a-single-group)
 - [Retrieve all Groups](https://github.com/osiam/connector4java/wiki/Working-with-groups#retrieve-all-groups)
@@ -13,23 +12,19 @@ Chapters:
  - [by Query](https://github.com/osiam/connector4java/wiki/Working-with-groups#search-for-groups-by-query)
       - [braces](https://github.com/osiam/connector4java/wiki/Working-with-groups#braces)
 
-## OsiamGroupService
-To get or search for groups you need to create an OsiamGroupService object.
-
-> AccessTocken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
-
-```h
-OsiamGroupService service = new OsiamGroupService.Builder("<OSIAM_SERVER_ADDRESS>").build();
-```
-
 ## Group
 After a Group instance was retrieved you can access his parameters.
 
-> AccessTocken accessTocken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
+> OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
 
-> OsiamGroupService service = new [OsiamGroupService](https://github.com/osiam/connector4java/wiki/Working-with-groups#osiamgroupservice)
+> AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
 
 ```h
+//start getting a Group
+Group group = oConnector.getGroupByUUID(<GROUP_UUID>, validAccessToken);
+//end getting an User
+
+//example code
 String displayName = group.getDisplayName();
 //...
 ```
@@ -38,12 +33,12 @@ String displayName = group.getDisplayName();
    
 To retrieve a single Group you need his id which is a UUID like 94bbe688-4b1e-4e4e-80e7-e5ba5c4d6db4.
 
-> AccessTocken accessTocken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
+> OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
 
-> OsiamGroupService service = new [OsiamGroupService](https://github.com/osiam/connector4java/wiki/Working-with-groups#osiamgroupservice)
+> AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
 
 ```sh
-Group group = service.getGroupByUUID(<GROUP_UUID>, accessToken);
+Group group = oConnector.getGroupByUUID(<GROUP_UUID>, accessToken);
 ```
 (beware of the possible runtimeException which are explained in the Javadoc)
 
@@ -51,12 +46,12 @@ Group group = service.getGroupByUUID(<GROUP_UUID>, accessToken);
 
 If you want to retrieve all Groups you can call the following
 
-> AccessTocken accessTocken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
+> OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
 
-> OsiamGroupService service = new [OsiamGroupService](https://github.com/osiam/connector4java/wiki/Working-with-groups#osiamgroupservice)
+> AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
 
 ```h
-QueryResult<Group> queryResult = service.getAllGroups(accessToken);
+QueryResult<Group> queryResult = oConnector.getAllGroups(accessToken);
 int numberOfGroups = queryResult.getTotalResults();
 for (Group actGroup : queryResult.Resources()) {
 	//...
@@ -72,7 +67,7 @@ In both cases you will get in return a QueryResult described in the section [Ret
 by using the method 
 
 ```h
-QueryResult<Group> result = service.searchGroups(whereString, accessToken);
+QueryResult<Group> result = oConnector.searchGroups(whereString, accessToken);
 ```
 
 you can search for groups by providing a string with all where and grouping Criteria.
@@ -122,9 +117,9 @@ you can get and control the where statement you have been building.
 A complete example how you can search for a Groups is the following
 
 
-> AccessTocken accessTocken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
+> OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
 
-> OsiamGroupService service = new [OsiamGroupService](https://github.com/osiam/connector4java/wiki/Working-with-groups#osiamgroupservice)
+> AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
 
 ```h
 Query.Filter filter = new Query.Filter(Group.class).startsWith(Group_.meta.created.lessThan(new Date()))
@@ -132,7 +127,7 @@ Query.Filter filter = new Query.Filter(Group.class).startsWith(Group_.meta.creat
                .startsWith(Group_.displayName.equalTo("Group01")));
 Query query = new Query.Builder(Group.class).filter(filter)
         .sortOrder(SortOrder.ASCENDING).build();
-QueryResult<Group> result = service.searchGroups(query, accessToken);
+QueryResult<Group> result = oConnector.searchGroups(query, accessToken);
 ```
 
 #### braces
