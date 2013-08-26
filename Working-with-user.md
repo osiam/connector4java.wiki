@@ -173,3 +173,26 @@ mainQuery.startsWith(User_.meta.created.greaterThan(new Date())).and(innerFilter
 The result of this example will be 
 
 **filter=meta.created gt "2011-10-10 00:00:00" and (userName eq "Marissa" or userName eq "Miller")**
+
+
+## Creating a User
+
+A User can be created with the Builder of the User Object
+
+```h
+User user = new User.Builder("<userName>")
+                    .setPassword("<password>")
+                    .build();
+```
+
+After you have a new User you can save him with 
+
+> OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
+
+> AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
+
+```h
+user = oConector.createUser(user, accessToken);
+```
+
+The returned user Object now also holds the id of thew newly created User.
