@@ -4,7 +4,6 @@ The User class that will be used by OSIAM and the java connector is org.osiam.re
 Detailed information about this class can be found [here](https://github.com/osiam/scim-schema/wiki).
 
 Chapters:
-- [OsiamUserService](https://github.com/osiam/connector4java/wiki/Working-with-user#osiamuserservice)
 - [User Object](https://github.com/osiam/connector4java/wiki/Working-with-user#user)
 - [Retrieve a single User](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-a-single-user)
 - [Retrieve the currently logged in User by his access token](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-the-currently-logged-in-user-by-his-access-token)
