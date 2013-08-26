@@ -1,4 +1,4 @@
-### [creating an OsiamConnector Object](https://github.com/osiam/connector4java/wiki/creating_an_osiamConnector_object)
+### [Creating an OsiamConnector Object](https://github.com/osiam/connector4java/wiki/creating_an_osiamConnector_object)
 
 ### [Login and getting an access token](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token)
 
