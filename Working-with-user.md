@@ -188,7 +188,7 @@ After you have a new User you can save him with
 
 > AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
 
-> User newUser = [create a new User](https://github.com/osiam/connector4java/wiki/_preview#user)
+> User newUser = [create a new User](https://github.com/osiam/connector4java/wiki/Working-with-user#user)
 
 ```h
 newUser = oConector.createUser(newUser, accessToken);
