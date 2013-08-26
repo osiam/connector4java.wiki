@@ -4,23 +4,22 @@
 
 ### [User](https://github.com/osiam/connector4java/wiki/Working-with-user)
 
-- [OsiamUserService](https://github.com/osiam/connector4java/wiki/Working-with-user#osiamuserservice)
 - [User Object](https://github.com/osiam/connector4java/wiki/Working-with-user#user)
+- [Creating a User](https://github.com/osiam/connector4java/wiki/Working-with-user#creating-a-user)
+- [Deleting a User](https://github.com/osiam/connector4java/wiki/Working-with-user#deleting-a-user)
 - [Retrieve a single User](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-a-single-user)
+- [Retrieve the currently logged in User by his access token](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-the-currently-logged-in-user-by-his-access-token)
 - [Retrieve all User](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-all-user)
 - [Search for Users](https://github.com/osiam/connector4java/wiki/Working-with-user#search-for-user)
- - [search string](https://github.com/osiam/connector4java/wiki/Working-with-user#search-for-user-by-search-string)
- - [by Query](https://github.com/osiam/connector4java/wiki/Working-with-user#search-for-user-by-query)
 
 ### [Group](https://github.com/osiam/connector4java/wiki/Working-with-groups)
 
-- [OsiamGroupService](https://github.com/osiam/connector4java/wiki/_preview#osiamgroupservice)
 - [Group Object](https://github.com/osiam/connector4java/wiki/_preview#group)
+- [Creating a Group](https://github.com/osiam/connector4java/wiki/Working-with-groups#creating-a-group)
+- [Deleting a Group](https://github.com/osiam/connector4java/wiki/Working-with-groups#deleting-a-group)
 - [Retrieve a single Group](https://github.com/osiam/connector4java/wiki/Working-with-groups#retrieve-a-single-group)
 - [Retrieve all Groups](https://github.com/osiam/connector4java/wiki/Working-with-groups#retrieve-all-groups)
 - [Search for groups](https://github.com/osiam/connector4java/wiki/Working-with-groups#search-for-groups)
- - [by search string](https://github.com/osiam/connector4java/wiki/Working-with-groups#search-for-groups-by-search-string)
- - [by Query](https://github.com/osiam/connector4java/wiki/Working-with-groups#search-for-groups-by-query)
 
 ### [Query](https://github.com/osiam/connector4java/wiki/query)
 - [Creating a Query Object](https://github.com/osiam/connector4java/wiki/Query#creating-a-query-object)
