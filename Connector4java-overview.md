@@ -20,9 +20,9 @@ More information about the login, retrieving a access token and the possible gra
 
 ### [User](https://github.com/osiam/connector4java/wiki/Working-with-user)
 
-- [retrieve a single User](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-a-single-user)
-- [retrieve the currently logged in User by his access token](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-the-currently-logged-in-user-by-his-access-token)
+- retrieve a single User, lists of users and the actual logged in user
 
 ### [Group](https://github.com/osiam/connector4java/wiki/Working-with-groups)
 
-- [retrieve a single Group](https://github.com/osiam/connector4java/wiki/Working-with-groups#retrieve-a-single-group)
+- retrieve a single Group and lists of Groups
+- retrieve all members of a Group
