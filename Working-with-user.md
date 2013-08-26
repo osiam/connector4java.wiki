@@ -12,6 +12,8 @@ Chapters:
  - [search string](https://github.com/osiam/connector4java/wiki/Working-with-user#search-for-user-by-search-string)
  - [by Query](https://github.com/osiam/connector4java/wiki/Working-with-user#search-for-user-by-query)
       - [braces](https://github.com/osiam/connector4java/wiki/Working-with-user#braces)
+- [Creating a User](https://github.com/osiam/connector4java/wiki/Working-with-user#creating-a-user)
+- [Deleting a User](https://github.com/osiam/connector4java/wiki/Working-with-user#deleting-a-user)
 
 ## User
 After a User instance was retrieved you can access his parameters.
