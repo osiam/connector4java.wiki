@@ -64,7 +64,7 @@ To delete a User call
 > AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
 
 ```h
-oConector.deleteUserByUUID(<USER_UUID>, accessToken);
+oConector.deleteUser(<USER_UUID>, accessToken);
 ```
 
 ## Retrieve a single User
@@ -76,7 +76,7 @@ To retrieve a single User you need his UUID which is like 94bbe688-4b1e-4e4e-80e
 > AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
 
 ```sh
-User user = oConnector.getUserByUUID(<USER_UUID>, accessToken);
+User user = oConnector.getUser(<USER_UUID>, accessToken);
 ```
 (please watch the possible runtimeException which are explained in the Javadoc)
 
