@@ -59,7 +59,7 @@ To delete a Group call
 > AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
 
 ```h
-oConector.deleteGroupByUUID(<GROUP_UUID>, accessToken);
+oConector.deleteGroup(<GROUP_UUID>, accessToken);
 ```
 
 ## Retrieve a single Group
@@ -71,7 +71,7 @@ To retrieve a single Group you need his id which is a UUID like 94bbe688-4b1e-4e
 > AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
 
 ```sh
-Group group = oConnector.getGroupByUUID(<GROUP_UUID>, accessToken);
+Group group = oConnector.getGroup(<GROUP_UUID>, accessToken);
 ```
 (beware of the possible runtimeException which are explained in the Javadoc)
 
@@ -135,7 +135,7 @@ Some of the supported fields for searching a group are:
 With the Query class you have an easy way to build a Query
 
 ```h
-Query query = new Query.Builder(Group.class).filter(new Query.Filter(Group.class).startsWith(Group_.displayName.equalTo("Group01")))
+Query query = new Query.Builder(Group.class).filter(new Query.Filter(Group.class, Group_.displayName.equalTo("Group01")))
                 .sortOrder(SortOrder.ASCENDING).build();
 ```
 
@@ -155,9 +155,8 @@ A complete example how you can search for a Groups is the following
 > AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
 
 ```h
-Query.Filter filter = new Query.Filter(Group.class).startsWith(Group_.meta.created.lessThan(new Date()))
-        .and(new Query.Filter(Group.class)
-               .startsWith(Group_.displayName.equalTo("Group01")));
+Query.Filter filter = new Query.Filter(Group.class, Group_.meta.created.lessThan(new Date()))
+        .and(new Query.Filter(Group.class, Group_.displayName.equalTo("Group01")));
 Query query = new Query.Builder(Group.class).filter(filter)
         .sortOrder(SortOrder.ASCENDING).build();
 QueryResult<Group> result = oConnector.searchGroups(query, accessToken);
@@ -167,11 +166,11 @@ QueryResult<Group> result = oConnector.searchGroups(query, accessToken);
 For more complex Querys you have to do this with braches you can do this with using a seperat Query for the inner query.
 
 ```h
-Query.Filter innerFilter = new Query.Filter(Group.class);
-innerFilter.startsWith(Group_.displayName.equalTo("group01")).or(Group_.displayName.equalTo("group02"));
+Query.Filter innerFilter = new Query.Filter(Group.class, Group_.displayName.equalTo("group01"))
+.or(Group_.displayName.equalTo("group02"));
 
-Query.Filter mainQuery = new Query.Filter(Group.class);
-mainQuery.startsWith(Group_.meta.created.greaterThan(new Date())).and(innerFilter);
+Query.Filter mainQuery = new Query.Filter(Group.class, Group_.meta.created.greaterThan(new Date()))
+.and(innerFilter);
 ```
 
 The result of this example will be 
