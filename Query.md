@@ -61,22 +61,23 @@ To build a query please call the methods of the Query.Builder starting with filt
 
 ```h
 Query.Builder queryBuilder = new Query.Builder(User.class);
-queryBuilder.filter("userName").equalTo("marissa")
-            .and("emails.value").equalTo("marissa@example.de")
-            .or("emails.value").equalTo("marissa@example.de");
+Query.Filter filter = new Query.Filter(User.class, User_.userName.equalTo("Marissa"))
+            .and(User_.emails.value.equalTo("marissa@example.de"))
+            .or(User_.emails.value.equalTo("marissa@example.de"));
+Query query = queryBuilder.setFilter(filter).build();
 ```
 
 #### (braches)
 
-If you need to put some statements into some braces you can do this with a subQueryBuilder
+If you need to put some statements into some braces you can do this with a inner Filter
 
 ```h
-Query.Builder queryBuilder = new Query.Builder(User.class);
-Query.Builder innerQueryBuilder = new Query.Builder(User.class);
-     innerQueryBuilder.filter("userName").equalTo("marissa")
-                     .or("userName").equalTo("bjensen");
+Query.Filter innerFilter = new Query.Filter(User.class, User_userName.equalTo("marissa"))
+                     .or(User_.userName.equalTo("bjensen"));
 
-queryBuilder.filter("meta.created").greaterEquals("2013-05-23T13:12:45.672").and(innerQueryBuilder);
+Query.Filter mainFilter = new Query.Filter(User.class, User_.meta.created.greaterEquals(new Date())).and(innerFilter);
+
+Query query = Query.Builder(User.class).setFilter(mainFilter).build();
 ```
 
 The result will be 
@@ -88,7 +89,8 @@ The result will be
 OSIAM gives you the opportunity to sort your result by one field. To sort by one field call
 
 ```h
-queryBuilder.sortBy("userName");
+Query.Builder queryBuilder = new Query.Builder(User.class);
+queryBuilder.setSortBy(User_.userName);
 ```
 
 #### sortOrder
@@ -96,19 +98,19 @@ You can tell OSIAM to sort your result ascending or descending
 by calling
 
 ```h
-queryBuilder.withSortOrder(SortOrder.ASCENDING);
+queryBuilder.setSortOrder(SortOrder.ASCENDING);
 ```
 or
 
 ```h
-ueryBuilder.withSortOrder(SortOrder.DESCENDING);
+ueryBuilder.setSortOrder(SortOrder.DESCENDING);
 ```
 
 #### results per page
 
 with
 ```h
-queryBuilder.countPerPage(20);
+queryBuilder.setCountPerPage(20);
 ```
 
 you can define how many Users/Groups you want to get for the actual request.
@@ -117,7 +119,7 @@ you can define how many Users/Groups you want to get for the actual request.
 with
  
 ```h
-queryBuilder.startIndex(10);
+queryBuilder.setStartIndex(10);
 ```
 
 you can define the 1-based index of the first search result.
