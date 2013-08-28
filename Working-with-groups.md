@@ -34,7 +34,7 @@ Set<MultiValuedAttribute> members = group.getMembers();
 //...
 ```
 
-## Creating a Group
+## Create a Group
 
 After you have a new Group you can save it with 
 
@@ -48,9 +48,9 @@ After you have a new Group you can save it with
 newGroup = oConector.createGroup(newGroup, accessToken);
 ```
 
-The returned Group Object now also holds the id of thew newly created Group.
+The returned Group Object now also holds the id and the meta data of thew newly created Group.
 
-## Deleting a Group
+## Delete a Group
 
 To delete a Group call
 
