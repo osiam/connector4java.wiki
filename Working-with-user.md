@@ -156,7 +156,7 @@ For a detailed list of all supported fields please have a look at the scim schem
 
 You can also call for example
 
-> User_.meta.created.toString();
+> User_.Meta.created.toString();
 
 
 
@@ -184,7 +184,7 @@ A complete example how you can search for a User is the following
 > AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
 
 ```h
-Query.Filter filter = new Query.Filter(User.class, User_.meta.created.lessThan(new Date()))
+Query.Filter filter = new Query.Filter(User.class, User_.Meta.created.lessThan(new Date()))
         .and(new Query.Filter(User.class, User_.userName.equalTo("Marissa")));
 Query query = new Query.Builder(User.class).filter(filter)
                  .sortOrder(SortOrder.ASCENDING).build();
@@ -198,7 +198,7 @@ For more complex Querys you need to do this with braches you can do this with us
 Query.Filter innerFilter = new Query.Filter(User.class, User_.userName.equalTo("Marissa"))
 .or(User_.userName.equalTo("Miller"));
 
-Query.Filter mainQuery = new Query.Filter(User.class, User_.meta.created.greaterThan(new Date()))
+Query.Filter mainQuery = new Query.Filter(User.class, User_.Meta.created.greaterThan(new Date()))
 .and(innerFilter);
 ```
 
