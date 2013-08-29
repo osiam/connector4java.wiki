@@ -62,8 +62,8 @@ To build a query please call the methods of the Query.Builder starting with filt
 ```h
 Query.Builder queryBuilder = new Query.Builder(User.class);
 Query.Filter filter = new Query.Filter(User.class, User_.userName.equalTo("Marissa"))
-            .and(User_.emails.value.equalTo("marissa@example.de"))
-            .or(User_.emails.value.equalTo("marissa@example.de"));
+            .and(User_.Emails.value.equalTo("marissa@example.de"))
+            .or(User_.Emails.value.equalTo("marissa@example.de"));
 Query query = queryBuilder.setFilter(filter).build();
 ```
 
@@ -75,7 +75,7 @@ If you need to put some statements into some braces you can do this with a inner
 Query.Filter innerFilter = new Query.Filter(User.class, User_userName.equalTo("marissa"))
                      .or(User_.userName.equalTo("bjensen"));
 
-Query.Filter mainFilter = new Query.Filter(User.class, User_.meta.created.greaterEquals(new Date())).and(innerFilter);
+Query.Filter mainFilter = new Query.Filter(User.class, User_.Meta.created.greaterEquals(new Date())).and(innerFilter);
 
 Query query = Query.Builder(User.class).setFilter(mainFilter).build();
 ```
