@@ -7,6 +7,7 @@ Chapters:
 - [User Object](https://github.com/osiam/connector4java/wiki/Working-with-user#user)
 - [Create a User](https://github.com/osiam/connector4java/wiki/Working-with-user#create-a-user)
 - [Delete a User](https://github.com/osiam/connector4java/wiki/Working-with-user#delete-a-user)
+- [Update a User](https://github.com/osiam/connector4java/wiki/Working-with-user#update-a-user)
 - [Retrieve a single User](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-a-single-user)
 - [Retrieve the currently logged in User by his access token](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-the-currently-logged-in-user-by-his-access-token)
 - [Retrieve all User](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-all-user)
