@@ -67,6 +67,26 @@ To delete a User call
 oConector.deleteUser(<USER_UUID>, accessToken);
 ```
 
+## Update a User
+
+If you want to update a existing User you can do this with the help of an UpdateUser Object.
+
+> OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
+
+> AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
+
+> User existingUser = [get exisiting User](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-a-single-user)
+
+```sh
+UpdateUser updateUser = new UpdateUser.Builder()
+ 	    		        .updateNickname("newNickName")
+        			.deleteEmail("exisitng@mail.com")
+                                .deleteAddresses()
+        			//...
+        			.build();
+User updatedUser = oConnector.updateUser(UUID.fromString(existingUser.getId()), updateUser, accessToken);
+```
+
 ## Retrieve a single User
    
 To retrieve a single User you need his UUID which is like 94bbe688-4b1e-4e4e-80e7-e5ba5c4d6db4.
