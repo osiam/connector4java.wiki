@@ -5,8 +5,8 @@ Detailed information about this class can be found [here](https://github.com/osi
 
 Chapters:
 - [User Object](https://github.com/osiam/connector4java/wiki/Working-with-user#user)
-- [Creating a User](https://github.com/osiam/connector4java/wiki/Working-with-user#creating-a-user)
-- [Deleting a User](https://github.com/osiam/connector4java/wiki/Working-with-user#deleting-a-user)
+- [Create a User](https://github.com/osiam/connector4java/wiki/Working-with-user#create-a-user)
+- [Delete a User](https://github.com/osiam/connector4java/wiki/Working-with-user#delete-a-user)
 - [Retrieve a single User](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-a-single-user)
 - [Retrieve the currently logged in User by his access token](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-the-currently-logged-in-user-by-his-access-token)
 - [Retrieve all User](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-all-user)
