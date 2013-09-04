@@ -39,7 +39,7 @@ String password = user.getPassword(); // will always be null
 //...
 ```
 
-## Create an User
+## Create a User
 
 After you have a new User you can save him with 
 
@@ -55,9 +55,9 @@ newUser = oConector.createUser(newUser, accessToken);
 
 The returned User Object now also holds the id and the meta data of thew newly created User.
 
-## Delete an User
+## Delete a User
 
-To delete an User call
+To delete a User call
 
 > OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
 
