@@ -70,22 +70,47 @@ oConector.deleteUser(<USER_UUID>, accessToken);
 
 ## Update a User
 
-If you want to update a existing User you can do this with the help of an UpdateUser Object.
+In the livetime of a user you probably have to change his values several times. The OSIAM connector4Java provides you an easy an quick way to do this.
+Even if you just want to update a single field or almost all fields.
+
+
+Even if, for example, you want your change the address of all your employes because your company moved their is a easy ways to do this.
+
+Following are some example you you can use the update methods.
 
 > OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
 
 > AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
 
+If you want to update a User you need tho know his id (UUID). For example by getting the allready exisitng user.
+
+
 > User existingUser = [get exisiting User](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-a-single-user)
+
+Now you can create a UpdateUser in which you can set all the attributes you want to change
 
 ```sh
 UpdateUser updateUser = new UpdateUser.Builder()
  	    		        .updateNickname("newNickName")
         			.deleteEmail("exisitng@mail.com")
-                                .deleteAddresses()
+                                .deleteAddresses() //deletes all existing addresses
         			//...
         			.build();
+```
+
+After this you just have to call the updateUser method which will return the complete updated user.
+
+```sh
 User updatedUser = oConnector.updateUser(UUID.fromString(existingUser.getId()), updateUser, accessToken);
+```
+
+If you want to change the same attributes at several users you can call the method several time with different user id's and the same updateUser Object.
+
+
+```sh
+User updatedUser01 = oConnector.updateUser(userId01, updateUser, accessToken);
+User updatedUser02 = oConnector.updateUser(userId02, updateUser, accessToken);
+User updatedUser03 = oConnector.updateUser(userId03, updateUser, accessToken);
 ```
 
 ## Retrieve a single User
