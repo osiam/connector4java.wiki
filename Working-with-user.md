@@ -82,17 +82,17 @@ Following are some example you you can use the update methods.
 
 > AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
 
-If you want to update a User you need tho know his id (UUID). For example by getting the allready exisitng user.
+If you want to update a User you need tho know his id (UUID). For example by getting the allready existing user.
 
 
-> User existingUser = [get exisiting User](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-a-single-user)
+> User existingUser = [get existing User](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-a-single-user)
 
 Now you can create a UpdateUser in which you can set all the attributes you want to change
 
 ```sh
 UpdateUser updateUser = new UpdateUser.Builder()
  	    		        .updateNickname("newNickName")
-        			.deleteEmail("exisitng@mail.com")
+        			.deleteEmail("existing@mail.com")
                                 .deleteAddresses() //deletes all existing addresses
         			//...
         			.build();
