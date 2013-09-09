@@ -82,7 +82,7 @@ Following are some example you you can use the update methods.
 
 > AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
 
-If you want to update a User you need tho know his id (UUID). For example by getting the allready existing user.
+If you want to update a User you need tho know his id (UUID). For example by getting the already existing user.
 
 
 > User existingUser = [get existing User](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-a-single-user)
