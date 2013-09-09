@@ -62,6 +62,51 @@ To delete a Group call
 oConector.deleteGroup(<GROUP_UUID>, accessToken);
 ```
 
+## Update a Group
+
+In the livetime of a group you probably have to change his values and members several times. The OSIAM connector4Java provides you an easy an quick way to do this.
+
+
+Even if, for example, you want to add one User to all Groups their is a easy ways to do this.
+
+Following are some example you you can use the update methods.
+
+> OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
+
+> AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
+
+If you want to update a Group you need tho know his id (UUID). For example by getting the already existing group.
+
+
+> Group existingGroup = [get existing Group](https://github.com/osiam/connector4java/wiki/Working-with-groups#retrieve-a-single-group)
+
+Now you can create a UpdateGroup in which you can set all the attributes you want to change
+
+```sh
+UpdateGroup updateGroup = new UpdateGroup.Builder()
+ 	    		        .updateDisplayName("newDisplayName")
+                                .deleteMembers() //deletes all existing members
+                                .addMember(<userUUID>)
+                                .addMember(<groupUUID>)
+        			//...
+        			.build();
+```
+
+After this you just have to call the updateGroup method which will return the complete updated group.
+
+```sh
+Group updatedGroup = oConnector.updateGroup(UUID.fromString(existingGroup.getId()), updateGroup, accessToken);
+```
+
+If you want to change the same attributes at several groups you can call the method several time with different group id's and the same updateGroup Object.
+
+
+```sh
+Group updatedGroup01 = oConnector.updateGroup(groupId01, updateGroup, accessToken);
+Group updatedGroup02 = oConnector.updateGroup(groupId02, updateGroup, accessToken);
+Group updatedGroup03 = oConnector.updateGroup(groupId03, updateGroup, accessToken);
+```
+
 ## Retrieve a single Group
    
 To retrieve a single Group you need his id which is a UUID like 94bbe688-4b1e-4e4e-80e7-e5ba5c4d6db4.
