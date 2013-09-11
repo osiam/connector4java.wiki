@@ -4,7 +4,7 @@ For general information about the different login grants please see the [Overvie
 
 ##Retrieving an access token
 
-The OSIAM Connector4java enables to retrieve a org.osiam.client.oauth. **accessToken** which will be needed if you want to access a protected resource after the login.
+The OSIAM Connector4java enables to retrieve a org.osiam.client.oauth. **accessToken** which will be needed if you want to access a protected resource, like a user addres, after the login.
  
 To retrieve an access token Object, you have to create an OsiamConnector Object first.
 
