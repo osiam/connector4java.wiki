@@ -54,7 +54,7 @@ After you have a new User you can save him with
 newUser = oConector.createUser(newUser, accessToken);
 ```
 
-The returned User Object now also holds the id and the meta data of thew newly created User.
+The returned User Object now also contains the id and the meta data of thew newly created User.
 
 ## Delete a User
 
