@@ -1,28 +1,29 @@
-The Connector4java is a Connector for [OSIAM](https://github.com/osiam/server/wiki) to provide a easy to use Java API which can be used for any User logins and or to administrate your Users and or Groups and their interactions.
+The Connector4java is a Connector for [OSIAM](https://github.com/osiam/server/wiki) and provides an easy use of Java API, which enables user logins or the administration of users, groups and their interactions.
 
-If you want to get any information from OSIAM needs to know if you allowed to access the Resources at the actual point of time. For this purpose OSIAM provides a time limited access token.
+OSIAM provides a time limited access token, that regulates the access to resources at any one time.
+For this purporse the Connector4java API enables an easy way to retrieve this token on different ways depending on your rights at the OSIAM server.
 
-The connector4java API provides you a easy way to retriev this token on different ways depending on your rights at the OSIAM server.
+More information about the login, retrieving an access token and the possible grants can be found [here](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token).
 
-More information about the login, retrieving a access token and the possible grants can be found [here](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token).
-
-## What can be done with the connector?
+## What can be done with the Connector?
 
 ### [Login](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#login)
 
-- Login by providing the Users user name and password, if you want to have your own login page
+- Login by providing user name and password of an user, if you want to have your own login page
 
-### [AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
+### [Access token](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
 
-- Retrieving a AccessToken after the User or you as client loges in
-- Knowing if the actual AccessToken is still valid
-- Knowing the scopes (rights) of your actual AccessToken
+Retrieval of information:
+- access token after the user's or client's login
+- if the actual access token is still valid
+- the scopes (rights) of your actual access token
 
 ### [User](https://github.com/osiam/connector4java/wiki/Working-with-user)
 
-- retrieve a single User, lists of users and the actual logged in user
+Retrieval of 
+- single users, lists of users and the actual logged-in users
 
 ### [Group](https://github.com/osiam/connector4java/wiki/Working-with-groups)
 
-- retrieve a single Group and lists of Groups
-- retrieve all members of a Group
+Retrieval of 
+- single groups, lists of groups and members of a group
