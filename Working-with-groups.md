@@ -1,7 +1,7 @@
-To perform any actions with Groups you always need a access token. How you can retrieve a access token can be seen [here](https://github.com/osiam/connector4java/wiki/Login-and-getting-a-access-token).
+To perform any actions with groups you always need an access token. For retrieving an access token please see [Login and getting an access token](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token).
 
-The Group which will be used by OSIAM and the java connector is a org.osiam.resources.scim. **Group**.
-For more detailed information about this, please click [here](https://github.com/osiam/scim-schema/wiki)
+The group that will be used by OSIAM and the java connector is org.osiam.resources.scim. **Group**.
+Detailed information about can be found at the [scim-schema wiki](https://github.com/osiam/scim-schema/wiki).
 
 Chapters:
 - [Group Object](https://github.com/osiam/connector4java/wiki/_preview#group)
@@ -18,7 +18,7 @@ Chapters:
 ## Group
 The OSIAM Connector4Java is working with org.osiam.resources.scim. **Group** Objects.
 
-A new Group can be created with his builder.
+A new group can be created with his builder:
 
 ```h
 Group group = new Group.Builder()
@@ -27,7 +27,7 @@ Group group = new Group.Builder()
                 .build();
 ```
 
-Some variables of a Group are
+Some variables of a group are:
 
 ```h
 String displayName = group.getDisplayName();
@@ -37,7 +37,7 @@ Set<MultiValuedAttribute> members = group.getMembers();
 
 ## Create a Group
 
-After you have a new Group you can save it with 
+After you have created a new group you can save it with: 
 
 > OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
 
@@ -49,11 +49,11 @@ After you have a new Group you can save it with
 newGroup = oConector.createGroup(newGroup, accessToken);
 ```
 
-The returned Group Object now also contains the id and the meta data of thew newly created Group.
+Now the returned Group Object also contains the ID and meta data of the newly created group.
 
 ## Delete a Group
 
-To delete a Group call
+To delete a group call:
 
 > OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
 
@@ -65,23 +65,21 @@ oConector.deleteGroup(<GROUP_UUID>, accessToken);
 
 ## Update a Group
 
-In the livetime of a group you probably have to change his values and members several times. The OSIAM connector4Java provides you an easy an quick way to do this.
+The OSIAM connector4Java provides an easy an quick way to change group values or group members.
+It is easy to change data, even if, you want to add one user to all current groups.
 
-
-Even if, for example, you want to add one User to all Groups their is a easy ways to do this.
-
-Following are some example you you can use the update methods.
+The following examples show how you can use the update methods:
 
 > OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
 
 > AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
 
-If you want to update a Group you need tho know his id (UUID). For example by getting the already existing group.
+If you want to update a group you need to know its ID (UUID). Get the ID with:
 
 
 > Group existingGroup = [get existing Group](https://github.com/osiam/connector4java/wiki/Working-with-groups#retrieve-a-single-group)
 
-Now you can create a UpdateGroup in which you can set all the attributes you want to change
+Now you can create a UpdateGroup and change the attributes:
 
 ```sh
 UpdateGroup updateGroup = new UpdateGroup.Builder()
@@ -93,13 +91,13 @@ UpdateGroup updateGroup = new UpdateGroup.Builder()
         			.build();
 ```
 
-After this you just have to call the updateGroup method which will return the complete updated group.
+After this you just have to call the UpdateGroup method which will return the complete updated group:
 
 ```sh
 Group updatedGroup = oConnector.updateGroup(UUID.fromString(existingGroup.getId()), updateGroup, accessToken);
 ```
 
-If you want to change the same attributes at several groups you can call the method several time with different group id's and the same updateGroup Object.
+If you want to change the same attributes for several groups you can call the method several times with different group ID's and the same UpdateGroup Object:
 
 
 ```sh
@@ -110,7 +108,7 @@ Group updatedGroup03 = oConnector.updateGroup(groupId03, updateGroup, accessToke
 
 ## Retrieve a single Group
    
-To retrieve a single Group you need his id which is a UUID like 94bbe688-4b1e-4e4e-80e7-e5ba5c4d6db4.
+To retrieve a single Group you need her UUID (for example 94bbe688-4b1e-4e4e-80e7-e5ba5c4d6db4):
 
 > OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
 
@@ -119,11 +117,11 @@ To retrieve a single Group you need his id which is a UUID like 94bbe688-4b1e-4e
 ```sh
 Group group = oConnector.getGroup(<GROUP_UUID>, accessToken);
 ```
-(beware of the possible runtimeException which are explained in the Javadoc)
+(please consider the possible runtimeException which are explained in the Javadoc)
 
 ## Retrieve all Groups
 
-If you want to retrieve all Groups you can call the following
+If you want to retrieve all groups you can call the following method:
 
 > OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
 
@@ -138,22 +136,22 @@ for (Group actGroup : queryResult.Resources()) {
 //...
 ```
 ## Search for groups
-If you want to search existing groups you can do this either with the provided builder or by providing a search "where" string.
-In both cases you will get in return a QueryResult described in the section [Retrieve all Groups](https://github.com/osiam/connector4java/wiki/_preview#retrieve-all-groups)
+If you want to search for existing groups you can do this either with the provided builder or by providing a search "where" string.
+In both cases you will get in return a QueryResult described in the section [Retrieve all Groups](https://github.com/osiam/connector4java/wiki/_preview#retrieve-all-groups).
 
 ## Search for groups by search string
 
-by using the method 
+To run a search for a group the following method can be used:
 
 ```h
 QueryResult<Group> result = oConnector.searchGroups(whereString, accessToken);
 ```
 
-you can search for groups by providing a string with all where and grouping Criteria.
+You can run a search for groups by providing a string with all where- and group-criteria.
 
 **Note:** The query string should be URL encoded!
 
-(For a detailed example please have a look at [Retrieve all Groups](https://github.com/osiam/connector4java/wiki/_preview#retrieve-all-groups) and replace the first line under //example code with this example)
+(For a detailed example please have a look at [Retrieve all Groups](https://github.com/osiam/connector4java/wiki/_preview#retrieve-all-groups) and replace the first line under //example code with this example.)
 
 The following filter options are supported:
 * eq = equals
@@ -165,7 +163,7 @@ The following filter options are supported:
 * lt = less than
 * le = less equals
 
-Some of the supported fields for searching a group are:
+Some of the supported fields for searching a group:
 * id
 * displayName
 * meta.created
@@ -178,22 +176,20 @@ Some of the supported fields for searching a group are:
 
 ## Search for Groups by Query
 
-With the Query class you have an easy way to build a Query
+The Query class is an easy way to build a query:
 
 ```h
 Query query = new Query.Builder(Group.class).filter(new Query.Filter(Group.class, Group_.displayName.equalTo("Group01")))
                 .sortOrder(SortOrder.ASCENDING).build();
 ```
 
-with 
+With the following string you can open and control statement you have built:
 
 ```h
 String whereStatement = query.toString();
 ```
 
-you can get and control the where statement you have been building.
-
-A complete example how you can search for a Groups is the following
+A complete example how you can run for a search for groups is the described below:
 
 
 > OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
@@ -208,8 +204,8 @@ Query query = new Query.Builder(Group.class).filter(filter)
 QueryResult<Group> result = oConnector.searchGroups(query, accessToken);
 ```
 
-#### braces
-For more complex Querys you have to do this with braches you can do this with using a seperat Query for the inner query.
+#### Braces
+Braces are needed to create more complex querys by using a separate Query for the inner one:
 
 ```h
 Query.Filter innerFilter = new Query.Filter(Group.class, Group_.displayName.equalTo("group01"))
@@ -219,6 +215,6 @@ Query.Filter mainQuery = new Query.Filter(Group.class, Group_.Meta.created.great
 .and(innerFilter);
 ```
 
-The result of this example will be 
+The result of this example will be:
 
 **filter=meta.created gt "2011-10-10 00:00:00" and (displayName eq "group01" or displayName eq "group02")**
