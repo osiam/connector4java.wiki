@@ -16,7 +16,7 @@ Chapters:
       - [braces](https://github.com/osiam/connector4java/wiki/Working-with-groups#braces)
 
 ## Group
-The OSIAM Connector4Java is working with org.osiam.resources.scim **Group** Objects.
+The OSIAM Connector4Java is working with org.osiam.resources.scim. **Group** Objects.
 
 A new Group can be created with his builder.
 
