@@ -1,23 +1,23 @@
 ##Login
 
-General information about the different Login grants can be found [here](https://github.com/osiam/server/wiki/OSIAM-Overview#oauth-20) in the OSIAM wiki (A more technical explanation can be found [here](https://github.com/osiam/server/wiki/api_documentation#oauth2)).
+For general information about the different login grants please see the [Overview of Osiam](https://github.com/osiam/server/wiki/OSIAM-Overview#oauth-20). A more technical explanation can be found in the [API documentation](https://github.com/osiam/server/wiki/api_documentation#oauth2).
 
-##Retrieving an AccessToken
+##Retrieving an access token
 
-The OSIAM connector4java gives you a easy way to retriev a org.osiam.client.oauth. **AccessToken** which will be needed if you want to access a protected resourcefor after the login.
+The OSIAM Connector4java enables to retrieve a org.osiam.client.oauth. **accessToken** which will be needed if you want to access a protected resource after the login.
  
-To retrieve an AccessToken Object first your have to create an OsiamConnector Object.
+To retrieve an access token Object, you have to create an OsiamConnector Object first.
 
 > OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
 
-Now it is possible to retrieve a valid AccessToken
+Now it is possible to retrieve a valid access token.
 
 ```sh
 AccessToken accessToken = oConnector.retrieveAccessToken();
 ```
-##AccessToken
+##Access token
 
-After you retrieved a AccessToken you can have access to the following fields.
+After you retrieved an access token you have access to the following fields:
 
 ```sh
 accessToken.getToken(); //The string value of the token like 9eef2660-c87e-434f-a5b5-3e3b587b2793
