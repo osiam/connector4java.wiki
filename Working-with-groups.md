@@ -49,7 +49,7 @@ After you have a new Group you can save it with
 newGroup = oConector.createGroup(newGroup, accessToken);
 ```
 
-The returned Group Object now also holds the id and the meta data of thew newly created Group.
+The returned Group Object now also contains the id and the meta data of thew newly created Group.
 
 ## Delete a Group
 
