@@ -202,8 +202,9 @@ For a detailed list of all supported fields please have a look at the scim schem
 
 You can also call for example
 
-> User_.Meta.created.toString();
-
+```h
+User_.Meta.created.toString();
+```
 
 
 ### Search for User by Query
