@@ -1,6 +1,6 @@
-To be able to login, to get or to change Users or Groups you need to create a org.osiam.client.connector **OsiamConnector** Object.
+To be able to log in, to create or to change users and groups, you need to create an org.osiam.client.connector **OsiamConnector** Object.
 
-At the Moment the Grant **[password](https://github.com/osiam/server/wiki/api_documentation#resource-owner-password-credentials-grant)** is suported
+At the moment only the Grant **[password](https://github.com/osiam/server/wiki/api_documentation#resource-owner-password-credentials-grant)** is supported.
 
 The OsiamConnector can be created using his builder. 
 
