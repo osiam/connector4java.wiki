@@ -18,7 +18,7 @@ Chapters:
 
 ## User
 
-The OSIAM Connector4Java is working with org.osiam.resources.scim **User** Objects.
+The OSIAM Connector4Java is working with org.osiam.resources.scim. **User** Objects.
 
 A new User can be created with his builder.
 
