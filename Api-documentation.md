@@ -1,6 +1,6 @@
 ### [Creating an OsiamConnector Object](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
-- [Grant password](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object#grant-password)
-- [Grant Client Credentials](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object#grant-client-credentials)
+- [Scopes](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object#scopes)
+- [Grants](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object#grants)
 
 ### [Login and getting an access token](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token)
 
