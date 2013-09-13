@@ -1,8 +1,9 @@
-To be able to log in, to create or to change users and groups, you need to create an org.osiam.client.connector **OsiamConnector** Object.
+To be able to log in, to create or to change users and groups, you need to create an org.osiam.client.connector **OsiamConnector** Object. You can do this by using the OsiamConnector.Builder().
 
 ## Scopes
 
-You access token will habe some scopes to grant access to the different procedures.
+You access token will have some scopes to grant access to the different procedures.
+These scopes can be set in the OsiamConnector.Builder().
 
 The possible scopes are
 
