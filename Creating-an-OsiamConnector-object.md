@@ -1,8 +1,27 @@
 To be able to log in, to create or to change users and groups, you need to create an org.osiam.client.connector **OsiamConnector** Object.
 
+## Scopes
+
+You access token will habe some scopes to grant access to the different procedures.
+
+The possible scopes are
+
+**GET** get Users/Groups, search Users/Groups, get actual User
+
+**POST** create a User or a Group
+
+**PUT** not used at the moment
+
+**PATCH** update a User or a Group
+
+**DELETE** delete a User or a Group
+
+with **Scope.All** you can set all Scopes at once
+
+## Grants
 The OsiamConnector supports 3 grants. The use of these will be descripted in detail in the following.
 
-## Grant **[password](https://github.com/osiam/server/wiki/api_documentation#resource-owner-password-credentials-grant)**
+### Grant **[password](https://github.com/osiam/server/wiki/api_documentation#resource-owner-password-credentials-grant)**
 
 The OsiamConnector can be created using his builder. 
 
@@ -17,7 +36,7 @@ OsiamConnector oConnector = new OsiamConnector.Builder("<YOUR_OSIAM_ADDRESS>")
      .build();
 ```
 
-## Grant **[Client Credentials](https://github.com/osiam/server/wiki/api_documentation#client-credentials-grant)**
+### Grant **[Client Credentials](https://github.com/osiam/server/wiki/api_documentation#client-credentials-grant)**
 
 The OsiamConnector can be created using his builder. 
 
