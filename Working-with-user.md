@@ -98,7 +98,7 @@ UpdateUser updateUser = new UpdateUser.Builder()
 After this you just have to call the UpdateUser method which will return the complete updated user:
 
 ```sh
-User updatedUser = oConnector.updateUser(UUID.fromString(existingUser.getId()), updateUser, accessToken);
+User updatedUser = oConnector.updateUser(existingUser.getId(), updateUser, accessToken);
 ```
 
 If you want to change the same attributes for several users you can call the method several times with different user ID's and the same UpdateUser Object.
