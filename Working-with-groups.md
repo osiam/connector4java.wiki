@@ -94,7 +94,7 @@ UpdateGroup updateGroup = new UpdateGroup.Builder()
 After this you just have to call the UpdateGroup method which will return the complete updated group:
 
 ```sh
-Group updatedGroup = oConnector.updateGroup(UUID.fromString(existingGroup.getId()), updateGroup, accessToken);
+Group updatedGroup = oConnector.updateGroup(existingGroup.getId(), updateGroup, accessToken);
 ```
 
 If you want to change the same attributes for several groups you can call the method several times with different group ID's and the same UpdateGroup Object:
