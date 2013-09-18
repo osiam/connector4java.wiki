@@ -2,7 +2,21 @@
 
 For general information about the different login grants please see the [Overview of Osiam](https://github.com/osiam/server/wiki/OSIAM-Overview#oauth-20). A more technical explanation can be found in the [API documentation](https://github.com/osiam/server/wiki/api_documentation#oauth2).
 
+##Access token
+
+After you retrieved an access token you have access to the following fields:
+
+```sh
+accessToken.getToken(); //The string value of the token like 9eef2660-c87e-434f-a5b5-3e3b587b2793
+accessToken.getScope(); //The Scope what this access token can do like GET, PULL, PUT, DELETE, email
+accessToken.getExpiresIn(); //The seconds the AccessToken will be valid starting at the time this AccessToken Object was created
+accessToken.getType(); //The type of the AccessToken
+accessToken.isExpired(); // false if the AccessToken is still be valid an can be used to authorize  any action
+
 ##Retrieving an access token
+
+
+### Grant  password and "Client Credentials"
 
 The OSIAM Connector4java enables to retrieve org.osiam.client.oauth. **accessToken** which will be needed if you want to access protected resources, like a user address, after the login.
  
@@ -15,14 +29,5 @@ Now it is possible to retrieve a valid access token.
 ```sh
 AccessToken accessToken = oConnector.retrieveAccessToken();
 ```
-##Access token
 
-After you retrieved an access token you have access to the following fields:
-
-```sh
-accessToken.getToken(); //The string value of the token like 9eef2660-c87e-434f-a5b5-3e3b587b2793
-accessToken.getScope(); //The Scope what this access token can do like GET, PULL, PUT, DELETE, email
-accessToken.getExpiresIn(); //The seconds the AccessToken will be valid starting at the time this AccessToken Object was created
-accessToken.getType(); //The type of the AccessToken
-accessToken.isExpired(); // false if the AccessToken is still be valid an can be used to authorize  any action
-```
+### Grant  password and "Client Credentials"
