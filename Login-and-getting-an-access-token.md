@@ -12,6 +12,7 @@ accessToken.getScope(); //The Scope what this access token can do like GET, PULL
 accessToken.getExpiresIn(); //The seconds the AccessToken will be valid starting at the time this AccessToken Object was created
 accessToken.getType(); //The type of the AccessToken
 accessToken.isExpired(); // false if the AccessToken is still be valid an can be used to authorize  any action
+```
 
 ##Retrieving an access token
 
