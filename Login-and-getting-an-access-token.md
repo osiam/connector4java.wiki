@@ -17,7 +17,7 @@ accessToken.isExpired(); // false if the AccessToken is still be valid an can be
 ##Retrieving an access token
 
 
-### Grant  password and "Client Credentials"
+### Grant [password](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object#grant-password) and [Client Credentials](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object#grant-client-credentials)
 
 The OSIAM Connector4java enables to retrieve org.osiam.client.oauth. **accessToken** which will be needed if you want to access protected resources, like a user address, after the login.
  
@@ -31,4 +31,36 @@ Now it is possible to retrieve a valid access token.
 AccessToken accessToken = oConnector.retrieveAccessToken();
 ```
 
-### Grant  password and "Client Credentials"
+### Grant [authorization-code](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object#grant-authorization-code)
+
+To get an access token with the grant authorization-code you need to do 2 steps.
+First you need to redirect the visitor of your homepage to OSIAM. After the Visitor logged in you will retrieve an authentication code which you can change against an access token.
+
+The general way to do this is the following:
+
+> OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
+
+```sh
+URI redirectURI = oConnector.getRedirectLoginUri();
+// TODO redirect the User to the given URI
+```
+
+No you can sit back and wait until the visitor logged in. After this the OSIAM server will return a response to your given redirect URI.
+
+In case the Visitor authorize OSIAM to provide your requested Resources your will get the following body
+
+```sh
+<YOUR_REDIRECT_URI>?code=<THE_AUTHENTIFICATION_CODE> // For example: KkYz8C
+```
+
+in the case the visitor denieds the requested Resources you will get the following body
+
+```sh
+<YOUR_REDIRECT_URI>?error=access_denied&error_description=User+denied+access
+```
+
+After you got the authentification code you can exchange it into a access token
+
+```sh
+AccessToken accessToken = oConnector.retrieveAccessToken(<AUTHENTIFICATION_CODE>);	
+```
