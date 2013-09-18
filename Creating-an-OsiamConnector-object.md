@@ -22,30 +22,44 @@ with **Scope.All** you can set all Scopes at once
 ## Grants
 The OsiamConnector supports 3 grants. The use of these will be descripted in detail in the following.
 
-### Grant **[password](https://github.com/osiam/server/wiki/api_documentation#resource-owner-password-credentials-grant)**
+### Grant [password](https://github.com/osiam/server/wiki/api_documentation#resource-owner-password-credentials-grant)
 
 The OsiamConnector can be created using his builder. 
 
 ```sh
-OsiamConnector oConnector = new OsiamConnector.Builder("<YOUR_OSIAM_ADDRESS>")
-     .setClientId("<CLIENT_ID>")
-     .setClientSecret("<CLIENT_SECRET>")
+OsiamConnector oConnector = new OsiamConnector.Builder(<YOUR_OSIAM_ADDRESS>)
+     .setClientId(<CLIENT_ID>)
+     .setClientSecret(<CLIENT_SECRET>)
      .setScope(Scope.ALL)
      .setGrantType(GrantType.PASSWORD)
-     .setUsername("<LOGIN_NAME>")
-     .setPassword("<PASSWORD>")
+     .setUsername(<LOGIN_NAME>)
+     .setPassword(<PASSWORD>)
      .build();
 ```
 
-### Grant **[Client Credentials](https://github.com/osiam/server/wiki/api_documentation#client-credentials-grant)**
+### Grant [Client Credentials](https://github.com/osiam/server/wiki/api_documentation#client-credentials-grant)
 
 The OsiamConnector can be created using his builder. 
 
 ```sh
-OsiamConnector oConnector = new OsiamConnector.Builder("<YOUR_OSIAM_ADDRESS>")
-     .setClientId("<CLIENT_ID>")
-     .setClientSecret("<CLIENT_SECRET>")
+OsiamConnector oConnector = new OsiamConnector.Builder(<YOUR_OSIAM_ADDRESS>)
+     .setClientId(<CLIENT_ID>)
+     .setClientSecret(<CLIENT_SECRET>)
      .setScope(Scope.ALL)
      .setGrantType(GrantType.CLIENT_CREDENTIALS)
+     .build();
+```
+
+### Grant [authorization-code](https://github.com/osiam/server/wiki/api_documentation#authorization-code-grant)
+
+The OsiamConnector can be created using his builder. 
+
+```sh
+OsiamConnector oConnector = new OsiamConnector.Builder(<YOUR_OSIAM_ADDRESS>)
+     .setClientId(<CLIENT_ID>)
+     .setClientSecret(<CLIENT_SECRET>)
+     .setScope(Scope.ALL)
+     .setGrantType(GrantType.CLIENT_AUTHORIZATION_CODE)
+     .setClientRedirectUri(<CLIENT_REDIRECT_URI>)
      .build();
 ```
