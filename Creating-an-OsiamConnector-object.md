@@ -24,7 +24,7 @@ The OsiamConnector supports 3 grants. The use of these will be descripted in det
 
 ### Grant [password](https://github.com/osiam/server/wiki/api_documentation#resource-owner-password-credentials-grant)
 
-For detailed information about this grant please see [here](https://github.com/osiam/server/wiki/api_documentation#resource-owner-password-credentials-grant)
+For detailed information about this grant please see [here](https://github.com/osiam/server/wiki/api_documentation#resource-owner-password-credentials-grant).
 
 The OsiamConnector can be created using his builder. 
 
@@ -41,7 +41,7 @@ OsiamConnector oConnector = new OsiamConnector.Builder(<YOUR_OSIAM_ADDRESS>)
 
 ### Grant [Client Credentials](https://github.com/osiam/server/wiki/api_documentation#client-credentials-grant)
 
-For detailed information about this grant please see [here](https://github.com/osiam/server/wiki/api_documentation#client-credentials-grant)
+For detailed information about this grant please see [here](https://github.com/osiam/server/wiki/api_documentation#client-credentials-grant).
 
 The OsiamConnector can be created using his builder. 
 
@@ -56,7 +56,7 @@ OsiamConnector oConnector = new OsiamConnector.Builder(<YOUR_OSIAM_ADDRESS>)
 
 ### Grant [authorization-code](https://github.com/osiam/server/wiki/api_documentation#authorization-code-grant)
 
-For detailed information about this grant please see [here](https://github.com/osiam/server/wiki/api_documentation#authorization-code-grant)
+For detailed information about this grant please see [here](https://github.com/osiam/server/wiki/api_documentation#authorization-code-grant).
 
 The OsiamConnector can be created using his builder. 
 
