@@ -19,10 +19,20 @@ The possible scopes are
 
 with **Scope.All** you can set all Scopes at once. If your OSIAM has a configuration that is other than these you can also provide the needed scopes by String like "GET POST PUT".
 
+Examples how to set the scopes are:
+
+> .setScope(Scope.ALL)
+
+> .setScope(Scope.GET, Scope.PATCH, Scope.PUT)
+
+> .setScope("GET PUT PATCH")
+
 ## Grants
 The OsiamConnector supports 3 grants. The use of these will be descripted in detail in the following.
 
-### Grant [password](https://github.com/osiam/server/wiki/api_documentation#resource-owner-password-credentials-grant)
+For more detailed description please click [here](https://github.com/osiam/server/wiki/api_documentation#supported-grants)
+
+### Grant password
 
 For detailed information about this grant please see [here](https://github.com/osiam/server/wiki/api_documentation#resource-owner-password-credentials-grant).
 
@@ -39,7 +49,7 @@ OsiamConnector oConnector = new OsiamConnector.Builder(<YOUR_OSIAM_ADDRESS>)
      .build();
 ```
 
-### Grant [Client Credentials](https://github.com/osiam/server/wiki/api_documentation#client-credentials-grant)
+### Grant Client Credentials
 
 For detailed information about this grant please see [here](https://github.com/osiam/server/wiki/api_documentation#client-credentials-grant).
 
@@ -54,7 +64,7 @@ OsiamConnector oConnector = new OsiamConnector.Builder(<YOUR_OSIAM_ADDRESS>)
      .build();
 ```
 
-### Grant [authorization-code](https://github.com/osiam/server/wiki/api_documentation#authorization-code-grant)
+### Grant authorization-code
 
 For detailed information about this grant please see [here](https://github.com/osiam/server/wiki/api_documentation#authorization-code-grant).
 
