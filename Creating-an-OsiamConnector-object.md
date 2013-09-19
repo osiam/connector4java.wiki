@@ -32,7 +32,7 @@ The OsiamConnector can be created using his builder.
 OsiamConnector oConnector = new OsiamConnector.Builder(<YOUR_OSIAM_ADDRESS>)
      .setClientId(<CLIENT_ID>)
      .setClientSecret(<CLIENT_SECRET>)
-     .setScope(Scope.ALL)
+     .setScope(Scope.<NEEDED_SCOPES>)
      .setGrantType(GrantType.PASSWORD)
      .setUsername(<LOGIN_NAME>)
      .setPassword(<PASSWORD>)
@@ -49,7 +49,7 @@ The OsiamConnector can be created using his builder.
 OsiamConnector oConnector = new OsiamConnector.Builder(<YOUR_OSIAM_ADDRESS>)
      .setClientId(<CLIENT_ID>)
      .setClientSecret(<CLIENT_SECRET>)
-     .setScope(Scope.ALL)
+     .setScope(Scope.<NEEDED_SCOPES>)
      .setGrantType(GrantType.CLIENT_CREDENTIALS)
      .build();
 ```
@@ -64,7 +64,7 @@ The OsiamConnector can be created using his builder.
 OsiamConnector oConnector = new OsiamConnector.Builder(<YOUR_OSIAM_ADDRESS>)
      .setClientId(<CLIENT_ID>)
      .setClientSecret(<CLIENT_SECRET>)
-     .setScope(Scope.ALL)
+     .setScope(Scope.<NEEDED_SCOPES>)
      .setGrantType(GrantType.CLIENT_AUTHORIZATION_CODE)
      .setClientRedirectUri(<CLIENT_REDIRECT_URI>)
      .build();
