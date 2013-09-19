@@ -64,3 +64,5 @@ After you got the authentification code you can exchange it into a access token
 ```sh
 AccessToken accessToken = oConnector.retrieveAccessToken(<AUTHENTIFICATION_CODE>);	
 ```
+
+A complete simple Example written with Vertx can be found [here](https://github.com/osiam/connector4java/wiki/vertx-example)
