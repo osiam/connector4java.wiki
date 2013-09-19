@@ -51,15 +51,15 @@ URI redirectURI = oConnector.getRedirectLoginUri();
 // TODO redirect the User to the given URI
 ```
 
-No you can sit back and wait until the visitor logged in. After this the OSIAM server will return a response to your given redirect URI.
+Now you can sit back and wait until the visitor logged in. After this the OSIAM server will return a response to your given redirect URI.
 
-In case the Visitor authorize OSIAM to provide your requested Resources your will get the following body
+In case the Visitor authorize OSIAM to provide your requested Resources your will get the following header
 
 ```sh
 <YOUR_REDIRECT_URI>?code=<THE_AUTHENTIFICATION_CODE> // For example: KkYz8C
 ```
 
-in the case the visitor denieds the requested Resources you will get the following body
+in the case the visitor denieds the requested Resources you will get the following header
 
 ```sh
 <YOUR_REDIRECT_URI>?error=access_denied&error_description=User+denied+access
@@ -69,6 +69,12 @@ After you got the authentification code you can exchange it into a access token
 
 ```sh
 AccessToken accessToken = oConnector.retrieveAccessToken(<AUTHENTIFICATION_CODE>);	
+```
+
+It is also possible to retrieve the access token with the HttpResponse. In case the User denied you the access this method will throw an ForbiddenException.
+
+```sh
+AccessToken accessToken = oConnector.retrieveAccessToken(<HTTP_RESPONSE>);	
 ```
 
 A complete simple Example written with Vertx can be found [here](https://github.com/osiam/connector4java/wiki/vertx-example)
