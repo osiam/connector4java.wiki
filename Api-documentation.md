@@ -4,6 +4,9 @@
 
 ### [Login and getting an access token](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token)
 
+- [Overview Access token](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#overview-access-token)
+- [Retrieving an access token](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-access-token)
+
 ### [User](https://github.com/osiam/connector4java/wiki/Working-with-user)
 
 - [User Object](https://github.com/osiam/connector4java/wiki/Working-with-user#user)
