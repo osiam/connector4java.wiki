@@ -1,3 +1,5 @@
+This is a simple example how to use the osiam connector4java to retrieve a accessToken using the oauth2 login flow.
+
 ```sh
 import java.io.IOException;
 import java.net.URI;
