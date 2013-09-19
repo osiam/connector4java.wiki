@@ -3,12 +3,12 @@
 For general information about the different login grants please see the [Overview of Osiam](https://github.com/osiam/server/wiki/OSIAM-Overview#oauth-20). A more technical explanation can be found in the [API documentation](https://github.com/osiam/server/wiki/api_documentation#oauth2).
 
 Chapters:
-- [Access token](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#access-token)
+- [Overview Access token](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#overview-access-token)
 - [Retrieving an access token](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-access-token)
    - [Grant password and Client Credentials](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#grant-password-and-client-credentials)
    - [Grant authorization-code](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#grant-authorization-code)
 
-##Access token
+##Overview Access token
 
 After you retrieved an access token you have access to the following fields:
 
