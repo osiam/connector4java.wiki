@@ -1,0 +1,78 @@
+```sh
+import java.io.IOException;
+import java.net.URI;
+
+import org.osiam.client.connector.OsiamConnector;
+import org.osiam.client.oauth.AccessToken;
+import org.osiam.client.oauth.GrantType;
+import org.osiam.client.oauth.Scope;
+import org.vertx.java.core.Handler;
+import org.vertx.java.core.MultiMap;
+import org.vertx.java.core.Vertx;
+import org.vertx.java.core.VertxFactory;
+import org.vertx.java.core.http.HttpServerRequest;
+
+public class Main {
+
+	public static void main(String[] args) throws IOException {
+	    Vertx vertx = VertxFactory.newVertx();
+	    vertx.createHttpServer().requestHandler(new Handler<HttpServerRequest>() {
+	    	
+	    	OsiamConnector oConnector;
+
+	    	{
+	    		oConnector = new OsiamConnector.Builder("http://localhost:8180/osiam-server")
+	    		.setClientId("example-client")
+	    		.setClientSecret("secret")
+	    		.setClientRedirectUri("http://localhost:5000/oauth2")
+	    		.setGrantType(GrantType.AUTHORIZATION_CODE)
+	    		.setScope(Scope.ALL)
+	    		.setScope(Scope.GET, Scope.PATCH, Scope.PUT)
+	    		.setScope("GET PUT PATCH")
+	    		.build();
+	    	}
+	    	
+            public void handle(HttpServerRequest req) {
+            	String path = req.path();
+            	if(path.equals("/login")){
+            		URI uri = oConnector.getRedirectLoginUri();
+            		req.response().setStatusCode(301).putHeader("Location", uri.toString()).end();
+            	}if(path.equals("/oauth2")){
+            		MultiMap multiMap = req.params();
+            		if(multiMap.get("error") != null){
+            			//the User ha denied your request
+            		}else{
+            			//the User has granted your rights to his ressources
+            			String code = multiMap.get("code");
+                		AccessToken accessToken = oConnector.retrieveAccessToken(code);	                		
+            		}
+            	}
+            	else{
+            		 String file = path.equals("/") ? "index.html" : path;
+                     req.response().sendFile("webroot/" + file);	
+            	}               
+            }
+        }).listen(5000);
+	    
+	    System.in.read();
+	}
+
+}	
+```
+
+The needed simple html page is
+
+```sh
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+		<title>Insert title here</title>
+	</head>
+	<body>
+		Hello, this is a very simple example how to retrieve a OSIAM access Token using the OSIAM oauth2 login flow
+		<br>
+		<a href="/login">login</a>
+	</body>
+</html>
+```
