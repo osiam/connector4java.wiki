@@ -17,7 +17,7 @@ The possible scopes are
 
 **DELETE** delete a User or a Group
 
-with **Scope.All** you can set all Scopes at once
+with **Scope.All** you can set all Scopes at once. If your OSIAM has a configuration that is other than these you can also provide the needed scopes by String like "GET POST PUT".
 
 ## Grants
 The OsiamConnector supports 3 grants. The use of these will be descripted in detail in the following.
