@@ -42,11 +42,12 @@ public class Main {
             	}if(path.equals("/oauth2")){
             		MultiMap multiMap = req.params();
             		if(multiMap.get("error") != null){
-            			//the User has denied your request
+            			req.response().setChunked(true).write("The User has denied your request").end();
             		}else{
             			//the User has granted your rights to his ressources
             			String code = multiMap.get("code");
-                		AccessToken accessToken = oConnector.retrieveAccessToken(code);	                		
+                		AccessToken accessToken = oConnector.retrieveAccessToken(code);	 
+                		req.response().setChunked(true).write("My access token is: " + accessToken.toString()).end();
             		}
             	}
             	else{
@@ -58,7 +59,6 @@ public class Main {
 	    
 	    System.in.read();
 	}
-
 }	
 ```
 
