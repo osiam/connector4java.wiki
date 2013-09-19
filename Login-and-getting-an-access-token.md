@@ -23,7 +23,7 @@ The OSIAM Connector4java enables to retrieve org.osiam.client.oauth. **accessTok
  
 To retrieve an access token Object, you have to create an OsiamConnector Object first.
 
-> OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
+> OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object#grant-password)
 
 Now it is possible to retrieve a valid access token.
 
@@ -38,7 +38,7 @@ First you need to redirect the visitor of your homepage to OSIAM. After the Visi
 
 The general way to do this is the following:
 
-> OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
+> OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object#grant-authorization-code)
 
 ```sh
 URI redirectURI = oConnector.getRedirectLoginUri();
