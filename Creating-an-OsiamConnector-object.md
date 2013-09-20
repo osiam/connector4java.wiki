@@ -32,7 +32,7 @@ The OsiamConnector supports 3 grants. The use of these will be descripted in det
 
 For more detailed description please click [here](https://github.com/osiam/server/wiki/api_documentation#supported-grants)
 
-### Grant password
+### Grant "resource owner password credentials"
 
 For detailed information about this grant please see [here](https://github.com/osiam/server/wiki/api_documentation#resource-owner-password-credentials-grant).
 
@@ -43,7 +43,7 @@ OsiamConnector oConnector = new OsiamConnector.Builder(<YOUR_OSIAM_ADDRESS>)
      .setClientId(<CLIENT_ID>)
      .setClientSecret(<CLIENT_SECRET>)
      .setScope(Scope.<NEEDED_SCOPES>)
-     .setGrantType(GrantType.PASSWORD)
+     .setGrantType(GrantType.RESOURCE_OWNER_PASSWORD_CREDENTIALS)
      .setUsername(<LOGIN_NAME>)
      .setPassword(<PASSWORD>)
      .build();
