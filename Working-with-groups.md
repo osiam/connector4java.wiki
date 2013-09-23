@@ -21,8 +21,7 @@ The OSIAM Connector4Java is working with org.osiam.resources.scim. **Group** Obj
 A new group can be created with his builder:
 
 ```h
-Group group = new Group.Builder()
-                .setDisplayName(<DisplayName>)
+Group group = new Group.Builder(<DisplayName>)
                 //...
                 .build();
 ```
@@ -82,8 +81,7 @@ If you want to update a group you need to know its ID (UUID). Get the ID with:
 Now you can create a UpdateGroup and change the attributes:
 
 ```sh
-UpdateGroup updateGroup = new UpdateGroup.Builder()
- 	    		        .updateDisplayName("newDisplayName")
+UpdateGroup updateGroup = new UpdateGroup.Builder("newDisplayName")
                                 .deleteMembers() //deletes all existing members
                                 .addMember(<userUUID>)
                                 .addMember(<groupUUID>)
