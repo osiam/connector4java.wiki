@@ -4,6 +4,7 @@ This is the central place for the OSIAM connector4java documentation. For detail
 
 ## Cross categories
 * [connector4java Overview](https://github.com/osiam/connector4java/wiki/Connector4java-overview)
+* [integrate connector4java in your project](https://github.com/osiam/connector4java/wiki/connector4java-integration)
 
 ## API documentation
 * [connector4java API documentation](https://github.com/osiam/connector4java/wiki/Api-documentation)
