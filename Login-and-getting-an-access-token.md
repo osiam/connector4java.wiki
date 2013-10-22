@@ -3,11 +3,11 @@
 For general information about the different OAuth 2.0 grant types please see the [Overview of Osiam](https://github.com/osiam/server/wiki/OSIAM-Overview#oauth-20). A more technical explanation can be found in the [API documentation](https://github.com/osiam/server/wiki/api_documentation#oauth2).
 
 Table of contents
-- [Access token overview](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#access-token-overview)
 - [Retrieving an access token](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-access-token)
    - [Authorization Code Grant](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#authorization-code-grant)
    - [Resource Owner Password Credentials Grant](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#resource-owner-password-credentials-grant)
    - [Client Credentials Grant](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#client-credentials-grant)
+- [Access token overview](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#access-token-overview)
 
 ##Retrieving an access token
 
