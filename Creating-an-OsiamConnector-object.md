@@ -75,7 +75,7 @@ OsiamConnector oConnector = new OsiamConnector.Builder(<YOUR_OSIAM_ADDRESS>)
      .setClientId(<CLIENT_ID>)
      .setClientSecret(<CLIENT_SECRET>)
      .setScope(Scope.<NEEDED_SCOPES>)
-     .setGrantType(GrantType.CLIENT_AUTHORIZATION_CODE)
+     .setGrantType(GrantType.AUTHORIZATION_CODE)
      .setClientRedirectUri(<CLIENT_REDIRECT_URI>)
      .build();
 ```
