@@ -15,39 +15,40 @@ In a trusted environment getting an access token from the OAuth 2.0 server impli
 
 ### [Authorization code grant](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object#grant-authorization-code)
 
-To get an access token with the grant authorization-code you need to do 2 steps.
-First you need to redirect the visitor of your homepage to OSIAM. After the Visitor logged in you will retrieve an authentication code which you can change against an access token.
+The authorization code grant should always be used as default grant, as other grants are less secure and should only be used if you know what you are doing.
 
-The general way to do this is the following:
+It takes to steps to get an access token using the authorization code grant:
+
+1. Redirect the user to the OAuth 2.0 server and let the user login. You will get an **auth code**.
+2. Send the auth code to the OAuth 2.0 in exchange for the access token.
+
+To do so follow these steps:
+
+* Get the connector object
 
 > OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object#grant-authorization-code)
 
+* Redirect the user to the Auth Server. You can get the redirect URI with the following command:
 ```sh
 URI redirectURI = oConnector.getRedirectLoginUri();
-// TODO redirect the User to the given URI
 ```
 
-Now you can sit back and wait until the visitor logged in. After this the OSIAM server will return a response to your given redirect URI.
-
-In case the Visitor authorize OSIAM to provide your requested Resources your will get the following header
-
+* After the user is successfully authenticated the auth server redirects the user back to your application's redirect URI.
+** If everything went fine you will receive the following parameter
 ```sh
-<YOUR_REDIRECT_URI>?code=<THE_AUTHENTIFICATION_CODE> // For example: KkYz8C
+<YOUR_REDIRECT_URI>?code=<THE_AUTHENTIFICATION_CODE> // For example: https://localhost/?code=KkYz8C
 ```
-
-in the case the visitor denieds the requested Resources you will get the following header
-
+** Otherwise you get a different redirect with parameters containing more details about the situation
 ```sh
 <YOUR_REDIRECT_URI>?error=access_denied&error_description=User+denied+access
 ```
 
-After you got the authentification code you can exchange it into a access token
-
+* Send the auth code to the auth server in order to get the access token
 ```sh
 AccessToken accessToken = oConnector.retrieveAccessToken(<AUTHENTIFICATION_CODE>);	
 ```
 
-It is also possible to retrieve the access token with the HttpResponse. In case the User denied you the access this method will throw an ForbiddenException.
+It is also possible to retrieve the access token with the HttpResponse. In case the authentication was not successful this method will throw an ForbiddenException.
 
 ```sh
 AccessToken accessToken = oConnector.retrieveAccessToken(<HTTP_RESPONSE>);	
