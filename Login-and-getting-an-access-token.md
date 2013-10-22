@@ -1,43 +1,19 @@
 ##Login
 
-For general information about the different login grants please see the [Overview of Osiam](https://github.com/osiam/server/wiki/OSIAM-Overview#oauth-20). A more technical explanation can be found in the [API documentation](https://github.com/osiam/server/wiki/api_documentation#oauth2).
+For general information about the different OAuth 2.0 grant types please see the [Overview of Osiam](https://github.com/osiam/server/wiki/OSIAM-Overview#oauth-20). A more technical explanation can be found in the [API documentation](https://github.com/osiam/server/wiki/api_documentation#oauth2).
 
-Chapters:
-- [Overview Access token](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#overview-access-token)
+Table of contents
+- [Access token overview](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#access-token-overview)
 - [Retrieving an access token](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-access-token)
-   - [Grant password and Client Credentials](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#grant-password-and-client-credentials)
-   - [Grant authorization-code](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#grant-authorization-code)
-
-##Overview Access token
-
-After you retrieved an access token you have access to the following fields:
-
-```sh
-accessToken.getToken(); //The string value of the token like 9eef2660-c87e-434f-a5b5-3e3b587b2793
-accessToken.getScope(); //The Scope what this access token can do like GET, PULL, PUT, DELETE, email
-accessToken.getExpiresIn(); //The seconds the AccessToken will be valid starting at the time this AccessToken Object was created
-accessToken.getType(); //The type of the AccessToken
-accessToken.isExpired(); // false if the AccessToken is still be valid an can be used to authorize  any action
-```
+   - [Authorization Code Grant](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#authorization-code-grant)
+   - [Resource Owner Password Credentials Grant](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#resource-owner-password-credentials-grant)
+   - [Client Credentials Grant](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#client-credentials-grant)
 
 ##Retrieving an access token
 
+In a trusted environment getting an access token from the OAuth 2.0 server implies a successful login of the user. 
 
-### Grant [password](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object#grant-password) and [Client Credentials](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object#grant-client-credentials)
-
-The OSIAM Connector4java enables to retrieve org.osiam.client.oauth. **accessToken** which will be needed if you want to access protected resources, like a user address, after the login.
- 
-To retrieve an access token Object, you have to create an OsiamConnector Object first.
-
-> OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object#grant-password)
-
-Now it is possible to retrieve a valid access token.
-
-```sh
-AccessToken accessToken = oConnector.retrieveAccessToken();
-```
-
-### Grant [authorization-code](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object#grant-authorization-code)
+### [Authorization code grant](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object#grant-authorization-code)
 
 To get an access token with the grant authorization-code you need to do 2 steps.
 First you need to redirect the visitor of your homepage to OSIAM. After the Visitor logged in you will retrieve an authentication code which you can change against an access token.
@@ -78,3 +54,29 @@ AccessToken accessToken = oConnector.retrieveAccessToken(<HTTP_RESPONSE>);
 ```
 
 A complete simple Example written with Vertx can be found [here](https://github.com/osiam/connector4java/wiki/vertx-example)
+
+### [Resource Owner Password Credentials Grant](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object#grant-password) and [Client Credentials Grant](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object#grant-client-credentials)
+
+The OSIAM Connector4java allows you to retrieve an **org.osiam.client.oauth.accessToken**. The access token is required to access protected resources like an user's e-mail address.
+ 
+To retrieve an access token Object, you have to create an OsiamConnector Object first.
+
+> OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object#grant-password)
+
+Now it is possible to retrieve a valid access token.
+
+```sh
+AccessToken accessToken = oConnector.retrieveAccessToken();
+```
+
+##Access token overview
+
+On the access token object you can use the following methods:
+
+```sh
+accessToken.getToken(); //The string value of the token like 9eef2660-c87e-434f-a5b5-3e3b587b2793
+accessToken.getScope(); //The Scope(s) of the token 
+accessToken.getExpiresIn(); //The TTL for the access token
+accessToken.getType(); //The type of the AccessToken
+accessToken.isExpired(); //Returns true if the access token is already expired
+```
