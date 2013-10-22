@@ -34,11 +34,13 @@ URI redirectURI = oConnector.getRedirectLoginUri();
 ```
 
 * After the user is successfully authenticated the auth server redirects the user back to your application's redirect URI.
-** If everything went fine you will receive the following parameter
+
+* If everything went fine you will receive the following parameter
 ```sh
 <YOUR_REDIRECT_URI>?code=<THE_AUTHENTIFICATION_CODE> // For example: https://localhost/?code=KkYz8C
 ```
-** Otherwise you get a different redirect with parameters containing more details about the situation
+
+* Otherwise you get a different redirect with parameters containing more details about the situation
 ```sh
 <YOUR_REDIRECT_URI>?error=access_denied&error_description=User+denied+access
 ```
