@@ -32,7 +32,7 @@ The OsiamConnector supports 3 grants. The use of these will be descripted in det
 
 For more detailed description please click [here](https://github.com/osiam/server/wiki/api_documentation#supported-grants)
 
-### Grant "resource owner password credentials"
+### Resource Owner Password Credentials Grant
 
 For detailed information about this grant please see [here](https://github.com/osiam/server/wiki/api_documentation#resource-owner-password-credentials-grant).
 
@@ -49,7 +49,7 @@ OsiamConnector oConnector = new OsiamConnector.Builder(<YOUR_OSIAM_ADDRESS>)
      .build();
 ```
 
-### Grant Client Credentials
+### Client Credentials Grant
 
 For detailed information about this grant please see [here](https://github.com/osiam/server/wiki/api_documentation#client-credentials-grant).
 
@@ -64,7 +64,7 @@ OsiamConnector oConnector = new OsiamConnector.Builder(<YOUR_OSIAM_ADDRESS>)
      .build();
 ```
 
-### Grant authorization-code
+### Authorization Code Grant
 
 For detailed information about this grant please see [here](https://github.com/osiam/server/wiki/api_documentation#authorization-code-grant).
 
