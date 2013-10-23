@@ -13,7 +13,7 @@ Table of contents
 
 In a trusted environment getting an access token from the OAuth 2.0 server implies a successful login of the user. 
 
-### [Authorization code grant](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object#grant-authorization-code)
+### [Authorization Code Grant](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object#grant-authorization-code)
 
 The authorization code grant should always be used as default grant, as other grants are less secure and should only be used if you know what you are doing.
 
@@ -58,7 +58,9 @@ AccessToken accessToken = oConnector.retrieveAccessToken(<HTTP_RESPONSE>);
 
 A complete simple Example written with Vertx can be found [here](https://github.com/osiam/connector4java/wiki/vertx-example)
 
-### [Resource Owner Password Credentials Grant](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object#resource-owner-password-credentials-grant) and [Client Credentials Grant](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object#client-credentials-grant)
+### [Resource Owner Password Credentials Grant](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object#resource-owner-password-credentials-grant) 
+and
+### [Client Credentials Grant](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object#client-credentials-grant)
 
 The OSIAM Connector4java allows you to retrieve an **org.osiam.client.oauth.accessToken**. The access token is required to access protected resources like an user's e-mail address.
  
