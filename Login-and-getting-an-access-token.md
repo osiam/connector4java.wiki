@@ -58,13 +58,13 @@ AccessToken accessToken = oConnector.retrieveAccessToken(<HTTP_RESPONSE>);
 
 A complete simple Example written with Vertx can be found [here](https://github.com/osiam/connector4java/wiki/vertx-example)
 
-### [Resource Owner Password Credentials Grant](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object#grant-password) and [Client Credentials Grant](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object#grant-client-credentials)
+### [Resource Owner Password Credentials Grant](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object#resource-owner-password-credentials-grant) and [Client Credentials Grant](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object#client-credentials-grant)
 
 The OSIAM Connector4java allows you to retrieve an **org.osiam.client.oauth.accessToken**. The access token is required to access protected resources like an user's e-mail address.
  
 To retrieve an access token Object, you have to create an OsiamConnector Object first.
 
-> OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object#grant-password)
+> OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object#resource-owner-password-credentials-grant)
 
 Now it is possible to retrieve a valid access token.
 
