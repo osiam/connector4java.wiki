@@ -126,23 +126,23 @@ If you want to retrieve all groups you can call the following method:
 > AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
 
 ```h
-QueryResult<Group> queryResult = oConnector.getAllGroups(accessToken);
-int numberOfGroups = queryResult.getTotalResults();
-for (Group actGroup : queryResult.Resources()) {
+SCIMSearchResult<Group> searchResult = oConnector.getAllGroups(accessToken);
+int numberOfGroups = searchResult.getTotalResults();
+for (Group actGroup : searchResult.Resources()) {
 	//...
 }
 //...
 ```
 ## Search for groups
 If you want to search for existing groups you can do this either with the provided builder or by providing a search "where" string.
-In both cases you will get in return a QueryResult described in the section [Retrieve all Groups](https://github.com/osiam/connector4java/wiki/_preview#retrieve-all-groups).
+In both cases you will get in return a SCIMSearchResult described in the section [Retrieve all Groups](https://github.com/osiam/connector4java/wiki/_preview#retrieve-all-groups).
 
 ## Search for groups by search string
 
 To run a search for a group the following method can be used:
 
 ```h
-QueryResult<Group> result = oConnector.searchGroups(whereString, accessToken);
+SCIMSearchResult<Group> result = oConnector.searchGroups(whereString, accessToken);
 ```
 
 You can run a search for groups by providing a string with all where- and group-criteria.
@@ -199,7 +199,7 @@ Query.Filter filter = new Query.Filter(Group.class, Group_.Meta.created.lessThan
         .and(new Query.Filter(Group.class, Group_.displayName.equalTo("Group01")));
 Query query = new Query.Builder(Group.class).filter(filter)
         .sortOrder(SortOrder.ASCENDING).build();
-QueryResult<Group> result = oConnector.searchGroups(query, accessToken);
+SCIMSearchResult<Group> result = oConnector.searchGroups(query, accessToken);
 ```
 
 #### Braces
