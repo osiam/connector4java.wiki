@@ -4,7 +4,7 @@ The group that will be used by OSIAM and the java connector is org.osiam.resourc
 Detailed information about can be found at the [scim-schema wiki](https://github.com/osiam/scim-schema/wiki).
 
 Chapters:
-- [Group Object](https://github.com/osiam/connector4java/wiki/_preview#group)
+- [Group Object](https://github.com/osiam/connector4java/wiki/Working-with-groups#group)
 - [Creating a Group](https://github.com/osiam/connector4java/wiki/Working-with-groups#creating-a-group)
 - [Deleting a Group](https://github.com/osiam/connector4java/wiki/Working-with-groups#deleting-a-group)
 - [Update a Group](https://github.com/osiam/connector4java/wiki/Working-with-groups#update-a-group)
