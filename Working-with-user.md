@@ -145,9 +145,9 @@ If you want to retrieve all users you can call the following method:
 > AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
 
 ```h
-QueryResult<User> queryResult = oConnector.getAllUsers(accessToken);
-int numberOfUsers = queryResult.getTotalResults();
-for (User actUser : queryResult.Resources()) {
+SCIMSearchResult<User> searchResult = oConnector.getAllUsers(accessToken);
+int numberOfUsers = searchResult.getTotalResults();
+for (User actUser : searchResult.Resources()) {
 	//...
 }
 //...
@@ -155,7 +155,7 @@ for (User actUser : queryResult.Resources()) {
 
 ## Search for User
 If you want to search for an existing user you can do this either with the provided builder or by providing a URL encoded search "where" string.
-In both cases you will get a QueryResult described in the section [Retrieve all Users](https://github.com/osiam/connector4java/wiki/_preview#retrieve-all-user).
+In both cases you will get a SCIMSearchResult described in the section [Retrieve all Users](https://github.com/osiam/connector4java/wiki/_preview#retrieve-all-user).
 
 ### Search for User by search string
 
@@ -166,7 +166,7 @@ To run a search for a user the following method can be used:
 > AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
 
 ```h
-QueryResult<User> result = oConnector.searchUsers(whereString, accessToken);
+SCIMSearchResult<User> result = oConnector.searchUsers(whereString, accessToken);
 ```
 
 You can run a search for users by creating a string with all where- and group-criteria.
@@ -230,7 +230,7 @@ Query.Filter filter = new Query.Filter(User.class, User_.Meta.created.lessThan(n
         .and(new Query.Filter(User.class, User_.userName.equalTo("Marissa")));
 Query query = new Query.Builder(User.class).filter(filter)
                  .sortOrder(SortOrder.ASCENDING).build();
-QueryResult<User> result = oConnector.searchUsers(query, accessToken);
+SCIMSearchResult<User> result = oConnector.searchUsers(query, accessToken);
 ```
 
 #### Braces
