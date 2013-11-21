@@ -20,7 +20,7 @@
 
 ### [Group](https://github.com/osiam/connector4java/wiki/Working-with-groups)
 
-- [Group Object](https://github.com/osiam/connector4java/wiki/_preview#group)
+- [Group Object](https://github.com/osiam/connector4java/wiki/Working-with-groups#group)
 - [Creating a Group](https://github.com/osiam/connector4java/wiki/Working-with-groups#creating-a-group)
 - [Deleting a Group](https://github.com/osiam/connector4java/wiki/Working-with-groups#deleting-a-group)
 - [Update a Group](https://github.com/osiam/connector4java/wiki/Working-with-groups#update-a-group)
