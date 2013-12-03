@@ -247,3 +247,5 @@ Query.Filter mainQuery = new Query.Filter(User.class, User_.Meta.created.greater
 The result of this example will be:
 
 **filter=meta.created gt "2011-10-10 00:00:00" and (userName eq "Marissa" or userName eq "Miller")**
+
+test
