@@ -9,7 +9,7 @@ Chapters:
 - [Delete a User](https://github.com/osiam/connector4java/wiki/Working-with-user#delete-a-user)
 - [Update a User](https://github.com/osiam/connector4java/wiki/Working-with-user#update-a-user)
 - [Retrieve a single User](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-a-single-user)
-- [Retrieve the currently logged in User by his access token](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-the-currently-logged-in-user-by-his-access-token)
+- [Retrieve the currently logged in User by his access token](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-the-current-logged-in-user-by-his-access-token)
 - [Retrieve all User](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-all-user)
 - [Search for Users](https://github.com/osiam/connector4java/wiki/Working-with-user#search-for-user)
  - [search string](https://github.com/osiam/connector4java/wiki/Working-with-user#search-for-user-by-search-string)
@@ -125,15 +125,22 @@ User user = oConnector.getUser(<USER_UUID>, accessToken);
 
 ## Retrieve the current logged in user by his access token
 
-You can retrieve a logged in user by his access token, by using the getMe() method.
+If you are looged in with the client scope and you try to retrieve the current logged user you will retrieve a ClonflictException.
 
 > OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
 
 > AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
 
 ```sh
-User user = oConnector.getMe(accessToken);
+// retrieves the basic data of the actual User
+BasicUser basicUser = oConnector.getCurrentUserBasic(accessToken);
+// retrieves the complete currently logged in User.
+User user = oConnector.getCurrentUser(accessToken);
 ```
+
+If you only need the basic User data like the userName or the Name, we would recommend to use the getCurrentUserBasic method since this one is more performant.
+
+
 (please consider the possible runtimeException which are explained in the Javadoc)
 
 ## Retrieve all Users
@@ -247,5 +254,3 @@ Query.Filter mainQuery = new Query.Filter(User.class, User_.Meta.created.greater
 The result of this example will be:
 
 **filter=meta.created gt "2011-10-10 00:00:00" and (userName eq "Marissa" or userName eq "Miller")**
-
-test
