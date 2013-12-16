@@ -1,5 +1,14 @@
 The OSIAM Connector4Java provides different own exceptions to provide a easy way to handle the different reasons of failure.
 
+- [OsiamClientException](https://github.com/osiam/connector4java/wiki/Exceptions#osiamclientexception)
+  - [InvalidAttributeException](https://github.com/osiam/connector4java/wiki/Exceptions#invalidattributeexception)
+  - [ConnectionInitializationException](https://github.com/osiam/connector4java/wiki/Exceptions#connectioninitializationexception)
+  - [OsiamRequestException] (https://github.com/osiam/connector4java/wiki/Exceptions#osiamrequestexception)
+     - [ConflictException] (https://github.com/osiam/connector4java/wiki/Exceptions#conflictexception)
+     - [ForbiddenException] (https://github.com/osiam/connector4java/wiki/Exceptions#forbiddenexception)
+     - [NoResultException] (https://github.com/osiam/connector4java/wiki/Exceptions#noresultexception)
+     - [UnauthorizedException] (https://github.com/osiam/connector4java/wiki/Exceptions#unauthorizedexception)
+
 ## OsiamClientException
 
 The basic Exception is the OsiamClientException Exception which extends the RuntimeException
