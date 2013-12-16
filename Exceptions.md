@@ -1,5 +1,7 @@
 The OSIAM Connector4Java provides different own exceptions to provide a easy way to handle the different reasons of failure.
 
+The exceptions are:
+
 - [OsiamClientException](https://github.com/osiam/connector4java/wiki/Exceptions#osiamclientexception)
   - [InvalidAttributeException](https://github.com/osiam/connector4java/wiki/Exceptions#invalidattributeexception)
   - [ConnectionInitializationException](https://github.com/osiam/connector4java/wiki/Exceptions#connectioninitializationexception)
