@@ -13,47 +13,38 @@ The exceptions are:
 
 ## OsiamClientException
 
-The basic Exception is the OsiamClientException Exception which extends the RuntimeException
+OsiamClientException is the base exception and extends RuntimeException.
 
 ### InvalidAttributeException
 
-The InvalidAttributeException extends the OsiamClientException and will be thrown if an invalid Argument has been given. For example a null AccessToken.
+The InvalidAttributeException extends the OsiamClientException and will be thrown if an invalid argument has been given (e.g. an AccessToken that is null).
 
 ### ConnectionInitializationException
 
-The ConnectionInitializationException extends the OsiamClientException and will be thrown if no connection to the OSIAM server can be created
+The ConnectionInitializationException extends the OsiamClientException and will be thrown if no connection to the OSIAM server could be created.
 
 ### OsiamRequestException
 
-The OsiamRequestException extends the OsiamClientException.
+The OsiamRequestException extends the OsiamClientException. It is the base exception of all exceptions that indicate that the connection to the server was successful but something else went wrong. This and all child exceptions will also provide a method to retrieve the HTTP status code which raised the exception. 
 
-This is the basic Exception if the connection to the server is successful but something else got wrong.
-This and all child exception will also provide an method to retrieve the HttpResponse code which raised the exception. 
-
-```h
+```
 int getHttpStatusCode()
 ```
 
+This exception will be raised if an unknown error is returned by the server. Known errors are represented by child exceptions described below.
+
 #### ConflictException
 
-The ConflictException extends the OsiamRequestException and will be thrown if any conflicts happen while doing the request.
-
-returned HttpResponse: HttpStatus.SC_CONFLICT (409)
+The ConflictException extends the OsiamRequestException and will be thrown if any conflicts happened while processing the request on the server (HTTP status code 409).
 
 #### ForbiddenException
 
-The ForbiddenException extends the OsiamRequestException and will be thrown if you are not allowed to do the requested task.
-
-returned HttpResponse: HttpStatus.SC_FORBIDDEN (403)
+The ForbiddenException extends the OsiamRequestException and will be thrown if you are not allowed to do the requested task (HTTP status code 403).
 
 #### NoResultException
 
-The NoResultException extends the OsiamRequestException and will be thrown if a User/Group which wants to be created or deleted do not exist.
-
-returned HttpResponse: HttpStatus.SC_NOT_FOUND (404)
+The NoResultException extends the OsiamRequestException and will be thrown if a User/Group which wants to be created or deleted do not exist (HTTP status code 404).
 
 #### UnauthorizedException
 
-The UnauthorizedException extends OsiamRequestException and will be thrown if you are not authorized to do the requested task.
-
-returned HttpResponse: HttpStatus.SC_UNAUTHORIZED (401)
+The UnauthorizedException extends OsiamRequestException and will be thrown if you are not authorized to do the requested task (HTTP status code 401).
