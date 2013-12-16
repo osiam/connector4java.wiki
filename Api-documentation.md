@@ -38,3 +38,4 @@
   - [results per page] (https://github.com/osiam/connector4java/wiki/Query#results-per-page)
   - [start index] (https://github.com/osiam/connector4java/wiki/Query#start-index)
 
+### [Exceptions](https://github.com/osiam/connector4java/wiki/exceptions)
