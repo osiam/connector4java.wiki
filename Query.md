@@ -8,7 +8,7 @@ Chapters:
 - [Creating a Query Object](https://github.com/osiam/connector4java/wiki/Query#creating-a-query-object)
 - [Query.Builder](https://github.com/osiam/connector4java/wiki/Query#querybuilder)
   - [creating the filter (where) statement](https://github.com/osiam/connector4java/wiki/Query#creating-the-filter-where-statement)
-  - [(braches)](https://github.com/osiam/connector4java/wiki/Query#braches)
+  - [(brackets)](https://github.com/osiam/connector4java/wiki/Query#brackets)
   - [sortBy](https://github.com/osiam/connector4java/wiki/Query#sortby)
   - [sortOrder](https://github.com/osiam/connector4java/wiki/Query#sortorder)
   - [results per page] (https://github.com/osiam/connector4java/wiki/Query#results-per-page)
@@ -67,7 +67,7 @@ Query.Filter filter = new Query.Filter(User.class, User_.userName.equalTo("Maris
 Query query = queryBuilder.setFilter(filter).build();
 ```
 
-#### (braches)
+#### (brackets)
 
 If you need to put some statements into some braces you can do this with a inner Filter
 
