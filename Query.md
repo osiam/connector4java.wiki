@@ -8,6 +8,7 @@ Chapters:
 - [Creating a Query Object](https://github.com/osiam/connector4java/wiki/Query#creating-a-query-object)
 - [Query.Builder](https://github.com/osiam/connector4java/wiki/Query#querybuilder)
   - [creating the filter (where) statement](https://github.com/osiam/connector4java/wiki/Query#creating-the-filter-where-statement)
+  - [creating a negated statement](https://github.com/osiam/connector4java/wiki/Query#creating-a-negated-statement)
   - [(brackets)](https://github.com/osiam/connector4java/wiki/Query#brackets)
   - [sortBy](https://github.com/osiam/connector4java/wiki/Query#sortby)
   - [sortOrder](https://github.com/osiam/connector4java/wiki/Query#sortorder)
