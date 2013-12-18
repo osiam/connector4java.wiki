@@ -67,6 +67,20 @@ Query.Filter filter = new Query.Filter(User.class, User_.userName.equalTo("Maris
 Query query = queryBuilder.setFilter(filter).build();
 ```
 
+#### creating a negated statement
+
+To build a query with the negated operator please use 'not' from the Query.Filter api.
+
+Not is the only operator which does not necessarily require a left filter part. This means that 'not' can only follow 'and' or 'or'. It is not allowed to use a simple filter like (User_.Groups.display.equalTo("student")), for the left side.
+
+```h
+Query.Builder queryBuilder = new Query.Builder(User.class);
+Query.Filter filter = new Query.Filter(User.class)
+            .not(User_.Groups.display.equalTo("student"))
+            .and(User_.Emails.value.startsWith("h"));
+Query query = queryBuilder.setFilter(filter).build();
+```
+
 #### (brackets)
 
 If you need to put some statements into some braces you can do this with a inner Filter
