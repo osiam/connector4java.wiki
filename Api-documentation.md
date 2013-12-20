@@ -31,11 +31,5 @@
 ### [Query](https://github.com/osiam/connector4java/wiki/query)
 - [Creating a Query Object](https://github.com/osiam/connector4java/wiki/Query#creating-a-query-object)
 - [Query.Builder](https://github.com/osiam/connector4java/wiki/Query#querybuilder)
-  - [creating the filter (where) statement](https://github.com/osiam/connector4java/wiki/Query#creating-the-filter-where-statement)
-  - [(braches)](https://github.com/osiam/connector4java/wiki/Query#braches)
-  - [sortBy](https://github.com/osiam/connector4java/wiki/Query#sortby)
-  - [sortOrder](https://github.com/osiam/connector4java/wiki/Query#sortorder)
-  - [results per page] (https://github.com/osiam/connector4java/wiki/Query#results-per-page)
-  - [start index] (https://github.com/osiam/connector4java/wiki/Query#start-index)
 
 ### [Exceptions](https://github.com/osiam/connector4java/wiki/exceptions)
