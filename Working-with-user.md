@@ -35,7 +35,7 @@ Some variables of a user are:
 String userName = user.getUserName();
 String userId = user.getId(); //UUID
 List<Address> adresses = user.getAddresses();
-List<MultiValuedAttribute> emails = user.getEmails();
+List<Email> emails = user.getEmails();
 String password = user.getPassword(); // will always be null
 //...
 ```
