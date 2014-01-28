@@ -89,10 +89,10 @@ Now you can create a UpdateUser and change his attributes:
 ```sh
 UpdateUser updateUser = new UpdateUser.Builder()
  	    		        .updateNickname("newNickName")
-        			.deleteEmail("existing@mail.com")
-                                .deleteAddresses() //deletes all existing addresses
-        			//...
-        			.build();
+ 	    		        .deleteEmail("existing@mail.com")
+ 	    		        .deleteAddresses() //deletes all existing addresses
+ 	    		        //...
+ 	    		        .build();
 ```
 
 After this you just have to call the UpdateUser method which will return the complete updated user:
