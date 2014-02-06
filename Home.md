@@ -9,6 +9,8 @@ This is the central place for the OSIAM connector4java documentation. For detail
 ## API documentation
 * [connector4java API documentation](https://github.com/osiam/connector4java/wiki/Api-documentation)
 
+## [Migration](https://github.com/osiam/connector4java/wiki/Migration)
+
 ## related Projects
 * [OSIAM](https://github.com/osiam/server)
 * [OSIAM SCIM User/Groups] (https://github.com/osiam/scim-schema)
