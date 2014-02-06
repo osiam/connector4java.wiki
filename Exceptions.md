@@ -1,5 +1,7 @@
 The OSIAM Connector4Java provides different own exceptions to provide a easy way to handle the different reasons of failure.
 
+Each Exception contains a individual code and a Exception message.
+
 The exceptions are:
 
 - [OsiamClientException](https://github.com/osiam/connector4java/wiki/Exceptions#osiamclientexception)
@@ -10,6 +12,10 @@ The exceptions are:
      - [ForbiddenException] (https://github.com/osiam/connector4java/wiki/Exceptions#forbiddenexception)
      - [NoResultException] (https://github.com/osiam/connector4java/wiki/Exceptions#noresultexception)
      - [UnauthorizedException] (https://github.com/osiam/connector4java/wiki/Exceptions#unauthorizedexception)
+
+
+
+- [Individual Errormessages and codes](https://github.com/osiam/connector4java/wiki/Exceptions#osiamclientexception)
 
 ## OsiamClientException
 
@@ -48,3 +54,37 @@ The NoResultException extends the OsiamRequestException and will be thrown if a 
 #### UnauthorizedException
 
 The UnauthorizedException extends OsiamRequestException and will be thrown if you are not authorized to do the requested task (HTTP status code 401).
+
+
+## Error messages and codes
+
+### OSIAM-C-1001
+
+Message: "OSIAM-C-1001: No endpoint to the OSIAM Authentification server has been set."
+
+Reason: No general endpoint to an Osiam server and no specific endpoint to the Authentification server has been set in the OsiamConnector.Builder.
+
+### OSIAM-C-1002
+
+Message: "OSIAM-C-1002: No endpoint to the OSIAM Resource server has been set."
+
+Reason: No general endpoint to an Osiam server and no specific endpoint to the Resource server has been set in the OsiamConnector.Builder.
+
+### OSIAM-C-1101
+
+Message: "OSIAM-C-1101: Unable to perform Request to retrieve or to refresh a access token."
+
+Reason: In case of a problem or the connection was aborted.
+
+### OSIAM-C-1102
+
+Message: "OSIAM-C-1102: Unable to retrieve a refresh token without an existing access token."
+
+Reason: You tried to retrieve a refresh token while giving non old access token.
+
+### OSIAM-C-1103
+
+Message: "OSIAM-C-1103: Unable to Build Request in this encoding."
+
+Reason: The system you are using doesn't support a UTF-8 encoding
+
