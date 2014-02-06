@@ -15,7 +15,7 @@ The exceptions are:
 
 
 
-- [Individual Errormessages and codes](https://github.com/osiam/connector4java/wiki/Exceptions#osiamclientexception)
+- [Individual Errormessages and codes](https://github.com/osiam/connector4java/wiki/Exceptions#wiki-error-messages-and-codes)
 
 ## OsiamClientException
 
