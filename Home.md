@@ -9,9 +9,6 @@ This is the central place for the OSIAM connector4java documentation. For detail
 ## API documentation
 * [connector4java API documentation](https://github.com/osiam/connector4java/wiki/Api-documentation)
 
-## Exception Messages and id'S
-* [Exception messages and id's](https://github.com/osiam/connector4java/wiki/Exception-messages)
-
 ## [Migration](https://github.com/osiam/connector4java/wiki/Migration)
 
 ## related Projects
