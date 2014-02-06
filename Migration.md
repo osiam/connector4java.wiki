@@ -1,0 +1,2 @@
+### **from 0.11 to 0.12**
+* The OsiamConnector replaceUser method now also has the uuid of the user that will be replaced, as first parameter like the updateUser method: replaceUser(user, accessToken) to replaceUser(uuid, user, accessToken)
