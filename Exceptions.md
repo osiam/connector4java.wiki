@@ -64,17 +64,23 @@ Message: "OSIAM-C-1001: No endpoint to the OSIAM Authentification server has bee
 
 Reason: No general endpoint to an Osiam server and no specific endpoint to the Authentification server has been set in the OsiamConnector.Builder.
 
+thrown Exception: org.osiam.client.exception.InvalidAttributeException
+
 ### OSIAM-C-1002
 
 Message: "OSIAM-C-1002: No endpoint to the OSIAM Resource server has been set."
 
 Reason: No general endpoint to an Osiam server and no specific endpoint to the Resource server has been set in the OsiamConnector.Builder.
 
-### OSIAM-C-1101
+thrown Exception: org.osiam.client.exception.InvalidAttributeException
+
+### OSIAM-C-c
 
 Message: "OSIAM-C-1101: Unable to perform Request to retrieve or to refresh a access token."
 
 Reason: In case of a problem or the connection was aborted.
+
+thrown Exception: org.osiam.client.exception.ConnectionInitializationException
 
 ### OSIAM-C-1102
 
@@ -82,9 +88,12 @@ Message: "OSIAM-C-1102: Unable to retrieve a refresh token without an existing a
 
 Reason: You tried to retrieve a refresh token while giving non old access token.
 
+thrown Exception: org.osiam.client.exception.ConnectionInitializationException
+
 ### OSIAM-C-1103
 
 Message: "OSIAM-C-1103: Unable to Build Request in this encoding."
 
 Reason: The system you are using doesn't support a UTF-8 encoding
 
+thrown Exception: org.osiam.client.exception.ConnectionInitializationException
