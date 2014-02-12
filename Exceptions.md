@@ -58,6 +58,12 @@ The UnauthorizedException extends OsiamRequestException and will be thrown if yo
 
 ## Error messages and codes
 
+The Osiam Exceptions will contain a Exception Id which will it make easy to recognize the individual exceptions. The id's will all start with "OSIAM-C-" followed by an individual number and ending with an ":".
+
+### OSIAM-C-G?.??:
+
+In case a error retrieved from the Osiam server or an other REST and SCIM conform server could not be deserialized a exception with an generic exception id will be thrown. This message will contain the status code of the http request and if possible the complete error body. 
+
 ### OSIAM-C-1001
 
 Message: "OSIAM-C-1001: No endpoint to the OSIAM Authentification server has been set."
