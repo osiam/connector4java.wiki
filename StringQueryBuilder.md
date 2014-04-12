@@ -81,4 +81,4 @@ String date = QueryHelper.getScimConformFormatedDateTime(new DateTime());
 
 ### extension search
 
-For an extension can be searched like any other field. Just search for <urn>.<fieldName>
+For an extension can be searched like any other field. Just search for `<urn>.<fieldName>`
