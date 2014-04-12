@@ -202,7 +202,7 @@ Some of the supported fields for searching a group:
 * meta.resourceType
 * emails.value
 
-For a detailed list of all supported fields please have a look at the scim schema of a [User](https://github.com/osiam/scim-schema/wiki/User) and [Groups](https://github.com/osiam/scim-schema/wiki/Groups).
+For a detailed list of all supported fields please have a look at the scim schema of a [User](https://github.com/osiam/scim-schema/wiki/User).
 
 **Example**
 
