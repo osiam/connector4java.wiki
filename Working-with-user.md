@@ -214,6 +214,7 @@ or
 emails.value eq "example@example.de"
 ```
 
+If you want to search for Users or Groups by String we recommend to use the [StringQueryBuilder](https://github.com/osiam/connector4java/wiki/StringQueryBuilder). Here you can also see some more examples.
 
 ### Search for User by Query
 
