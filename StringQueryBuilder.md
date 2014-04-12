@@ -63,7 +63,7 @@ emails.primary eq "true"
 extension.age ge "18"
 ```
 
-- negation
+### negation
 
 To negate an expression you can use the NOT operator
 
@@ -78,3 +78,7 @@ An easy way to transform an DateTime into an scim conform string is the followin
 ```
 String date = QueryHelper.getScimConformFormatedDateTime(new DateTime());
 ```
+
+### extension search
+
+For an extension can be searched like any other field. Just search for <urn>.<fieldName>
