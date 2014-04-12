@@ -142,7 +142,7 @@ In both cases you will get in return a SCIMSearchResult described in the section
 To run a search for a group the following method can be used:
 
 ```h
-SCIMSearchResult<Group> result = oConnector.searchGroups(whereString, accessToken);
+SCIMSearchResult<Group> result = oConnector.searchGroups(queryString, accessToken);
 ```
 
 You can run a search for groups by providing a string with all where- and group-criteria.
@@ -170,7 +170,9 @@ Some of the supported fields for searching a group:
 * meta.version
 * meta.resourceType
 
-(For a detailed list of all supported fields please have a look at the scim schema for groups.)
+For a detailed list of all supported fields please have a look at the scim schema of [Groups](https://github.com/osiam/scim-schema/wiki/Groups).
+
+If you want to search for Users or Groups by String we recommend to use the [StringQueryBuilder](https://github.com/osiam/connector4java/wiki/StringQueryBuilder). Here you can also see some more examples.
 
 ## Search for Groups by Query
 
