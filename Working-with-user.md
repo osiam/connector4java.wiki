@@ -202,12 +202,16 @@ Some of the supported fields for searching a group:
 * meta.resourceType
 * emails.value
 
-For a detailed list of all supported fields please have a look at the scim schema of a user.
+For a detailed list of all supported fields please have a look at the scim schema of a [User](https://github.com/osiam/scim-schema/wiki/User) and [Groups](https://github.com/osiam/scim-schema/wiki/Groups).
 
-You can also call for example:
+**Example**
 
-```h
-User_.Meta.created.toString();
+If you want to search for an email you can do this by calling
+
+```
+emails eq "example@example.de"
+or
+emails.value eq "example@example.de"
 ```
 
 
