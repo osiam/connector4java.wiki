@@ -173,7 +173,7 @@ To run a search for a user the following method can be used:
 > AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
 
 ```h
-SCIMSearchResult<User> result = oConnector.searchUsers(whereString, accessToken);
+SCIMSearchResult<User> result = oConnector.searchUsers(queryString, accessToken);
 ```
 
 You can run a search for users by creating a string with all where- and group-criteria.
