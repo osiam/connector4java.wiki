@@ -35,3 +35,41 @@ This String now can be put into the search method of the connector:
 osiamConnector.searchUsers(myQuery, <accessToken>);
 ```
 
+##filter
+
+The filter will be the main part of an query. It can be written in an equal way like an sql query, except for some point:
+
+- The filter options are not equal with an sql query:
+
+The following filter options are supported:
+* eq = equals
+* co = contains
+* sw = starts with
+* pr = present
+* gt = greater than
+* ge = greater equals
+* lt = less than
+* le = less equals
+
+Not all filter options are supported with all fields. For example emails.type can't be combined with le since it makes no sense.
+
+- all filter parameters have to be surrounded by ". Also boolean parameters or numbers
+
+Some examples are:
+
+```
+userName eq "marissa"
+emails.primary eq "true"
+extension.age ge "18"
+```
+
+- negation
+
+To negate an expression you can use the NOT operator
+
+example:
+
+```
+meta.created gt "2011-10-10 00:00:00" and NOT (userName eq "Marissa" or userName eq "Miller")
+```
+ 
