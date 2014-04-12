@@ -215,6 +215,8 @@ User_.Meta.created.toString();
 
 The Query class is an easy way to build a query:
 
+**NOTE:** The Query class will be refactored in the near future. We have seen that in some circumstances it is hard to use and to understand. At the moment we recommend to use the String query functionality
+
 ```h
 Query query = new Query.Builder(User.class).filter(new Query.Filter(User.class, User_.userName.equalTo("Marissa")))
                 .sortOrder(SortOrder.ASCENDING).build();
