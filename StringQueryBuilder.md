@@ -70,6 +70,11 @@ To negate an expression you can use the NOT operator
 example:
 
 ```
-meta.created gt "2011-10-10 00:00:00" and NOT (userName eq "Marissa" or userName eq "Miller")
+meta.created gt "2010-01-22T00:00:00.000" and NOT (userName eq "Marissa" or userName eq "Miller")
 ```
  
+An easy way to transform an DateTime into an scim conform string is the following method:
+
+```
+String date = QueryHelper.getScimConformFormatedDateTime(new DateTime());
+```
