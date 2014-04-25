@@ -6,7 +6,7 @@ Detailed information about can be found at the [scim-schema wiki](https://github
 Chapters:
 - [Group Object](https://github.com/osiam/connector4java/wiki/Working-with-groups#group)
 - [Creating a Group](https://github.com/osiam/connector4java/wiki/Working-with-groups#create-a-group)
-- [Deleting a Group](https://github.com/osiam/connector4java/wiki/Working-with-groups#deleting-a-group)
+- [Deleting a Group](https://github.com/osiam/connector4java/wiki/Working-with-groups#delete-a-group)
 - [Update a Group](https://github.com/osiam/connector4java/wiki/Working-with-groups#update-a-group)
 - [Retrieve a single Group](https://github.com/osiam/connector4java/wiki/Working-with-groups#retrieve-a-single-group)
 - [Retrieve all Groups](https://github.com/osiam/connector4java/wiki/Working-with-groups#retrieve-all-groups)
