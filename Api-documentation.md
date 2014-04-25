@@ -14,8 +14,8 @@
 - [Delete a User](https://github.com/osiam/connector4java/wiki/Working-with-user#delete-a-user)
 - [Update a User](https://github.com/osiam/connector4java/wiki/Working-with-user#update-a-user)
 - [Retrieve a single User](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-a-single-user)
-- [Retrieve the currently logged in User by his access token](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-the-currently-logged-in-user-by-his-access-token)
-- [Retrieve all User](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-all-user)
+- [Retrieve the currently logged in User by his access token](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-the-current-logged-in-user-by-his-access-token)
+- [Retrieve all User](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-all-users)
 - [Search for Users](https://github.com/osiam/connector4java/wiki/Working-with-user#search-for-user)
 
 ### [Group](https://github.com/osiam/connector4java/wiki/Working-with-groups)
