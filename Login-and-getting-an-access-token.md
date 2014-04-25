@@ -58,6 +58,12 @@ AccessToken accessToken = oConnector.retrieveAccessToken(<HTTP_RESPONSE>);
 
 A complete simple Example written with Vertx can be found [here](https://github.com/osiam/connector4java/wiki/vertx-example)
 
+If you got the token of AccessToken as simple String you also can create an AccessToken the following way
+
+```
+AccessToken accessToken = AccessToken.of(<token>);
+```
+
 ### [Resource Owner Password Credentials Grant](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object#resource-owner-password-credentials-grant) 
 and
 ### [Client Credentials Grant](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object#client-credentials-grant)
