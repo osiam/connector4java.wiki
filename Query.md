@@ -1,3 +1,5 @@
+!!! We plan to update and rebuild the Query Object to make it more understandable and usable for all needs. At them moment we suggest to use a query based on a String. The class [StringQueryBuilder](https://github.com/osiam/connector4java/wiki/StringQueryBuilder) can help you by creating the query string.
+
 If you want to search for Users or Groups you can do this by a string or by a Query Object.
 
 The Query.Builder will help you to build the needed query to get any search result you need.
