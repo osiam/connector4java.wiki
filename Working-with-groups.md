@@ -81,12 +81,7 @@ If you want to update a group you need to know its ID (UUID). Get the ID with:
 Now you can create a UpdateGroup and change the attributes:
 
 ```sh
-UpdateGroup updateGroup = new UpdateGroup.Builder("newDisplayName")
-                                .deleteMembers() //deletes all existing members
-                                .addMember(<userUUID>)
-                                .addMember(<groupUUID>)
-        			//...
-        			.build();
+UpdateGroup updateGroup = [creating an UpdateGroup](https://github.com/osiam/scim-schema/wiki/UpdateGroups);
 ```
 
 After this you just have to call the UpdateGroup method which will return the complete updated group:
