@@ -80,9 +80,8 @@ If you want to update a group you need to know its ID (UUID). Get the ID with:
 
 Now you can create a UpdateGroup and change the attributes:
 
-```sh
-UpdateGroup updateGroup = [creating an UpdateGroup](https://github.com/osiam/scim-schema/wiki/UpdateGroups);
-```
+> UpdateGroup updateGroup = [creating an UpdateGroup](https://github.com/osiam/scim-schema/wiki/UpdateGroups);
+
 
 After this you just have to call the UpdateGroup method which will return the complete updated group:
 
