@@ -86,14 +86,7 @@ If you want to update a user you need to know his ID (UUID). Get the ID with:
 
 Now you can create a UpdateUser and change his attributes:
 
-```sh
-UpdateUser updateUser = new UpdateUser.Builder()
- 	    		        .updateNickname("newNickName")
- 	    		        .deleteEmail("existing@mail.com")
- 	    		        .deleteAddresses() //deletes all existing addresses
- 	    		        //...
- 	    		        .build();
-```
+> UpdateUser updateUser = [Creating an UpdateUser](https://github.com/osiam/scim-schema/wiki/UpdateUser)
 
 After this you just have to call the UpdateUser method which will return the complete updated user:
 
