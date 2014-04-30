@@ -1,6 +1,8 @@
-## from 0.13/0.14 to 0.15
+## from 0.14 to 0.15
 * The method setAuthServiceEndpoint in the OsiamConnector.Build renamed to setAuthServerEndpoint
 * The method setResourceEndpoint in the OsiamConnector.Build renamed to setResourceServerEndpoint
+
+## from 0.13 to 0.14
 
 ## from 0.12 to 0.13
 * UpdateUser and UpdateGroup moved to scim schema project
