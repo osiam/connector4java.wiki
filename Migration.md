@@ -3,6 +3,7 @@
 * The method setResourceEndpoint in the OsiamConnector.Build renamed to setResourceServerEndpoint
 
 ## from 0.13 to 0.14
+* No migration needed
 
 ## from 0.12 to 0.13
 * UpdateUser and UpdateGroup moved to scim schema project
