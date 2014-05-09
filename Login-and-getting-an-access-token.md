@@ -124,7 +124,7 @@ accessToken.isExpired(); // true if the accessToken is expired
 accessToken.getRefreshToken(); // gets a token that you will need if you want to refresh the token
 accessToken.isRefreshTokenExpired(); // true if the refresh token in the AccessToken is expired and the user needs to login again
 accessToken.getScopes(); //A Set of all scope of the token 
-accessToken.isClientOnly(); // true if the AccessToke was created in a 'Client Credential flow' and no User belongs to it
+accessToken.isClientOnly(); // true if the AccessToke was created in a "Client Credential flow" and no User belongs to it
 accessToken.getUserId(); // returns the id of the user the AccessToken belongs to
 accessToken.getUserName(); // returns the userName of the user the AccessToken belongs to 
 ```
