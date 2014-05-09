@@ -9,6 +9,25 @@ Table of contents
    - [Client Credentials Grant](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#client-credentials-grant)
 - [Access token overview](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#access-token-overview)
 
+## Scopes
+
+You access token will have some scopes to grant access to the different procedures.
+
+The actual scopes in OSIAM are
+
+**GET** get Users/Groups, search Users/Groups, get actual User
+
+**POST** create a User or a Group
+
+**PUT** not used at the moment
+
+**PATCH** update a User or a Group
+
+**DELETE** delete a User or a Group
+
+with **Scope.All** you can set all Scopes at once. If your OSIAM has a configuration that is other than these you can also provide the needed scopes by String like "GET POST PUT".
+
+
 ##Retrieving an access token
 
 In a trusted environment getting an access token from the OAuth 2.0 server implies a successful login of the user. 
