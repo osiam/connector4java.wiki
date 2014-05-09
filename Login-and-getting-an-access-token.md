@@ -91,13 +91,13 @@ To retrieve an access token Object, you have to create an OsiamConnector Object 
 
 Now it is possible to retrieve a valid access token.
 
-In case you want an AccessToken for an 'Client Credentials Grant' you just can call the method by providing the needed scopes.
+In case you want an AccessToken for an '**Client Credentials Grant**' you just can call the method by providing the needed scopes.
 
 ```sh
 AccessToken accessToken = oConnector.retrieveAccessToken(Scope.GET, Scope.PUT, ...);
 ```
 
-In case you want an AccessToken for an 'Resource Owner Password Credentials Grant' you also have to provide the userName and the userPassword
+In case you want an AccessToken for an '**Resource Owner Password Credentials Grant**' you also have to provide the userName and the userPassword
 
 ```sh
 AccessToken accessToken = oConnector.retrieveAccessToken(<userName>, <userPassword>, Scope.GET, Scope.PUT, ...);
@@ -105,12 +105,14 @@ AccessToken accessToken = oConnector.retrieveAccessToken(<userName>, <userPasswo
 
 ##Access token overview
 
-On the access token object you can use the following methods:
+Some of the main methods in an Access Token are:
 
 ```sh
-accessToken.getToken(); //The string value of the token like 9eef2660-c87e-434f-a5b5-3e3b587b2793
-accessToken.getScope(); //The Scope(s) of the token 
-accessToken.getExpiresIn(); //The TTL for the access token
-accessToken.getType(); //The type of the AccessToken
-accessToken.isExpired(); //Returns true if the access token is already expired
+accessToken.isExpired(); // true if the accessToken is expired
+accessToken.getRefreshToken(); // gets a token that you will need if you wan't to refresh the token
+accessToken.isRefreshTokenExpired(); // true if the refresh token in the AccessToken is expired and the user needs to login again
+accessToken.getScopes(); //A Set of all scope of the token 
+accessToken.isClientOnly(); // true if the AccessToke was created in a 'Client Credential flow' and no User belongs to it
+accessToken.getUserId(); // returns the id of the user the AccessToken belongs to
+accessToken.getUserName(); // returns the userName of the user the AccessToken belongs to 
 ```
