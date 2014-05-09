@@ -27,7 +27,7 @@ The actual scopes in OSIAM are
 
 with **Scope.All** you can set all Scopes at once. If your OSIAM has a configuration that is other than these you can also provide the needed scopes by String like "GET POST PUT".
 
-With new Scope("your scope"); you can also create and add your own scopes that you need an your application
+With **new Scope("your scope");** you can also create and add your own scopes that you need an your application
 
 
 ##Retrieving an access token
@@ -51,7 +51,7 @@ To do so follow these steps:
 
 * Redirect the user to the Auth Server. You can get the redirect URI with the following command:
 ```sh
-URI redirectURI = oConnector.getRedirectLoginUri();
+URI redirectURI = oConnector.getRedirectLoginUri(Scope.GET, Scope.PUT);
 ```
 
 * After the user is successfully authenticated the auth server redirects the user back to your application's redirect URI.
@@ -71,18 +71,12 @@ URI redirectURI = oConnector.getRedirectLoginUri();
 AccessToken accessToken = oConnector.retrieveAccessToken(<AUTHENTIFICATION_CODE>);	
 ```
 
-It is also possible to retrieve the access token with the HttpResponse. In case the authentication was not successful this method will throw an ForbiddenException.
-
-```sh
-AccessToken accessToken = oConnector.retrieveAccessToken(<HTTP_RESPONSE>);	
-```
-
 A complete simple Example written with Vertx can be found [here](https://github.com/osiam/connector4java/wiki/vertx-example)
 
 If you got the token of AccessToken as simple String you also can create an AccessToken the following way
 
 ```
-AccessToken accessToken = AccessToken.of(<token>);
+AccessToken accessToken = new AccessToken.Builder(<token>).build();
 ```
 
 ### [Resource Owner Password Credentials Grant](https://github.com/osiam/server/wiki/api_documentation#resource-owner-password-credentials-grant) 
