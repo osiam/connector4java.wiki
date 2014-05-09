@@ -91,8 +91,16 @@ To retrieve an access token Object, you have to create an OsiamConnector Object 
 
 Now it is possible to retrieve a valid access token.
 
+In case you want an AccessToken for an 'Client Credentials Grant' you just can call the method by providing the needed scopes.
+
 ```sh
-AccessToken accessToken = oConnector.retrieveAccessToken();
+AccessToken accessToken = oConnector.retrieveAccessToken(Scope.GET, Scope.PUT, ...);
+```
+
+In case you want an AccessToken for an 'Resource Owner Password Credentials Grant' you also have to provide the userName and the userPassword
+
+```sh
+AccessToken accessToken = oConnector.retrieveAccessToken(<userName>, <userPassword>, Scope.GET, Scope.PUT, ...);
 ```
 
 ##Access token overview
