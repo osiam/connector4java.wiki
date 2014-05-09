@@ -103,6 +103,18 @@ In case you want an AccessToken for an '**Resource Owner Password Credentials Gr
 AccessToken accessToken = oConnector.retrieveAccessToken(<userName>, <userPassword>, Scope.GET, Scope.PUT, ...);
 ```
 
+## Refresh of an AccessToken
+
+Depending of the client configuration it is possible to refresh an AccessToken after it is expired.
+You need an can refresh an AccessToken if the following is true:
+
+> if(accessToken.isExpired() == true && accessToken.isRefreshTokenExpired() == false) 
+
+in this case you can refresh the AccessToken with the OsiamConnector
+
+> OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object#resource-owner-password-credentials-grant)
+
+> 
 ##Access token overview
 
 Some of the main methods in an Access Token are:
