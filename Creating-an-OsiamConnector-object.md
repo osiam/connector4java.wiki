@@ -13,7 +13,7 @@ in case you auth and your resource server are located at the same location and f
 
 ```sh
 OsiamConnector osiamConnector = new OsiamConnector.Builder()
-       .setEndpoint(<SERVER_ENDPOINT>
+       .setEndpoint(<SERVER_ENDPOINT_ADRESS>
        .setClientId(<CLIENT_ID>)
        .setClientSecret(<CLIENT_SECRET>)
        .build();
