@@ -27,12 +27,14 @@ The actual scopes in OSIAM are
 
 with **Scope.All** you can set all Scopes at once. If your OSIAM has a configuration that is other than these you can also provide the needed scopes by String like "GET POST PUT".
 
+With new Scope("your scope"); you can also create and add your own scopes that you need an your application
+
 
 ##Retrieving an access token
 
 In a trusted environment getting an access token from the OAuth 2.0 server implies a successful login of the user. 
 
-### [Authorization Code Grant](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object#grant-authorization-code)
+### [Authorization Code Grant](https://github.com/osiam/server/wiki/api_documentation#authorization-code-grant)
 
 The authorization code grant should always be used as default grant, as other grants are less secure and should only be used if you know what you are doing.
 
@@ -83,9 +85,9 @@ If you got the token of AccessToken as simple String you also can create an Acce
 AccessToken accessToken = AccessToken.of(<token>);
 ```
 
-### [Resource Owner Password Credentials Grant](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object#resource-owner-password-credentials-grant) 
+### [Resource Owner Password Credentials Grant](https://github.com/osiam/server/wiki/api_documentation#resource-owner-password-credentials-grant) 
 and
-### [Client Credentials Grant](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object#client-credentials-grant)
+### [Client Credentials Grant](https://github.com/osiam/server/wiki/api_documentation#client-credentials-grant)
 
 The OSIAM Connector4java allows you to retrieve an **org.osiam.client.oauth.accessToken**. The access token is required to access protected resources like an user's e-mail address.
  
