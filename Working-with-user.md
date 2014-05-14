@@ -154,77 +154,10 @@ for (User actUser : searchResult.Resources()) {
 ```
 
 ## Search for User
-If you want to search for an existing user you can do this either with the provided builder or by providing a URL encoded search "where" string.
-In both cases you will get a SCIMSearchResult described in the section [Retrieve all Users](https://github.com/osiam/connector4java/wiki/_preview#retrieve-all-user).
 
-### Search for User by search string
+The [Query](https://github.com/osiam/connector4java/wiki/Query) class helps you to create an Query based on the needed filter and other attributes.
 
-To run a search for a user the following method can be used: 
-
-> OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
-
-> AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
-
-```h
-SCIMSearchResult<User> result = oConnector.searchUsers(queryString, accessToken);
-```
-
-You can run a search for users by creating a string with all where- and group-criteria.
-
-**Note:** The query string should be URL encoded!
-
-(For a detailed example please have a look at [Retrieve all Users](https://github.com/osiam/connector4java/wiki/_preview#retrieve-all-user) and replace the first line under //example code with this example.)
-
-The following filter options are supported:
-* eq = equals
-* co = contains
-* sw = starts with
-* pr = present
-* gt = greater than
-* ge = greater equals
-* lt = less than
-* le = less equals
-
-Some of the supported fields for searching a group:
-* id
-* userName
-* meta.created
-* meta.lastModified
-* meta.location
-* meta.version
-* meta.resourceType
-* emails.value
-
-For a detailed list of all supported fields please have a look at the scim schema of a [User](https://github.com/osiam/scim-schema/wiki/User).
-
-**Example**
-
-If you want to search for an email you can do this by calling
-
-```
-emails eq "example@example.de"
-or
-emails.value eq "example@example.de"
-```
-
-If you want to search for Users or Groups by String we recommend to use the [StringQueryBuilder](https://github.com/osiam/connector4java/wiki/StringQueryBuilder). Here you can also see some more examples.
-
-### Search for User by Query
-
-The Query class is an easy way to build a query:
-
-**NOTE:** The Query class will be refactored in the near future. We have seen that in some circumstances it is hard to use and to understand. At the moment we recommend to use the String query functionality
-
-```h
-Query query = new Query.Builder(User.class).filter(new Query.Filter(User.class, User_.userName.equalTo("Marissa")))
-                .sortOrder(SortOrder.ASCENDING).build();
-```
-
-With the following string you can open and control the statement you have built:
-
-```h
-String whereStatement = query.toString();
-```
+> Query query = [Create an Query](https://github.com/osiam/connector4java/wiki/Query)
 
 A complete example how you can run a search for a user is described below:
 
@@ -232,25 +165,8 @@ A complete example how you can run a search for a user is described below:
 
 > AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
 
+> Query query = [Create an Query](https://github.com/osiam/connector4java/wiki/Query)
+
 ```h
-Query.Filter filter = new Query.Filter(User.class, User_.Meta.created.lessThan(new Date()))
-        .and(new Query.Filter(User.class, User_.userName.equalTo("Marissa")));
-Query query = new Query.Builder(User.class).filter(filter)
-                 .sortOrder(SortOrder.ASCENDING).build();
 SCIMSearchResult<User> result = oConnector.searchUsers(query, accessToken);
 ```
-
-#### Braces
-Braces are needed to create more complex queries by using a separate query for the inner one:
-
-```h
-Query.Filter innerFilter = new Query.Filter(User.class, User_.userName.equalTo("Marissa"))
-.or(User_.userName.equalTo("Miller"));
-
-Query.Filter mainQuery = new Query.Filter(User.class, User_.Meta.created.greaterThan(new Date()))
-.and(innerFilter);
-```
-
-The result of this example will be:
-
-**filter=meta.created gt "2011-10-10 00:00:00" and (userName eq "Marissa" or userName eq "Miller")**
