@@ -12,9 +12,6 @@ Chapters:
 - [Retrieve the currently logged in User by his access token](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-the-current-logged-in-user-by-his-access-token)
 - [Retrieve all User](https://github.com/osiam/connector4java/wiki/Working-with-user#retrieve-all-users)
 - [Search for Users](https://github.com/osiam/connector4java/wiki/Working-with-user#search-for-user)
- - [search string](https://github.com/osiam/connector4java/wiki/Working-with-user#search-for-user-by-search-string)
- - [by Query](https://github.com/osiam/connector4java/wiki/Working-with-user#search-for-user-by-query)
-      - [braces](https://github.com/osiam/connector4java/wiki/Working-with-user#braces)
 
 ## User
 
