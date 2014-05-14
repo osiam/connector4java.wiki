@@ -1,3 +1,8 @@
+## from 0.15 to 1.0
+* Instead of setting the authentication information in the OsiamConnector.Builder, you have to set them
+in the retrieveAccessToken method. Beware of using the retrieveAccessToken without params. In this case, you get a client access token without any scopes.
+* The StringQueryBuilder changed to QueryBuilder, please check the javadoc or wiki for more information how to use it.
+
 ## from 0.14 to 0.15
 * The method setAuthServiceEndpoint in the OsiamConnector.Build renamed to setAuthServerEndpoint
 * The method setResourceEndpoint in the OsiamConnector.Build renamed to setResourceServerEndpoint
