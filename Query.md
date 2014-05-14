@@ -1,8 +1,6 @@
-**!!!** We plan to update and rebuild the Query Object to make it more understandable and usable for all needs. At them moment we suggest to use a query based on a String. The class [StringQueryBuilder](https://github.com/osiam/connector4java/wiki/StringQueryBuilder) can help you by creating the query string.
+If you want to search for Users or Groups you need to create an Query object
 
-If you want to search for Users or Groups you can do this by a string or by a Query Object.
-
-The Query.Builder will help you to build the needed query to get any search result you need.
+The QueryBuilder will help you to build the needed query to get any search result you need.
 The Query object also gives you the possibility to move to the next or the prevision page.
 
 
@@ -21,14 +19,9 @@ Chapters:
 A Query Object can be created by
 
 ```h
-Query query = new Query.Builder(User.class).....build();
-```
-or
-```h
-Query query = new Query.Builder(Group.class).....build();
+Query query = new QueryBuilder().....build();
 ```
 
-With query.toString() is it possible to get a complete query with all given Parameters to write it, for example, in log statements.
 
 If you have more Users or Groups than one page will hold (standard 100) you can get with
 
@@ -44,19 +37,12 @@ In the same way you can get the previous page with
 Query newQuery = query.previousPage();
 ```
 
-If you try to get the page with the "number" -1 you will get an IllegalStateException.
+If you are already at the "first" page you will get the same Query object.
 
-## Query.Builder
+## QueryBuilder
 
-The Query.Builder gives you a easy possibility to build any easy or complex Querys you need.
+The QueryBuilder gives you a easy possibility to build any easy or complex Querys you need.
 
-(All Examples will be done with a User Query. A Group query is equivalent)
-
-To get a Query.Builder please call 
-
-```h
-Query.Builder queryBuilder = new Query.Builder(User.class);
-```
 
 #### creating the filter (where) statement
 
@@ -101,33 +87,21 @@ The result will be
 
 **meta.created ge "2013-05-23T13:12:45.672" and (userName eq "marissa" and userName eq "bjensen")**
 
-#### sortBy
+#### sorting
 
 OSIAM gives you the opportunity to sort your result by one field. To sort by one field call
 
 ```h
-Query.Builder queryBuilder = new Query.Builder(User.class);
-queryBuilder.setSortBy(User_.userName);
-```
-
-#### sortOrder
-You can tell OSIAM to sort your result ascending or descending
-by calling
-
-```h
-queryBuilder.setSortOrder(SortOrder.ASCENDING);
-```
-or
-
-```h
-ueryBuilder.setSortOrder(SortOrder.DESCENDING);
+queryBuilder.ascending(<sort Field>);
+// or
+queryBuilder.descending(<sort Field>);
 ```
 
 #### results per page
 
 with
 ```h
-queryBuilder.setCountPerPage(20);
+queryBuilder.count(20);
 ```
 
 you can define how many Users/Groups you want to get for the actual request.
@@ -136,9 +110,8 @@ you can define how many Users/Groups you want to get for the actual request.
 with
  
 ```h
-queryBuilder.setStartIndex(10);
+queryBuilder.startIndex(10);
 ```
 
 you can define the 1-based index of the first search result.
 
-**NOTE:** At the time of writing the osiam server uses a 0-based index for paging and so does the connector for java.
