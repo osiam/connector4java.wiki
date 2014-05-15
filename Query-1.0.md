@@ -63,6 +63,20 @@ String complexFilter = "active eq \"true\" and(nickname eq \"hello\" or nickname
                 + "and meta.created gt \"" + QueryBuilder.getScimConformFormatedDateTime(dateTime) + "\"";
 ```
 
+The following filter options are supported:
+* eq = equals
+* co = contains
+* sw = starts with
+* pr = present
+* gt = greater than
+* ge = greater equals
+* lt = less than
+* le = less equals
+
+Not all filter options are supported with all fields. For example emails.type can't be combined with le since it makes no sense.
+
+- all filter parameters have to be surrounded by ". Also boolean parameters or numbers
+
 #### sorting
 
 OSIAM gives you the opportunity to sort your result by one field. To sort by one field call
@@ -90,4 +104,5 @@ queryBuilder.startIndex(10);
 ```
 
 you can define the 1-based index of the first search result.
+
 
