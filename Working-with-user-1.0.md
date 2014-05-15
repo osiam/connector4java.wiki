@@ -1,0 +1,167 @@
+To perform any actions with users you always need an access token. For retrieving an access token please see [Login and getting an access token](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token).
+
+The user class that will be used by OSIAM and the Java Connector is org.osiam.resources.scim. **User**.
+Detailed information about this class can be found at the [scim-schema wiki](https://github.com/osiam/scim-schema/wiki).
+
+Chapters:
+- [User Object](https://github.com/osiam/connector4java/wiki/Working-with-user-1.0#user)
+- [Create a User](https://github.com/osiam/connector4java/wiki/Working-with-user-1.0#create-a-user)
+- [Delete a User](https://github.com/osiam/connector4java/wiki/Working-with-user-1.0#delete-a-user)
+- [Update a User](https://github.com/osiam/connector4java/wiki/Working-with-user-1.0#update-a-user)
+- [Retrieve a single User](https://github.com/osiam/connector4java/wiki/Working-with-user-1.0#retrieve-a-single-user)
+- [Retrieve the currently logged in User by his access token](https://github.com/osiam/connector4java/wiki/Working-with-user-1.0#retrieve-the-current-logged-in-user-by-his-access-token)
+- [Retrieve all User](https://github.com/osiam/connector4java/wiki/Working-with-user-1.0#retrieve-all-users)
+- [Search for Users](https://github.com/osiam/connector4java/wiki/Working-with-user-1.0#search-for-user)
+
+## User
+
+The OSIAM Connector4Java is working with org.osiam.resources.scim. **User** Objects.
+
+A new user can be created with his builder.
+
+```h
+User user = new User.Builder("<userName>")
+                       .setPassword("<password>")
+                       //...
+                       .build();
+```
+
+Some variables of a user are:
+
+```h
+String userName = user.getUserName();
+String userId = user.getId(); //UUID
+List<Address> adresses = user.getAddresses();
+List<Email> emails = user.getEmails();
+String password = user.getPassword(); // will always be null
+//...
+```
+
+## Create a User
+
+After you have created a new user you can save him with: 
+
+> OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
+
+> AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token-1.0#retrieving-an-accesstoken)
+
+> User newUser = [create a new User](https://github.com/osiam/connector4java/wiki/Working-with-user-1.0#user)
+
+```h
+newUser = oConector.createUser(newUser, accessToken);
+```
+
+Now the returned user object contains the ID and meta data of the newly created user.
+
+## Delete a User
+
+To delete a user call:
+
+> OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
+
+> AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token-1.0#retrieving-an-accesstoken)
+
+```h
+oConector.deleteUser(<USER_UUID>, accessToken);
+```
+
+## Update a User
+
+The OSIAM Connector4Java provides an easy and quick way to change user data, whether you just want to update a single value or almost all of them.
+It is easy to change data, even if you want to change the address of all your employees because your company moved.
+
+The following examples show how you can use the update method:
+
+> OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
+
+> AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token-1.0#retrieving-an-accesstoken)
+
+If you want to update a user you need to know his ID (UUID). Get the ID with:
+
+
+> User existingUser = [get existing User](https://github.com/osiam/connector4java/wiki/Working-with-user-1.0#retrieve-a-single-user)
+
+Now you can create a UpdateUser and change his attributes:
+
+> UpdateUser updateUser = [Creating an UpdateUser](https://github.com/osiam/scim-schema/wiki/UpdateUser)
+
+After this you just have to call the UpdateUser method which will return the complete updated user:
+
+```sh
+User updatedUser = oConnector.updateUser(existingUser.getId(), updateUser, accessToken);
+```
+
+If you want to change the same attributes for several users you can call the method several times with different user ID's and the same UpdateUser Object.
+
+
+```sh
+User updatedUser01 = oConnector.updateUser(userId01, updateUser, accessToken);
+User updatedUser02 = oConnector.updateUser(userId02, updateUser, accessToken);
+User updatedUser03 = oConnector.updateUser(userId03, updateUser, accessToken);
+```
+
+## Retrieve a single User
+   
+To retrieve a single user you need his UUID (for example: 94bbe688-4b1e-4e4e-80e7-e5ba5c4d6db4):
+
+> OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
+
+> AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token-1.0#retrieving-an-accesstoken)
+
+```sh
+User user = oConnector.getUser(<USER_UUID>, accessToken);
+```
+(please consider the possible runtimeException which are explained in the Javadoc)
+
+## Retrieve the current logged in user by his access token
+
+If you are looged in with the client scope and you try to retrieve the current logged user you will retrieve a ClonflictException.
+
+> OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
+
+> AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token-1.0#retrieving-an-accesstoken)
+
+```sh
+// retrieves the basic data of the actual User
+BasicUser basicUser = oConnector.getCurrentUserBasic(accessToken);
+// retrieves the complete currently logged in User.
+User user = oConnector.getCurrentUser(accessToken);
+```
+
+If you only need the basic User data like the userName or the Name, we would recommend to use the getCurrentUserBasic method since this one is more performant.
+
+
+(please consider the possible runtimeException which are explained in the Javadoc)
+
+## Retrieve all Users
+
+If you want to retrieve all users you can call the following method:
+
+> OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
+
+> AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token-1.0#retrieving-an-accesstoken)
+
+```h
+SCIMSearchResult<User> searchResult = oConnector.getAllUsers(accessToken);
+int numberOfUsers = searchResult.getTotalResults();
+for (User actUser : searchResult.Resources()) {
+	//...
+}
+//...
+```
+
+## Search for User
+
+The [Query](https://github.com/osiam/connector4java/wiki/Query) class helps you to create an Query based on the needed filter and other attributes.
+
+A complete example how you can run a search for a user is described below:
+
+> OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
+
+> AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token-1.0#retrieving-an-accesstoken)
+
+> Query query = [Create an Query](https://github.com/osiam/connector4java/wiki/Query)
+
+```h
+SCIMSearchResult<User> result = oConnector.searchUsers(query, accessToken);
+```
