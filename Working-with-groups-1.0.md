@@ -129,7 +129,7 @@ for (Group actGroup : searchResult.Resources()) {
 ```
 ## Search for groups
 
-The [Query](https://github.com/osiam/connector4java/wiki/Query) class helps you to create an Query based on the needed filter and other attributes. (The examples in the page are for users. Please adapt them for groups)
+The [Query](https://github.com/osiam/connector4java/wiki/Query-1.0) class helps you to create an Query based on the needed filter and other attributes. (The examples in the page are for users. Please adapt them for groups)
 
 A complete example how you can run a search for a user is described below:
 
