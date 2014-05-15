@@ -13,6 +13,8 @@ The actual version can be found at [maven central](http://search.maven.org/#sear
 
 ## [Migration](https://github.com/osiam/connector4java/wiki/Migration)
 
+## [Long Time Service Versions](https://github.com/osiam/connector4java/wiki/LTS)
+
 ## related Projects
 * [OSIAM](https://github.com/osiam/server)
 * [OSIAM SCIM User/Groups] (https://github.com/osiam/scim-schema)
