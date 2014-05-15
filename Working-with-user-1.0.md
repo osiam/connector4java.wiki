@@ -152,7 +152,7 @@ for (User actUser : searchResult.Resources()) {
 
 ## Search for User
 
-The [Query](https://github.com/osiam/connector4java/wiki/Query) class helps you to create an Query based on the needed filter and other attributes.
+The [Query](https://github.com/osiam/connector4java/wiki/Query-1.0) class helps you to create an Query based on the needed filter and other attributes.
 
 A complete example how you can run a search for a user is described below:
 
