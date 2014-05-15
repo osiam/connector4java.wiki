@@ -128,87 +128,17 @@ for (Group actGroup : searchResult.Resources()) {
 //...
 ```
 ## Search for groups
-If you want to search for existing groups you can do this either with the provided builder or by providing a search "where" string.
-In both cases you will get in return a SCIMSearchResult described in the section [Retrieve all Groups](https://github.com/osiam/connector4java/wiki/_preview#retrieve-all-groups).
 
-## Search for groups by search string
+The [Query](https://github.com/osiam/connector4java/wiki/Query) class helps you to create an Query based on the needed filter and other attributes. (The examples in the page are for users. Please adapt them for groups)
 
-To run a search for a group the following method can be used:
-
-```h
-SCIMSearchResult<Group> result = oConnector.searchGroups(queryString, accessToken);
-```
-
-You can run a search for groups by providing a string with all where- and group-criteria.
-
-**Note:** The query string should be URL encoded!
-
-(For a detailed example please have a look at [Retrieve all Groups](https://github.com/osiam/connector4java/wiki/_preview#retrieve-all-groups) and replace the first line under //example code with this example.)
-
-The following filter options are supported:
-* eq = equals
-* co = contains
-* sw = starts with
-* pr = present
-* gt = greater than
-* ge = greater equals
-* lt = less than
-* le = less equals
-
-Some of the supported fields for searching a group:
-* id
-* displayName
-* meta.created
-* meta.lastModified
-* meta.location
-* meta.version
-* meta.resourceType
-
-For a detailed list of all supported fields please have a look at the scim schema of [Groups](https://github.com/osiam/scim-schema/wiki/Groups).
-
-If you want to search for Users or Groups by String we recommend to use the [StringQueryBuilder](https://github.com/osiam/connector4java/wiki/StringQueryBuilder). Here you can also see some more examples.
-
-## Search for Groups by Query
-
-The Query class is an easy way to build a query:
-
-```h
-Query query = new Query.Builder(Group.class).filter(new Query.Filter(Group.class, Group_.displayName.equalTo("Group01")))
-                .sortOrder(SortOrder.ASCENDING).build();
-```
-
-With the following string you can open and control statement you have built:
-
-```h
-String whereStatement = query.toString();
-```
-
-A complete example how you can run for a search for groups is the described below:
-
+A complete example how you can run a search for a user is described below:
 
 > OsiamConnector oConnector = [Retrieving an OsiamConnector](https://github.com/osiam/connector4java/wiki/Creating-an-OsiamConnector-object)
 
 > AccessToken accessToken = [Retrieving an AccessToken](https://github.com/osiam/connector4java/wiki/Login-and-getting-an-access-token#retrieving-an-accesstoken)
 
+> Query query = [Create an Query](https://github.com/osiam/connector4java/wiki/Query)
+
 ```h
-Query.Filter filter = new Query.Filter(Group.class, Group_.Meta.created.lessThan(new Date()))
-        .and(new Query.Filter(Group.class, Group_.displayName.equalTo("Group01")));
-Query query = new Query.Builder(Group.class).filter(filter)
-        .sortOrder(SortOrder.ASCENDING).build();
 SCIMSearchResult<Group> result = oConnector.searchGroups(query, accessToken);
 ```
-
-#### Braces
-Braces are needed to create more complex querys by using a separate Query for the inner one:
-
-```h
-Query.Filter innerFilter = new Query.Filter(Group.class, Group_.displayName.equalTo("group01"))
-.or(Group_.displayName.equalTo("group02"));
-
-Query.Filter mainQuery = new Query.Filter(Group.class, Group_.Meta.created.greaterThan(new Date()))
-.and(innerFilter);
-```
-
-The result of this example will be:
-
-**filter=meta.created gt "2011-10-10 00:00:00" and (displayName eq "group01" or displayName eq "group02")**
