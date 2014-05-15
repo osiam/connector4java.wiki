@@ -54,7 +54,7 @@ queryBuilder.filter(<filter>);
 
 Some examples are:
 
-`
+```
 String simpleFilter = "userName eq \"marissa\"";
 String filterWithAnd = "addresses.country eq \"Germany\" and active eq \"true\"";
 String filterWithNot = "addresses.country eq \"Germany\" and not(active eq \"true\")";
@@ -64,7 +64,7 @@ String filterForGroubMembership = "groups.display eq \"group1\"";
 String complexFilter = "active eq \"true\" and(nickname eq \"hello\" or nickname eq \"world\")"
                 + "and not(groups.display eq \"group1\" or groups.display eq \"group2\") "
                 + "and meta.created gt \"" + QueryBuilder.getScimConformFormatedDateTime(dateTime) + "\"";
-`
+```
 
 #### sorting
 
