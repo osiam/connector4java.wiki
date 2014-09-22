@@ -2,7 +2,7 @@
 
 This is the central place for the OSIAM connector4java documentation. For detailed information please have a look in the several sections.
 
-The actual version can be found at [maven central](http://search.maven.org/#search|ga|1|osiam).
+The most recent version can be found at [maven central](http://search.maven.org/#search|ga|1|osiam).
 
 ## Cross categories
 * [connector4java Overview](https://github.com/osiam/connector4java/wiki/Connector4java-overview)
