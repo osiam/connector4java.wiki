@@ -1,11 +1,11 @@
-To be able to log in, to create or to change users and groups, you need to create an org.osiam.client.connector **OsiamConnector** Object. You can do this by using the OsiamConnector.Builder().
+To be able to log in, and create or change users or groups you need to create an `org.osiam.client.connector.OsiamConnector` instance. You can do this by using the `OsiamConnector.Builder()` class.
 
 ```java
 OsiamConnector osiamConnector = new OsiamConnector.Builder()
-       .setAuthServerEndpoint(<AUTH_ENDPOINT_ADDRESS>)
-       .setResourceServerEndpoint(<RESOURCE_ENDPOINT_ADDRESS>)
-       .setClientId(<CLIENT_ID>)
-       .setClientSecret(<CLIENT_SECRET>)
+       .setAuthServerEndpoint(AUTH_ENDPOINT_ADDRESS)
+       .setResourceServerEndpoint(RESOURCE_ENDPOINT_ADDRESS)
+       .setClientId(CLIENT_ID)
+       .setClientSecret(CLIENT_SECRET)
        .build();
 ```
 
