@@ -19,6 +19,8 @@ OsiamConnector osiamConnector = new OsiamConnector.Builder()
        .build();
 ```
 
+## Timeouts
+
 (since 1.4) You can also set the connect and read timeouts like this:
 
 ```java
